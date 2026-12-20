@@ -236,3 +236,13 @@ def python_constants(tokens: Tokens) -> str:
         f"FONT_WEIGHT = {dump(tokens.font_weights)}\n\n"
         f"THEMES = {dump(tokens.themes)}\n"
     )
+
+
+def utilities_for(tokens: Tokens, classes: set[str]) -> str:
+    """Only the utility rules a page uses, in definition order."""
+    rules = [f".{css_escape(c)} {{ {d} }}" for c, d in utility_rules(tokens) if c in classes]
+    return "\n".join(rules) + ("\n" if rules else "")
+
+
+def known_utilities(tokens: Tokens) -> set[str]:
+    return {cls for cls, _ in utility_rules(tokens)}

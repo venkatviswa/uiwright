@@ -18,6 +18,7 @@ Release notes for Figma Lite. Each version lists Highlights first (what a user n
 - `fl` command skeleton with the exit-code contract (INT-001).
 - `scripts/check.sh` full gate and CI workflow (INT-001).
 - `fl init` writes a starter `ui/` folder; `fl build` turns W3C design tokens into CSS variables, utility classes, a Tailwind theme, Qt stylesheets and Python constants (INT-002, ADR-0002).
+- A starter kit of 12 components (button, field, select, checkbox, table, card, tabs, nav rail, dialog, toast, badge, empty state); `fl build` renders every screen in every state to a standalone page and writes a manifest (INT-003).
 
 ### Changed
 

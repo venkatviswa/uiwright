@@ -1,0 +1,8 @@
+{% macro field(label, name, value="", placeholder="", help=none, error=none, type="text", state="default", id=none) -%}
+{%- set fid = "f-" ~ (id or name) -%}
+<div class="fl-field{% if error %} fl-field--error{% endif %}" data-fl-component="field"{% if id %} data-fl-id="{{ id }}"{% endif %}>
+  <label class="fl-label" for="{{ fid }}">{{ label }}</label>
+  <input class="fl-input" id="{{ fid }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if state == 'disabled' %} disabled{% endif %}{% if error %} aria-invalid="true" aria-describedby="{{ fid }}-msg"{% elif help %} aria-describedby="{{ fid }}-msg"{% endif %}>
+  {%- if error %}<p class="fl-msg fl-msg--error" id="{{ fid }}-msg">{{ error }}</p>{% elif help %}<p class="fl-msg" id="{{ fid }}-msg">{{ help }}</p>{% endif %}
+</div>
+{%- endmacro %}

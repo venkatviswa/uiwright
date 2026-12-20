@@ -1,0 +1,3 @@
+{% macro badge(text, tone="neutral", id=none) -%}
+<span class="fl-badge fl-badge--{{ tone }}" data-fl-component="badge"{% if id %} data-fl-id="{{ id }}"{% endif %}>{{ text }}</span>
+{%- endmacro %}

@@ -20,8 +20,8 @@ Each threat names the control and the test that proves it; a control with no tes
 | ID | Threat | Control | Test | Release |
 |---|---|---|---|---|
 | THR-01 | Client screens or comments leave the machine | No network code; server binds 127.0.0.1; board loads nothing external | `tests/security/test_offline.py`, `tests/unit/test_board.py` | 0.1.0 |
-| THR-02 | A YAML file builds Python objects when loaded | `yaml.safe_load` only, then Pydantic models | `tests/security/test_inputs.py` | 0.1.0 |
-| THR-03 | Text in states or comments injects script into the board | Jinja autoescape on; comments inserted as text nodes in the board | `tests/security/test_inputs.py` | 0.1.0 |
+| THR-02 | A YAML file builds Python objects when loaded | `yaml.safe_load` only, then Pydantic models | `tests/security/test_inputs.py`, `tests/unit/test_render.py` | 0.1.0 |
+| THR-03 | Text in states or comments injects script into the board, or a screen template reaches Python internals | Jinja immutable sandbox with autoescape and strict undefined; comments inserted as text nodes in the board | `tests/security/test_inputs.py` | 0.1.0 |
 | THR-04 | The comments API writes outside `ui/comments/` | Screen IDs checked against existing screen folders and a strict pattern | `tests/unit/test_comments.py` | 0.1.0 |
 | THR-05 | A stale board gets built into the app | Approval hash over every source; handoff refuses on mismatch | `tests/unit/test_gate.py` | 0.1.0 |
 | THR-06 | Real client data in mockups | Synthetic data rule (CLAUDE.md §4.3) and the skill's instructions | review only | 0.1.0 |

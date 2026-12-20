@@ -47,3 +47,13 @@ def started(workdir: Path) -> Path:
 
     init_project(workdir)
     return workdir
+
+
+def write_screen(root: Path, screen_id: str, template: str, states: str) -> Path:
+    """Write a screen folder for tests: screen.html, states.yaml and notes.md."""
+    folder = root / "ui" / "screens" / screen_id
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "screen.html").write_text(template, encoding="utf-8")
+    (folder / "states.yaml").write_text(states, encoding="utf-8")
+    (folder / "notes.md").write_text(f"# {screen_id}\n\nTest screen.\n", encoding="utf-8")
+    return folder
