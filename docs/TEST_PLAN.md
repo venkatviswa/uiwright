@@ -1,0 +1,66 @@
+# Test plan
+
+Living document. Each intent updates its rows in the same commit: tests built, test files, and every skip with its reason. A row with no test behind it is a missing test. Acceptance criteria come from [SPEC](SPEC.md).
+
+## 1. Layers
+
+| Layer | Folder | What it proves | Network |
+|---|---|---|---|
+| Unit and property | `tests/unit/` | One module at a time: token resolution, outputs, kit, render, each lint rule, board, comments, gate, handoff, CLI contract | Blocked |
+| Integration | `tests/integration/` | The CLI end to end on the example project, and the demo script | Blocked |
+| Security | `tests/security/` | The rules in AGENTS.md "This repository" and THREAT_MODEL.md | Blocked |
+| Live | any folder, marker `live` | A real headless browser for `fl screenshot`; skipped unless `-m live` | Allowed |
+
+Network is blocked for every test that is not `live` (a socket guard fixture fails the test on any connection). The `fl serve` test binds a real socket on 127.0.0.1 and talks to it through a test client that does not open a network connection (it calls the handler directly).
+
+## 2. Fixtures and isolation
+
+- `tests/conftest.py` (INT-001): temporary `HOME` and `FIGMA_LITE_DATA_DIR`; socket guard; `workdir` (temporary current folder).
+- `started` (INT-002): a project with the starter `ui/` written by `fl init`.
+- `example` (INT-004): a copy of `examples/import-flow/ui`, the synthetic DataLoader++ import flow after its recorded fixes.
+- Synthetic data only. The example's states use invented organizations and names.
+
+## 3. Gates (`scripts/check.sh`)
+
+Each gate runs separately and its exit code is checked (`set -euo pipefail`):
+
+1. `uv lock --check`
+2. `uv run ruff check .` and `uv run ruff format --check .`
+3. `uv run mypy src tests scripts`
+4. `python -I scripts/ain/scan_secrets.py --tracked`
+5. `uv run pytest --cov` (not `live`), with the coverage floor from `pyproject.toml` (85%)
+6. `uv audit` (skipped only with `--no-audit` on an offline machine, and reported)
+
+## 4. Safety tests (never weakened)
+
+| Test | Rule it proves | SPEC | Release |
+|---|---|---|---|
+| `tests/conftest.py::_no_network` with every test | No test opens a network connection | CON-01 | 0.1.0 |
+| `tests/security/test_offline.py` | `fl serve` binds 127.0.0.1 only; the package source names no remote host | CON-01, BRD-03 | 0.1.0 |
+| `tests/security/test_refusals.py` | Exit 3 leaves `ui/` byte-for-byte unchanged (init over files, bad tokens, stale handoff) | CLI-01 | 0.1.0 |
+| `tests/security/test_inputs.py` | YAML tags that build Python objects are refused; screen data with HTML is escaped | THR-02, THR-03 | 0.1.0 |
+| `tests/unit/test_board.py::test_board_is_self_contained` | The board loads nothing from outside the file | BRD-01, AC-03 | 0.1.0 |
+| `tests/unit/test_gate.py::test_token_change_makes_approval_stale` | Handoff only from a current approval | GATE-01, AC-04 | 0.1.0 |
+
+## 5. Tests per module
+
+| Module | Test file | Cases | Intent |
+|---|---|---|---|
+| `cli.py`, `errors.py`, `result.py` | `tests/unit/test_cli_contract.py` | version; unknown command exit 2; each error class to its code; exit 4 with no traceback; JSON shape; text output | INT-001 |
+| `init.py` | `tests/unit/test_init.py` | writes the starter tree; refuses over an existing file with nothing written | INT-002 |
+| `tokens.py` | `tests/unit/test_tokens.py` | aliases resolve through themes; unknown alias and cycle refused with the path; non-W3C value refused | INT-002 |
+| `outputs.py` | `tests/unit/test_outputs.py` | CSS vars per theme; utilities per spacing step and semantic color; Tailwind theme; QSS per theme; Python constants import | INT-002 |
+| `kit.py`, `render.py`, `build.py` | `tests/unit/test_render.py` | 12 components in kit.yaml match macro files; each macro renders `data-fl-component`; every screen and state rendered; unknown state data refused | INT-003 |
+| `lint.py`, `contrast.py`, `flows.py`, `htmltree.py` | `tests/unit/test_lint.py` | one failing and one passing case per rule (raw color, spacing, unknown component, raw tag, inline style, unknown token, contrast, flow control) | INT-004 |
+| `board.py` | `tests/unit/test_board.py` | self-contained; every screen, state, flow and comment present; width presets | INT-005 |
+| `comments.py`, `server.py` | `tests/unit/test_comments.py` | add, reply, resolve, list; unknown screen refused; API handler adds and resolves | INT-005 |
+| `gate.py` | `tests/unit/test_gate.py` | approve writes hash; refuses with lint problems or open comments; token change makes it stale | INT-006 |
+| `handoff.py` | `tests/unit/test_handoff.py` | md and json written with layout tree, components, tokens, states, interactions, checks; refuses when not approved | INT-006 |
+| `screenshot.py` | `tests/unit/test_screenshot.py` | says plainly when Playwright is missing (exit 3); live browser test marked `live` | INT-006 |
+| CLI end to end | `tests/integration/test_cli_flow.py` | init, build, check, board, comment, approve, handoff through the CLI runner with `--json` | INT-007 |
+| `scripts/demo.py` | `tests/integration/test_demo.py` | AC-01, AC-02, AC-05 | INT-007 |
+| `scripts/build_skill_zip.py` | `tests/unit/test_skill_zip.py` | zip holds SKILL.md at its root folder and nothing outside it | INT-007 |
+
+## 6. Acceptance
+
+AC-01, AC-02 and AC-05 are automated in `tests/integration/test_demo.py`; AC-03 and AC-04 in the unit tests named in SPEC §5. The owner's acceptance check is by hand: open `ui/build/board/index.html` from the demo output, switch states and themes, play the import flow, then read one handoff file and judge whether a coding agent could build the screen from it.

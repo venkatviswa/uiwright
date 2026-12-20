@@ -1,0 +1,7 @@
+# Architecture decision records
+
+One file per decision, numbered in order. A change that makes or reverses a decision adds an ADR in the same commit with the next free number; nothing else numbers ADRs. Copy [_template.md](_template.md) to start one.
+
+| ADR | Title | Status |
+|---|---|---|
+| [ADR-0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |

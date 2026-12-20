@@ -1,0 +1,104 @@
+# Architecture
+
+Living document. Update it in the same commit as any new module, layer rule or dependency. Requirements live in [SPEC.md](SPEC.md); this file says where they are built. Versions are pinned only in the lockfile, never here.
+
+## 1. Shape
+
+```mermaid
+flowchart LR
+  ask[Plain-language ask or intent] -->|Claude drafts| screens
+  tokens[ui/tokens: W3C JSON, light and dark] --> build
+  kit[ui/kit: Jinja macros + kit.yaml] --> build
+  screens[ui/screens/id: screen.html, states.yaml, notes.md] --> build
+  build[fl build] --> out[ui/build: tokens.css, utilities.css, tailwind theme, QSS, tokens.py, rendered screens]
+  out --> check[fl check: raw colors, spacing, kit, contrast, flows]
+  out --> board[fl board: one self-contained HTML]
+  flows[ui/flows/flows.yaml] --> board
+  comments[ui/comments/id.yaml] <--> serve[fl serve on 127.0.0.1]
+  board --> serve
+  check --> approve[fl approve: UI-approved gate, ui/approvals.yaml]
+  comments --> approve
+  approve --> handoff[fl handoff: ui/handoff/id.md + .json]
+  handoff --> agent[Coding agent builds the screen]
+```
+
+Everything is a file in the project's `ui/` folder. `fl` reads the sources (tokens, kit, screens, flows, comments), writes generated files under `ui/build/` and `ui/handoff/`, and keeps two small state files a person can read: `ui/comments/<id>.yaml` and `ui/approvals.yaml`.
+
+## 2. Layers and allowed imports
+
+| Layer | Modules | May import | Must not import |
+|---|---|---|---|
+| CLI | `cli.py` | every core module, Typer | nothing imports it |
+| Commands | `init.py`, `build.py`, `lint.py`, `board.py`, `comments.py`, `server.py`, `gate.py`, `handoff.py`, `screenshot.py` | model and support modules | `cli.py`, Typer |
+| Model | `tokens.py`, `outputs.py`, `kit.py`, `render.py`, `flows.py`, `contrast.py`, `htmltree.py`, `project.py` | support modules, Jinja2, PyYAML, Pydantic | commands, `cli.py` |
+| Support | `errors.py`, `result.py` | standard library, Pydantic | everything above |
+
+`screenshot.py` imports Playwright lazily, inside the function, so the package works without the optional extra.
+
+## 3. Modules
+
+| Module | Responsibility | SPEC | First intent |
+|---|---|---|---|
+| `cli.py` | Typer app `fl`; parses flags, calls one core function, prints text or JSON, maps errors to exit codes | CLI-01 | INT-001 |
+| `errors.py` | `FlError` and subclasses, each with its exit code (2 usage, 3 refused, 4 internal) | CLI-01 | INT-001 |
+| `result.py` | `Problem` and `CommandResult`, shared by text and `--json` output | CLI-01, CHK-05 | INT-001 |
+| `project.py` | Finds `ui/` under `--root`; paths; loads YAML through Pydantic models | CLI-02, SCR-01 | INT-002 |
+| `init.py` | `fl init`: copies the starter `ui/` from package data, refusing to overwrite | CLI-02 | INT-002 |
+| `tokens.py` | Loads W3C tokens and theme files; resolves aliases; refuses unknown aliases and cycles | TOK-01 | INT-002 |
+| `outputs.py` | Writes tokens.css, utilities.css, tailwind.theme.js, theme-NAME.qss, tokens.py | TOK-02 | INT-002 |
+| `kit.py` | Loads `kit.yaml` and the macro files; builds the Jinja environment with `kit` in scope | KIT-01 | INT-003 |
+| `render.py` | Renders each screen in each state to standalone HTML | SCR-02 | INT-003 |
+| `build.py` | `fl build`: tokens, outputs and renders in one pass | TOK-02, SCR-02 | INT-003 |
+| `htmltree.py` | Parses rendered HTML into a small element tree (tag, classes, `data-fl-*`, text) | CHK-04, HND-01 | INT-004 |
+| `contrast.py` | WCAG relative luminance and contrast ratio | CHK-04 | INT-004 |
+| `lint.py` | `fl check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-05, FLW-01 | INT-004 |
+| `flows.py` | Loads and validates `flows.yaml` | FLW-01, BRD-02 | INT-004 |
+| `board.py` | `fl board`: one self-contained HTML with every screen, state, flow and comment inlined | BRD-01, BRD-02 | INT-005 |
+| `comments.py` | Reads and writes `ui/comments/<id>.yaml`: add, reply, resolve, list | BRD-03 | INT-005 |
+| `server.py` | `fl serve`: stdlib HTTP server on 127.0.0.1 for the board and the comments API | BRD-03, CON-01 | INT-005 |
+| `gate.py` | `fl approve`: source hash, checks, `ui/approvals.yaml`, staleness | GATE-01 | INT-006 |
+| `handoff.py` | `fl handoff`: layout tree, components, tokens used, states, interactions, checks; md and json | HND-01 | INT-006 |
+| `screenshot.py` | `fl screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
+| `starter/` | Package data: starter tokens (W3C JSON), theme files, 12 kit macros and `kit.yaml` | CLI-02, KIT-01 | INT-002 |
+| `assets/board.html` | Board page template (vanilla JS and CSS, no external files) | BRD-01 | INT-005 |
+| `scripts/demo.py` | Runs the example from ask to handoff in a temporary copy and writes a transcript | DEMO-01 | INT-007 |
+| `skill/figma-lite/` | The Claude skill folder; `scripts/build_skill_zip.py` zips it | SKL-01 | INT-007 |
+
+## 4. Data model
+
+Project layout (`ui/` inside any repo):
+
+```
+ui/
+  tokens/tokens.json            base tokens, W3C format
+  tokens/themes/light.json      semantic tokens aliasing base tokens
+  tokens/themes/dark.json
+  kit/kit.yaml                  component registry: name, params, variants, states, usage
+  kit/*.html                    one Jinja macro per component
+  screens/<id>/screen.html      Jinja using kit macros, layout tags and utilities
+  screens/<id>/states.yaml      synthetic data per state
+  screens/<id>/notes.md         purpose, intent link, acceptance notes
+  flows/flows.yaml              named flows: steps {screen, control, to}
+  comments/<id>.yaml            review comments with status and replies
+  approvals.yaml                UI-approved gate: screen, hash, by, at
+  build/                        generated (git-ignored)
+  handoff/<id>.md, <id>.json    generated, committed with the approval
+```
+
+Utility classes come from tokens: `bg-*`, `text-*` and `border-*` for each semantic color; `p-*`, `px-*`, `py-*`, `m-*`, `gap-*` and friends for each spacing step; `rounded-*`, `text-<size>`, `font-<weight>`, `shadow-*`; plus a fixed set of layout classes (`flex`, `grid`, `items-center` and so on) listed in `outputs.py`.
+
+The approval hash is SHA-256 over the screen folder's files, the kit folder, the token files and `flows.yaml`, in sorted path order.
+
+## 5. Tech stack
+
+| Component | Choice | Why | License | Layer |
+|---|---|---|---|---|
+| Runtime | Python 3.14 | Owner's standard | PSF | all |
+| Packaging | uv | Owner's standard | Apache-2.0 / MIT | tooling |
+| Tests | pytest, pytest-cov | Owner's standard | MIT | tests |
+| Lint and types | Ruff, mypy | Owner's standard | MIT | tooling |
+| Validation | Pydantic | Schemas at boundaries (YAML, comments API) | MIT | model |
+| CLI | Typer | Several subcommands; profile A allows it | MIT | CLI |
+| Templates | Jinja2 | Kit macros and screens; autoescape on | BSD-3-Clause | model |
+| YAML | PyYAML (`safe_load` only) | states, flows, comments, approvals | MIT | model |
+| Screenshots (optional) | Playwright for Python | Headless Chromium PNGs; `screenshots` extra | Apache-2.0 | commands |

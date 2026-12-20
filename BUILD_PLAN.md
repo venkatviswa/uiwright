@@ -1,0 +1,32 @@
+# Build plan
+
+All releases in build order. Source of truth for scope: [SPEC](docs/SPEC.md).
+
+**How to use it.** An intent is one step-sized unit of build work: one or two days part-time, one commit (or a and b sub-steps), ending at a concrete done-when. Work them in order. `ain new-intent` makes an intent's folder `docs/intents/INT-NNN-slug/` from `docs/intents/_template/` and its row in `docs/delivery/intent-ledger.md`. A new idea goes to `docs/intents/BACKLOG.md`, not here.
+
+Each release is a `### X.Y.Z Name` heading followed by one table with the columns below. `ain` reads these tables, so keep their shape.
+
+### 0.1.0 Offline demo
+
+Branch `build/0.1.0-offline-demo`. From a plain-language ask to a handoff file, offline, on a synthetic DataLoader++ import flow.
+
+| Intent | What | SPEC | Done when |
+|---|---|---|---|
+| INT-001 | Repo skeleton and gates | CLI-01, CON-01, CON-03 | `uv run fl --help` works; `scripts/check.sh` runs every gate in TEST_PLAN §3 and fails on any one; socket guard and temporary HOME fixtures in place. |
+| INT-002 | Tokens and their build outputs | TOK-01, TOK-02, CLI-02 | `fl init` writes the starter `ui/`; `fl build` writes tokens.css, utilities.css, tailwind.theme.js, two QSS files and tokens.py; bad aliases and cycles exit 3 with the token path. |
+| INT-003 | Kit and screen rendering | KIT-01, SCR-01, SCR-02 | 12 kit macros listed in kit.yaml; every screen renders in every state to standalone HTML with `data-fl-component` marks. |
+| INT-004 | fl check | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01 | Each rule has a failing fixture and a passing one; problems carry file, line, rule and fix; exit 1 on problems. |
+| INT-005 | Board, flows and comments | BRD-01, BRD-02, BRD-03 | One self-contained board file; flows play; comments add, reply and resolve through the CLI and through `fl serve` on 127.0.0.1. |
+| INT-006 | UI-approved gate and handoff | GATE-01, HND-01, SHOT-01 | Approval refuses with problems or open comments and goes stale on any source change; handoff md and json written only for a current approval. |
+| INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | `uv run python scripts/demo.py` runs the example from ask to handoff with the network blocked; transcript saved; skill zip builds. |
+
+The 0.2.0 pilot and later releases are in SPEC §2 and §6. Their intents are drafted here once the open decisions in SPEC §7.1 are confirmed.
+
+## Known issues
+
+Add one line per issue under the release that will fix it. Remove the line in the commit that fixes it.
+
+### Before 0.2.0
+
+- Screenshots were not exercised in the build sandbox (no Chromium there); `fl screenshot` is tested only for its "Playwright not installed" path.
+- Tailwind is not run; screens use fl's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.

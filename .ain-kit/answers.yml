@@ -1,0 +1,8 @@
+# Written by ain init. Records your three answers and the template version.
+# `ain init --update` reads it; edit only to change an answer.
+_commit: v0.2.1
+_src_path: gh:venkatviswa/ain-kit
+lang: python
+profiles:
+- a
+project_name: Figma Lite

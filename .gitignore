@@ -1,0 +1,19 @@
+# Local working notes, never committed
+.task-notes/
+# Salesforce write guard approval (scripts/ain/sf_guard.py), one session only
+.claude/sf-guard-approval
+# Python and uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Builds
+build/
+dist/
+# OS
+.DS_Store
+Thumbs.db
