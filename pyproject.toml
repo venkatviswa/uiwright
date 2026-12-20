@@ -1,0 +1,77 @@
+[project]
+name = "figma-lite"
+version = "0.1.0"
+description = "Screens-as-code review and handoff loop: tokens, kit, screens, board, handoff. Working name."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "jinja2>=3.1,<4",
+    "pydantic>=2.11,<3",
+    "pyyaml>=6",
+    "typer>=0.16,<1",
+]
+
+[project.optional-dependencies]
+screenshots = ["playwright>=1.50"]
+
+[project.scripts]
+fl = "figma_lite.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config -m 'not live'"
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "live: real services or a real browser; skipped unless -m live",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["src/figma_lite/starter", "src/figma_lite/assets", "examples", "docs", "*.md"]
+
+[tool.ruff.lint]
+select = [
+    "E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF",
+    "S", "BLE", "DTZ", "PTH", "PT", "C4", "TID", "PGH", "C90",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]   # assert, and fake values in tests
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+enable_error_code = ["ignore-without-code"]
+
+[tool.coverage.run]
+branch = true
+source = ["figma_lite"]
+omit = ["*/figma_lite/__main__.py"]   # two-line entry shim; covered by the demo run
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261220",
+]
