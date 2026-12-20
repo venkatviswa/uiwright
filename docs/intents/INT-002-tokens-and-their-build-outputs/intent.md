@@ -4,7 +4,7 @@
 - **SPEC IDs:** TOK-01, TOK-02, CLI-02
 - **ADRs touched:** ADR-0002
 - **Size:** half a day
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
