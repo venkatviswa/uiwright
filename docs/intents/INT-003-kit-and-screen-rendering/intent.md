@@ -4,7 +4,7 @@
 - **SPEC IDs:** KIT-01, SCR-01, SCR-02
 - **ADRs touched:** none
 - **Size:** one day
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
