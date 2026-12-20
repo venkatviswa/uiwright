@@ -1,0 +1,251 @@
+{
+  "screen": "map-fields",
+  "title": "Map fields",
+  "purpose": "Match each CSV column to a Salesforce field before anything is written.",
+  "intent": "INT-012",
+  "approval": {
+    "by": "Priya (reviewer)",
+    "at": "2026-12-20T20:19:27Z",
+    "hash": "4a0b08e10d486d483585f56b60c53e72ef51ae671c39476e52d1951c99e7ae72"
+  },
+  "states": [
+    "full",
+    "error"
+  ],
+  "state_data": {
+    "full": [
+      "object",
+      "rows",
+      "unmapped"
+    ],
+    "error": [
+      "object",
+      "rows",
+      "unmapped"
+    ]
+  },
+  "layout": [
+    {
+      "component": "nav_rail",
+      "id": "nav"
+    },
+    {
+      "tag": "main",
+      "classes": [
+        "flex-1",
+        "min-w-0",
+        "p-8",
+        "flex",
+        "flex-col",
+        "gap-6"
+      ],
+      "children": [
+        {
+          "tag": "header",
+          "classes": [
+            "flex",
+            "flex-col",
+            "gap-1"
+          ],
+          "children": [
+            {
+              "tag": "h1",
+              "classes": [
+                "text-2xl",
+                "font-semibold"
+              ],
+              "text": "Map fields"
+            }
+          ]
+        },
+        {
+          "component": "select",
+          "id": "object"
+        },
+        {
+          "component": "tabs",
+          "id": "map-tabs"
+        },
+        {
+          "component": "table",
+          "id": "mapping"
+        },
+        {
+          "component": "button",
+          "id": "back"
+        },
+        {
+          "component": "button",
+          "id": "start-load"
+        }
+      ]
+    }
+  ],
+  "layout_state": "full",
+  "components": [
+    {
+      "component": "nav_rail",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "nav",
+      "label": "DataLoader++ Import Map Load History Settings"
+    },
+    {
+      "component": "select",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "object",
+      "label": "Salesforce object Account Contact Lead"
+    },
+    {
+      "component": "tabs",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "map-tabs",
+      "label": "All columns Unmapped 0"
+    },
+    {
+      "component": "table",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "mapping",
+      "label": "Column mapping Column Field Status Name Account Name Mapped "
+    },
+    {
+      "component": "badge",
+      "states": [
+        "full",
+        "error"
+      ],
+      "variant": "success",
+      "label": "Mapped"
+    },
+    {
+      "component": "button",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "back",
+      "variant": "ghost",
+      "label": "Back"
+    },
+    {
+      "component": "button",
+      "states": [
+        "full",
+        "error"
+      ],
+      "id": "start-load",
+      "variant": "primary",
+      "label": "Start load"
+    },
+    {
+      "component": "badge",
+      "states": [
+        "error"
+      ],
+      "variant": "danger",
+      "label": "Required"
+    }
+  ],
+  "tokens": {
+    "colors": [
+      "fg",
+      "fg-muted",
+      "surface"
+    ],
+    "spacing": [
+      "1",
+      "3",
+      "4",
+      "6",
+      "8"
+    ],
+    "font_sizes": [
+      "2xl",
+      "sm"
+    ],
+    "utility_classes": [
+      "fl-badge",
+      "fl-badge--danger",
+      "fl-badge--success",
+      "fl-btn",
+      "fl-btn--ghost",
+      "fl-btn--md",
+      "fl-btn--primary",
+      "fl-field",
+      "fl-input",
+      "fl-label",
+      "fl-rail",
+      "fl-rail-item",
+      "fl-rail-item--active",
+      "fl-rail-list",
+      "fl-rail-product",
+      "fl-select",
+      "fl-tab",
+      "fl-tab--active",
+      "fl-tab-count",
+      "fl-table",
+      "fl-table-wrap",
+      "fl-tabs",
+      "flex",
+      "flex-1",
+      "flex-col",
+      "font-semibold",
+      "gap-1",
+      "gap-3",
+      "gap-4",
+      "gap-6",
+      "grid",
+      "grid-cols-3",
+      "justify-end",
+      "min-h-screen",
+      "min-w-0",
+      "p-8",
+      "sr-only",
+      "text-2xl",
+      "text-fg-muted",
+      "text-sm",
+      "tracking-wide",
+      "uppercase"
+    ]
+  },
+  "interactions": [
+    {
+      "flow": "Import a CSV",
+      "control": "start-load",
+      "to": "load-results"
+    }
+  ],
+  "accessibility": [
+    "Text contrast is at least 4.5:1 in dark and light (fl check passed at approval).",
+    "Fields and selects have visible labels tied to their inputs; errors set aria-invalid.",
+    "Focus is shown with a 2px accent outline on buttons, inputs, tabs and nav items.",
+    "Disabled controls use the disabled attribute; loading buttons set aria-busy."
+  ],
+  "acceptance": [
+    "The Map fields screen (map-fields) has the states: full, error.",
+    "These controls exist with these ids: back, map-tabs, mapping, nav, object, start-load.",
+    "Clicking start-load leads to load-results (Import a CSV).",
+    "Only kit components and token values are used; no raw colors or off-scale spacing.",
+    "Each state matches its rendered page in ui/build/screens/ in light and dark."
+  ],
+  "screenshots": [],
+  "build": {
+    "rendered": [
+      "ui/build/screens/map-fields/full.html",
+      "ui/build/screens/map-fields/error.html"
+    ],
+    "web": "ui/build/tokens.css, ui/build/utilities.css (or tailwind.theme.js) and the kit macros in ui/kit/",
+    "qt": "ui/build/theme-light.qss, ui/build/theme-dark.qss and ui/build/tokens.py"
+  }
+}
