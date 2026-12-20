@@ -4,4 +4,4 @@ One row per intent: what it was for (SPEC IDs), where it landed (commit or PR) a
 
 | Intent | Title | SPEC IDs | Commit / PR | Tag | Status | Notes |
 |---|---|---|---|---|---|---|
-| INT-001 | Repo skeleton and gates |  | — | v0.1.0 (planned) | in progress |  |
+| INT-001 | Repo skeleton and gates | CLI-01, CON-01, CON-03 | bc1ac98 | v0.1.0 (planned) | done |  |

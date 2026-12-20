@@ -1,6 +1,6 @@
 # INT-001 evidence
 
-Pinned to commit `<hash, filled by ain close-intent>`. Synthetic data only; no tokens, real customer data or record values.
+Pinned to commit `bc1ac98`. Synthetic data only; no tokens, real customer data or record values.
 
 | File | What it shows |
 |---|---|
