@@ -3,12 +3,14 @@
 import json
 import sys
 from collections.abc import Callable
+from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from figma_lite import __version__
 from figma_lite.errors import FlError
+from figma_lite.project import UiProject
 from figma_lite.result import CommandResult
 
 app = typer.Typer(
@@ -64,6 +66,26 @@ def _main(
     ] = False,
 ) -> None:
     """Figma Lite: screens as code, from ask to handoff. Works offline."""
+
+
+def _project(root: str) -> UiProject:
+    return UiProject(Path(root).resolve())
+
+
+@app.command("init")
+def init_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
+    """Write the starter ui/ folder: tokens, themes, kit, flows. Refuses to overwrite."""
+    from figma_lite.init import init_project
+
+    finish(lambda: init_project(Path(root).resolve()), as_json)
+
+
+@app.command("build")
+def build_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
+    """Build token outputs (CSS variables, utilities, Tailwind theme, QSS) into ui/build/."""
+    from figma_lite.build import build_all
+
+    finish(lambda: build_all(_project(root)), as_json)
 
 
 def main() -> None:

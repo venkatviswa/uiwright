@@ -17,6 +17,7 @@ Release notes for Figma Lite. Each version lists Highlights first (what a user n
 - Documentation set and coding standards: SPEC with requirement IDs, ARCHITECTURE, TEST_PLAN, THREAT_MODEL, BUILD_PLAN for 0.1.0.
 - `fl` command skeleton with the exit-code contract (INT-001).
 - `scripts/check.sh` full gate and CI workflow (INT-001).
+- `fl init` writes a starter `ui/` folder; `fl build` turns W3C design tokens into CSS variables, utility classes, a Tailwind theme, Qt stylesheets and Python constants (INT-002, ADR-0002).
 
 ### Changed
 

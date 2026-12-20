@@ -38,3 +38,12 @@ def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A clean working directory, set as the current directory."""
     monkeypatch.chdir(tmp_path)
     return tmp_path
+
+
+@pytest.fixture
+def started(workdir: Path) -> Path:
+    """A project with the starter ui/ folder written by fl init."""
+    from figma_lite.init import init_project
+
+    init_project(workdir)
+    return workdir

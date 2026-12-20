@@ -48,7 +48,7 @@ Everything is a file in the project's `ui/` folder. `fl` reads the sources (toke
 | `outputs.py` | Writes tokens.css, utilities.css, tailwind.theme.js, theme-NAME.qss, tokens.py | TOK-02 | INT-002 |
 | `kit.py` | Loads `kit.yaml` and the macro files; builds the Jinja environment with `kit` in scope | KIT-01 | INT-003 |
 | `render.py` | Renders each screen in each state to standalone HTML | SCR-02 | INT-003 |
-| `build.py` | `fl build`: tokens, outputs and renders in one pass | TOK-02, SCR-02 | INT-003 |
+| `build.py` | `fl build`: token outputs (INT-002), then rendered screens (INT-003) in one pass | TOK-02, SCR-02 | INT-002, INT-003 |
 | `htmltree.py` | Parses rendered HTML into a small element tree (tag, classes, `data-fl-*`, text) | CHK-04, HND-01 | INT-004 |
 | `contrast.py` | WCAG relative luminance and contrast ratio | CHK-04 | INT-004 |
 | `lint.py` | `fl check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-05, FLW-01 | INT-004 |
