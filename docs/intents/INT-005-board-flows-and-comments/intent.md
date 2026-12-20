@@ -4,7 +4,7 @@
 - **SPEC IDs:** BRD-01, BRD-02, BRD-03
 - **ADRs touched:** ADR-0004
 - **Size:** one and a half days
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
