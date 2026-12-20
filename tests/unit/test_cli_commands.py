@@ -69,3 +69,22 @@ def test_comment_commands_and_board(started: Path) -> None:
 def test_serve_refuses_without_ui(workdir: Path) -> None:
     result = runner.invoke(app, ["serve", "--root", str(workdir)])
     assert result.exit_code == 3
+
+
+def test_approve_status_handoff_and_screenshot_commands(started: Path) -> None:
+    from tests.conftest import write_screen
+
+    write_screen(started, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  full: {}\n")
+    root = ["--root", str(started)]
+    early = runner.invoke(app, ["handoff", "home", *root])
+    assert early.exit_code == 3
+    assert "not approved" in early.output
+    approved = runner.invoke(app, ["approve", "home", "--by", "Priya", *root])
+    assert approved.exit_code == 0, approved.output
+    status = runner.invoke(app, ["status", "--json", *root])
+    assert status.exit_code == 0
+    assert "current" in status.output
+    done = runner.invoke(app, ["handoff", *root])
+    assert done.exit_code == 0, done.output
+    assert (started / "ui/handoff/home.md").is_file()
+    assert runner.invoke(app, ["screenshot", "--width", "tablet", *root]).exit_code == 2

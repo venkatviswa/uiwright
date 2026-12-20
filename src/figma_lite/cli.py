@@ -142,6 +142,55 @@ def _ready(project: UiProject) -> CommandResult:
     return CommandResult(command="serve", summary="ready")
 
 
+@app.command("approve")
+def approve_cmd(
+    screen: str,
+    by: Annotated[str, typer.Option("--by", help="Who approves.")],
+    note: Annotated[str | None, typer.Option("--note", help="Why, in a line.")] = None,
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Record the UI-approved gate for a screen. Refuses with check problems or open comments."""
+    from figma_lite.gate import approve
+
+    finish(lambda: approve(_project(root), screen, by=by, note=note), as_json)
+
+
+@app.command("status")
+def status_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
+    """Each screen's states, check problems, open comments and approval."""
+    from figma_lite.gate import status
+
+    finish(lambda: status(_project(root)), as_json)
+
+
+@app.command("handoff")
+def handoff_cmd(
+    screen: Annotated[str | None, typer.Argument(help="One screen, or all.")] = None,
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Write ui/handoff/<id>.md and .json. Refuses unless the approval is current."""
+    from figma_lite.handoff import handoff
+
+    finish(lambda: handoff(_project(root), screen), as_json)
+
+
+@app.command("screenshot")
+def screenshot_cmd(
+    screen: Annotated[str | None, typer.Argument(help="One screen, or all.")] = None,
+    width: Annotated[str, typer.Option("--width", help="desktop or phone")] = "desktop",
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Save PNGs of each state and theme (needs the optional screenshots extra)."""
+    from figma_lite.screenshot import SIZES, take_screenshots
+
+    if width not in SIZES:
+        raise typer.BadParameter("use desktop or phone", param_hint="--width")
+    finish(lambda: take_screenshots(_project(root), screen, width), as_json)
+
+
 comment_app = typer.Typer(help="Review comments on screens.", no_args_is_help=True)
 app.add_typer(comment_app, name="comment")
 AuthorOpt = Annotated[str, typer.Option("--author", help="Who is writing.")]

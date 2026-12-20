@@ -58,9 +58,9 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | `comments.py` | `tests/unit/test_comments.py` | add, reply, resolve, list; ids; unknown screen, comment and state refused; empty and huge text | INT-005 |
 | `server.py` | `tests/unit/test_server.py` | API adds, replies, resolves, lists; foreign Host, Origin and content type refused; bad and oversized payloads; binds 127.0.0.1 and serves the board | INT-005 |
 | `assets/board.html` script | jsdom run outside the repo (evidence in INT-005) | grid, theme, focus, Escape, flow player hotspot, kit, phone width, no script errors | INT-005 |
-| `gate.py` | `tests/unit/test_gate.py` | approve writes hash; refuses with lint problems or open comments; token change makes it stale | INT-006 |
+| `gate.py` | `tests/unit/test_gate.py` | approve writes hash; refuses with lint problems or open comments; changes to tokens, kit, states or flows make it stale | INT-006 |
 | `handoff.py` | `tests/unit/test_handoff.py` | md and json written with layout tree, components, tokens, states, interactions, checks; refuses when not approved | INT-006 |
-| `screenshot.py` | `tests/unit/test_screenshot.py` | says plainly when Playwright is missing (exit 3); live browser test marked `live` | INT-006 |
+| `screenshot.py` | `tests/unit/test_screenshot.py` | says plainly when Playwright is missing (exit 3); one PNG per state and theme against a stand-in for Playwright; a real Chromium run is a manual check on a Mac | INT-006 |
 | CLI end to end | `tests/integration/test_cli_flow.py` | init, build, check, board, comment, approve, handoff through the CLI runner with `--json` | INT-007 |
 | `scripts/demo.py` | `tests/integration/test_demo.py` | AC-01, AC-02, AC-05 | INT-007 |
 | `scripts/build_skill_zip.py` | `tests/unit/test_skill_zip.py` | zip holds SKILL.md at its root folder and nothing outside it | INT-007 |

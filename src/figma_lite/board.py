@@ -6,6 +6,7 @@ from typing import Any
 
 from figma_lite.comments import all_comments
 from figma_lite.flows import load_flows
+from figma_lite.gate import approval_states
 from figma_lite.lint import check_project
 from figma_lite.project import UiProject
 from figma_lite.render import Renderer, load_states, screen_notes
@@ -56,7 +57,7 @@ def board_data(project: UiProject) -> dict[str, Any]:
         "flows": [f.model_dump(exclude_none=True) for f in load_flows(project).flows],
         "flow_problems": [p.model_dump() for p in problems if p.rule == "flow"],
         "comments": all_comments(project),
-        "approvals": {},
+        "approvals": approval_states(project),
         "kit": kit,
     }
 
