@@ -12,13 +12,28 @@ class NetworkBlockedError(RuntimeError):
     """Raised when a test tries to open a network connection."""
 
 
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+
+
 @pytest.fixture(autouse=True)
 def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    def refuse(*_args: object, **_kwargs: object) -> None:
+    """Refuse every connection except to this machine's loopback (fl serve tests use it)."""
+    real_connect = socket.socket.connect
+    real_create = socket.create_connection
+
+    def connect(self: socket.socket, address: object) -> None:
+        if isinstance(address, tuple) and address and address[0] in LOOPBACK:
+            real_connect(self, address)
+            return
         raise NetworkBlockedError("tests must not open network connections")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+    def create_connection(address: tuple[str, int], *args: object, **kwargs: object) -> object:
+        if address[0] in LOOPBACK:
+            return real_create(address, *args, **kwargs)  # type: ignore[arg-type]
+        raise NetworkBlockedError("tests must not open network connections")
+
+    monkeypatch.setattr(socket.socket, "connect", connect)
+    monkeypatch.setattr(socket, "create_connection", create_connection)
 
 
 @pytest.fixture(autouse=True)

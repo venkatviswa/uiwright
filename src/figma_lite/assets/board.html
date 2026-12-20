@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma Lite review board</title>
+<style>
+:root { --ink: #16202e; --muted: #5b6b80; --line: #dbe2ea; --paper: #f4f6f9; --card: #ffffff;
+  --accent: #2563eb; --accent-soft: #e6eefc; --ok: #15803d; --ok-soft: #e3f5e8; --bad: #b91c1c; --bad-soft: #fdeaea;
+  --warn: #a15c07; --warn-soft: #fdf1dc; --hot: #f59e0b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+button, select, input, textarea { font: inherit; color: inherit; }
+header.top { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+.brand { font-weight: 650; font-size: 15px; }
+.brand small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border-radius: 999px; padding: 2px 10px; font-size: 12px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.chip.live { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.spacer { flex: 1; }
+.bar { display: flex; align-items: center; gap: 14px; padding: 10px 20px; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: #fbfcfd; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: none; padding: 5px 12px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+label.inline { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+select, input[type=text], textarea { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--card); }
+main { padding: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 18px; }
+.grid.phone { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card-head { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px 8px; }
+.card-title { font-weight: 600; }
+.card-id { color: var(--muted); font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+.card-states { display: flex; gap: 4px; padding: 0 14px 10px; flex-wrap: wrap; }
+.state-btn { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 1px 8px; font-size: 12px; cursor: pointer; color: var(--muted); }
+.state-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.frame-box { border-top: 1px solid var(--line); background: #e9edf2; overflow: hidden; position: relative; cursor: zoom-in; }
+.frame-box iframe { border: 0; transform-origin: 0 0; background: white; display: block; pointer-events: none; }
+.focus .frame-box iframe, .player .frame-box iframe { pointer-events: auto; }
+.focus .frame-box, .player .frame-box { cursor: default; border: 1px solid var(--line); border-radius: 10px; }
+.overlay { position: fixed; inset: 0; background: rgba(15, 23, 35, 0.55); z-index: 20; display: none; }
+.overlay.open { display: flex; }
+.focus { background: var(--paper); margin: 16px; border-radius: 14px; flex: 1; display: grid; grid-template-columns: 1fr 360px; overflow: hidden; }
+.focus-main { padding: 16px; overflow: auto; }
+.focus-side { border-left: 1px solid var(--line); background: var(--card); padding: 16px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.focus-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.close { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 6px; }
+.problem { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--bad-soft); color: var(--bad); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; word-break: break-word; }
+.comment { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.comment.resolved { opacity: 0.65; }
+.comment-meta { font-size: 12px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.comment-text { margin: 4px 0; white-space: pre-wrap; word-break: break-word; }
+.reply { border-left: 3px solid var(--line); padding-left: 8px; margin: 6px 0 0; font-size: 13px; }
+.comment-actions { display: flex; gap: 6px; margin-top: 6px; }
+.small-btn { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer; }
+.primary-btn { border: 0; background: var(--accent); color: white; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+.note { color: var(--muted); font-size: 13px; }
+.form { display: flex; flex-direction: column; gap: 6px; }
+.form textarea { min-height: 70px; resize: vertical; }
+.flows { display: grid; gap: 14px; max-width: 900px; }
+.flow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.flow ol { margin: 8px 0 10px 18px; padding: 0; color: var(--muted); }
+.player { background: var(--paper); margin: 16px; border-radius: 14px; flex: 1; padding: 16px; overflow: auto; }
+.step-caption { font-size: 15px; margin: 0 0 4px; }
+.kitgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.kit-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.kit-card .kit-text { padding: 12px 14px; }
+.kit-card code { display: block; font-size: 11.5px; background: var(--paper); border-radius: 6px; padding: 6px 8px; margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
+.kit-card iframe { width: 100%; height: 230px; border: 0; border-top: 1px solid var(--line); background: white; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Figma Lite review board<small id="project"></small></div>
+  <div class="chips" id="stats"></div>
+  <div class="spacer"></div>
+  <div class="chips"><span class="chip" id="mode"></span></div>
+</header>
+<div class="bar">
+  <div class="seg" role="group" aria-label="View" id="view-seg">
+    <button type="button" data-view="screens" aria-pressed="true">Screens</button>
+    <button type="button" data-view="flows" aria-pressed="false">Flows</button>
+    <button type="button" data-view="kit" aria-pressed="false">Kit</button>
+  </div>
+  <label class="inline">State <select id="state-pick"></select></label>
+  <div class="seg" role="group" aria-label="Theme" id="theme-seg"></div>
+  <div class="seg" role="group" aria-label="Width" id="width-seg">
+    <button type="button" data-width="desktop" aria-pressed="true">Desktop 1280</button>
+    <button type="button" data-width="phone" aria-pressed="false">Phone 390</button>
+  </div>
+</div>
+<main>
+  <section id="screens-view"><div class="grid" id="grid"></div></section>
+  <section id="flows-view" class="hidden"><div class="flows" id="flows"></div></section>
+  <section id="kit-view" class="hidden"><div class="kitgrid" id="kit"></div></section>
+</main>
+<div class="overlay" id="focus-overlay" role="dialog" aria-modal="true" aria-label="Screen"></div>
+<div class="overlay" id="player-overlay" role="dialog" aria-modal="true" aria-label="Flow"></div>
+<script type="application/json" id="fl-data">__FL_DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("fl-data").textContent);
+  var WIDTHS = { desktop: [1280, 800], phone: [390, 844] };
+  var LIVE = location.protocol === "http:" && (location.hostname === "127.0.0.1" || location.hostname === "localhost");
+  var ui = { view: "screens", state: "", theme: DATA.themes.indexOf("light") >= 0 ? "light" : DATA.themes[0], width: "desktop", cardState: {} };
+  var focusId = null;
+  var player = null;
+  var SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "onclick") node.addEventListener("click", attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+  function screenById(id) { return DATA.screens.filter(function (s) { return s.id === id; })[0]; }
+  function stateFor(screen) {
+    if (ui.cardState[screen.id] && screen.states.indexOf(ui.cardState[screen.id]) >= 0) return ui.cardState[screen.id];
+    if (ui.state && screen.states.indexOf(ui.state) >= 0) return ui.state;
+    return screen.states[screen.states.length - 1];
+  }
+  function openComments(id) { return (DATA.comments[id] || []).filter(function (c) { return c.status === "open"; }).length; }
+  function pageDoc(screen, state, extra) {
+    var p = screen.pages[state];
+    return "<!doctype html><html lang=\"en\" data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>" +
+      DATA.css.base + p.css + DATA.css.kit + (extra ? extra.css : "") + "</style></head><body>" + p.html + (extra ? extra.script : "") + "</body></html>";
+  }
+  function frame(doc, maxWidth, scripts) {
+    var size = WIDTHS[ui.width];
+    var scale = Math.min(1, maxWidth / size[0]);
+    var box = el("div", { "class": "frame-box" });
+    box.style.width = Math.round(size[0] * scale) + "px";
+    box.style.height = Math.round(size[1] * scale) + "px";
+    var iframe = el("iframe", { title: "Screen preview", sandbox: scripts ? "allow-scripts" : "" });
+    iframe.style.width = size[0] + "px";
+    iframe.style.height = size[1] + "px";
+    iframe.style.transform = "scale(" + scale + ")";
+    iframe.srcdoc = doc;
+    box.appendChild(iframe);
+    return { box: box, iframe: iframe };
+  }
+  function badges(screen) {
+    var out = [];
+    out.push(screen.problems.length ? el("span", { "class": "chip bad", text: screen.problems.length + " check problems" }) : el("span", { "class": "chip ok", text: "check passed" }));
+    var open = openComments(screen.id);
+    if (open) out.push(el("span", { "class": "chip warn", text: open + " open comments" }));
+    var approval = (DATA.approvals || {})[screen.id];
+    if (approval && approval.status === "current") out.push(el("span", { "class": "chip ok", text: "UI approved" }));
+    else if (approval && approval.status === "stale") out.push(el("span", { "class": "chip bad", text: "approval stale" }));
+    return out;
+  }
+  function stateButtons(screen, current, onPick) {
+    return screen.states.map(function (st) {
+      return el("button", { type: "button", "class": "state-btn", "aria-pressed": String(st === current), text: st, onclick: function (e) { e.stopPropagation(); onPick(st); } });
+    });
+  }
+
+  function renderStats() {
+    var states = DATA.screens.reduce(function (n, s) { return n + s.states.length; }, 0);
+    var problems = DATA.screens.reduce(function (n, s) { return n + s.problems.length; }, 0);
+    var open = DATA.screens.reduce(function (n, s) { return n + openComments(s.id); }, 0);
+    var stats = document.getElementById("stats");
+    stats.textContent = "";
+    stats.appendChild(el("span", { "class": "chip", text: DATA.screens.length + " screens, " + states + " states" }));
+    stats.appendChild(el("span", { "class": "chip", text: DATA.flows.length + " flows" }));
+    stats.appendChild(el("span", { "class": problems ? "chip bad" : "chip ok", text: problems ? problems + " check problems" : "fl check passed" }));
+    stats.appendChild(el("span", { "class": open ? "chip warn" : "chip", text: open + " open comments" }));
+    var mode = document.getElementById("mode");
+    mode.textContent = LIVE ? "Live: comments save to ui/comments" : "Read-only file: run fl serve to comment";
+    mode.className = LIVE ? "chip live" : "chip";
+  }
+  function renderControls() {
+    var pick = document.getElementById("state-pick");
+    pick.textContent = "";
+    pick.appendChild(el("option", { value: "", text: "Each screen's last state" }));
+    var all = [];
+    DATA.screens.forEach(function (s) { s.states.forEach(function (st) { if (all.indexOf(st) < 0) all.push(st); }); });
+    all.forEach(function (st) { pick.appendChild(el("option", { value: st, text: st })); });
+    pick.value = ui.state;
+    pick.onchange = function () { ui.state = pick.value; ui.cardState = {}; render(); };
+    var seg = document.getElementById("theme-seg");
+    seg.textContent = "";
+    DATA.themes.forEach(function (t) {
+      seg.appendChild(el("button", { type: "button", "aria-pressed": String(t === ui.theme), text: t.charAt(0).toUpperCase() + t.slice(1), onclick: function () { ui.theme = t; render(); } }));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#width-seg button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-width") === ui.width));
+      b.onclick = function () { ui.width = b.getAttribute("data-width"); render(); };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#view-seg button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === ui.view));
+      b.onclick = function () { ui.view = b.getAttribute("data-view"); render(); };
+    });
+  }
+  function renderGrid() {
+    var grid = document.getElementById("grid");
+    grid.className = ui.width === "phone" ? "grid phone" : "grid";
+    grid.textContent = "";
+    var maxW = ui.width === "phone" ? 234 : 480;
+    DATA.screens.forEach(function (screen) {
+      var state = stateFor(screen);
+      var f = frame(pageDoc(screen, state), maxW, false);
+      f.box.addEventListener("click", function () { openFocus(screen.id); });
+      var head = el("div", { "class": "card-head" }, [
+        el("div", {}, [el("div", { "class": "card-title", text: screen.title }), el("div", { "class": "card-id", text: screen.id })]),
+        el("div", { "class": "spacer" }),
+        el("div", { "class": "chips" }, badges(screen))
+      ]);
+      var states = el("div", { "class": "card-states" }, stateButtons(screen, state, function (st) { ui.cardState[screen.id] = st; render(); }));
+      states.appendChild(el("span", { "class": "spacer" }));
+      states.appendChild(el("button", { type: "button", "class": "small-btn", text: "Open", onclick: function () { openFocus(screen.id); } }));
+      grid.appendChild(el("article", { "class": "card", "data-screen": screen.id }, [head, states, f.box]));
+    });
+  }
+
+  function commentNode(screenId, c) {
+    var meta = el("div", { "class": "comment-meta" }, [
+      el("strong", { text: c.author }),
+      el("span", { text: c.at.replace("T", " ").replace("Z", " UTC") }),
+      c.state ? el("span", { "class": "chip", text: c.state }) : null,
+      c.target ? el("span", { "class": "chip", text: "on " + c.target }) : null,
+      el("span", { "class": c.status === "open" ? "chip warn" : "chip ok", text: c.status })
+    ]);
+    var node = el("div", { "class": "comment" + (c.status === "resolved" ? " resolved" : ""), "data-comment": c.id }, [meta, el("div", { "class": "comment-text", text: c.text })]);
+    (c.replies || []).forEach(function (r) {
+      node.appendChild(el("div", { "class": "reply" }, [el("strong", { text: r.author + ": " }), el("span", { text: r.text })]));
+    });
+    if (LIVE && c.status === "open") {
+      node.appendChild(el("div", { "class": "comment-actions" }, [
+        el("button", { type: "button", "class": "small-btn", text: "Reply", onclick: function () {
+          var text = window.prompt("Reply to " + c.author);
+          if (text) send({ action: "reply", screen: screenId, id: c.id, text: text, author: author() });
+        } }),
+        el("button", { type: "button", "class": "small-btn", text: "Resolve", onclick: function () { send({ action: "resolve", screen: screenId, id: c.id, author: author() }); } })
+      ]));
+    }
+    return node;
+  }
+  function author() {
+    var input = document.getElementById("author");
+    var name = (input && input.value.trim()) || "reviewer";
+    try { localStorage.setItem("fl-author", name); } catch (e) { /* storage may be off */ }
+    return name;
+  }
+  function send(payload) {
+    return fetch("/api/comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (doc) { if (!r.ok) throw new Error(doc.error || r.status); return doc; }); })
+      .then(refreshComments)
+      .catch(function (err) { window.alert("Could not save: " + err.message); });
+  }
+  function refreshComments() {
+    return fetch("/api/comments").then(function (r) { return r.json(); }).then(function (doc) { DATA.comments = doc.comments; render(); });
+  }
+  function openFocus(id) { focusId = id; renderFocus(); }
+  function closeFocus() { focusId = null; var o = document.getElementById("focus-overlay"); o.className = "overlay"; o.textContent = ""; }
+  function renderFocus() {
+    var overlay = document.getElementById("focus-overlay");
+    overlay.textContent = "";
+    if (!focusId) { overlay.className = "overlay"; return; }
+    overlay.className = "overlay open";
+    var screen = screenById(focusId);
+    var state = stateFor(screen);
+    var avail = Math.max(320, window.innerWidth - 32 - 360 - 40);
+    var f = frame(pageDoc(screen, state), avail, false);
+    var top = el("div", { "class": "focus-top" }, [
+      el("div", {}, [el("div", { "class": "card-title", text: screen.title }), el("div", { "class": "card-id", text: screen.id })]),
+      el("div", { "class": "card-states" }, stateButtons(screen, state, function (st) { ui.cardState[screen.id] = st; render(); })),
+      el("div", { "class": "spacer" }),
+      el("div", { "class": "chips" }, badges(screen)),
+      el("button", { type: "button", "class": "close", text: "Close", onclick: closeFocus })
+    ]);
+    var side = el("aside", { "class": "focus-side" });
+    if (screen.notes) side.appendChild(el("div", {}, [el("h2", { "class": "side", text: "Purpose" }), el("p", { "class": "note", text: screen.notes })]));
+    var checkBox = el("div", {}, [el("h2", { "class": "side", text: "fl check" })]);
+    if (!screen.problems.length) checkBox.appendChild(el("p", { "class": "note", text: "No problems in any state or theme." }));
+    screen.problems.forEach(function (p) { checkBox.appendChild(el("div", { "class": "problem", text: p.file + ":" + p.line + " [" + p.rule + "] " + p.message })); });
+    side.appendChild(checkBox);
+    var list = el("div", {}, [el("h2", { "class": "side", text: "Comments" })]);
+    var comments = DATA.comments[screen.id] || [];
+    if (!comments.length) list.appendChild(el("p", { "class": "note", text: "No comments yet." }));
+    comments.forEach(function (c) { list.appendChild(commentNode(screen.id, c)); });
+    side.appendChild(list);
+    if (LIVE) {
+      var saved = ""; try { saved = localStorage.getItem("fl-author") || ""; } catch (e) { saved = ""; }
+      var text = el("textarea", { id: "comment-text", placeholder: "What should change on this screen?" });
+      side.appendChild(el("div", { "class": "form" }, [
+        el("h2", { "class": "side", text: "Add a comment on the " + state + " state" }),
+        el("input", { type: "text", id: "author", placeholder: "Your name", value: saved }),
+        text,
+        el("button", { type: "button", "class": "primary-btn", text: "Add comment", onclick: function () {
+          if (text.value.trim()) send({ action: "add", screen: screen.id, state: state, text: text.value, author: author() });
+        } })
+      ]));
+    } else {
+      side.appendChild(el("p", { "class": "note", text: "This board was opened as a file, so comments are read-only. Run fl serve and open the address it prints to add, reply to and resolve comments, or use fl comment add." }));
+    }
+    overlay.appendChild(el("div", { "class": "focus" }, [el("div", { "class": "focus-main" }, [top, f.box]), side]));
+  }
+
+  function renderFlows() {
+    var box = document.getElementById("flows");
+    box.textContent = "";
+    if (!DATA.flows.length) box.appendChild(el("p", { "class": "note", text: "No flows yet. Add them to ui/flows/flows.yaml." }));
+    DATA.flows.forEach(function (flow, index) {
+      var steps = el("ol", {}, flow.steps.map(function (s) {
+        var from = screenById(s.screen), to = screenById(s.to);
+        return el("li", { text: (s.say || ("On " + (from ? from.title : s.screen) + ", click " + s.control)) + " \u2192 " + (to ? to.title : s.to) });
+      }));
+      box.appendChild(el("div", { "class": "flow", "data-flow": String(index) }, [
+        el("div", { "class": "card-title", text: flow.name }), steps,
+        el("button", { type: "button", "class": "primary-btn", text: "Play", onclick: function () { player = { flow: index, step: 0 }; renderPlayer(); } })
+      ]));
+    });
+  }
+  function hotspot(control) {
+    if (!SAFE_ID.test(control)) return { css: "", script: "" };
+    var sel = "[data-fl-id=\"" + control + "\"]";
+    return {
+      css: sel + "{outline:3px solid #f59e0b !important;outline-offset:3px;border-radius:6px;cursor:pointer;animation:flhot 1.2s ease-in-out infinite}@keyframes flhot{50%{outline-color:rgba(245,158,11,.35)}}",
+      script: "<script>document.addEventListener('click',function(e){e.preventDefault();if(e.target.closest('" + sel.replace(/"/g, '\\"') + "')){parent.postMessage({fl:'hotspot',id:'" + control + "'},'*');}},true);<\/script>"
+    };
+  }
+  function renderPlayer() {
+    var overlay = document.getElementById("player-overlay");
+    overlay.textContent = "";
+    if (!player) { overlay.className = "overlay"; return; }
+    overlay.className = "overlay open";
+    var flow = DATA.flows[player.flow];
+    var done = player.step >= flow.steps.length;
+    var step = done ? flow.steps[flow.steps.length - 1] : flow.steps[player.step];
+    var screen = screenById(done ? step.to : step.screen);
+    var state = done ? (step.to_state || screen.states[screen.states.length - 1]) : (step.state || stateFor(screen));
+    var avail = Math.max(320, window.innerWidth - 80);
+    var f = frame(pageDoc(screen, state, done ? null : hotspot(step.control)), avail, !done);
+    var caption = done ? "End of flow: " + screen.title : "Step " + (player.step + 1) + " of " + flow.steps.length + ": " + (step.say || ("click the outlined " + step.control + " on " + screen.title));
+    overlay.appendChild(el("div", { "class": "player" }, [
+      el("div", { "class": "focus-top" }, [
+        el("div", {}, [el("div", { "class": "card-id", text: flow.name }), el("p", { "class": "step-caption", text: caption })]),
+        el("div", { "class": "spacer" }),
+        el("button", { type: "button", "class": "small-btn", text: "Back", onclick: function () { if (player.step > 0) { player.step -= 1; renderPlayer(); } } }),
+        el("button", { type: "button", "class": "small-btn", text: "Next", onclick: function () { if (!done) { player.step += 1; renderPlayer(); } } }),
+        el("button", { type: "button", "class": "close", text: "Close", onclick: function () { player = null; renderPlayer(); } })
+      ]),
+      f.box
+    ]));
+    player.frame = f.iframe;
+  }
+  window.addEventListener("message", function (e) {
+    if (!player || !player.frame || e.source !== player.frame.contentWindow) return;
+    if (e.data && e.data.fl === "hotspot") { player.step += 1; renderPlayer(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (player) { player = null; renderPlayer(); } else if (focusId) closeFocus(); }
+  });
+
+  function renderKit() {
+    var box = document.getElementById("kit");
+    box.textContent = "";
+    DATA.kit.forEach(function (k) {
+      var iframe = el("iframe", { title: k.name + " example", sandbox: "" });
+      iframe.srcdoc = "<!doctype html><html data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>" + DATA.css.base + k.page.css + DATA.css.kit + "body{padding:16px}</style></head><body>" + k.page.html + "</body></html>";
+      box.appendChild(el("div", { "class": "kit-card", "data-kit": k.name }, [
+        el("div", { "class": "kit-text" }, [el("div", { "class": "card-title", text: k.name }), el("div", { "class": "note", text: k.usage }), el("code", { text: k.params }), el("code", { text: k.example })]),
+        iframe
+      ]));
+    });
+  }
+
+  function render() {
+    renderStats();
+    renderControls();
+    document.getElementById("screens-view").className = ui.view === "screens" ? "" : "hidden";
+    document.getElementById("flows-view").className = ui.view === "flows" ? "" : "hidden";
+    document.getElementById("kit-view").className = ui.view === "kit" ? "" : "hidden";
+    document.getElementById("project").textContent = DATA.project;
+    if (ui.view === "screens") renderGrid();
+    if (ui.view === "flows") renderFlows();
+    if (ui.view === "kit") renderKit();
+    if (focusId) renderFocus();
+    if (player) renderPlayer();
+  }
+  window.flBoard = { data: DATA, ui: ui, render: render, openFocus: openFocus, play: function (i) { player = { flow: i, step: 0 }; renderPlayer(); }, live: LIVE };
+  render();
+  if (LIVE) refreshComments();
+})();
+</script>
+</body>
+</html>

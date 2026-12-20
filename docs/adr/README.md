@@ -6,3 +6,4 @@ One file per decision, numbered in order. A change that makes or reverses a deci
 |---|---|---|
 | [ADR-0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [ADR-0002](0002-own-utility-css-instead-of-running-tailwind.md) | Own utility CSS instead of running Tailwind | Accepted |
+| [ADR-0004](0004-self-contained-board-file.md) | A self-contained board file | Accepted |

@@ -100,6 +100,116 @@ def check_cmd(
     finish(lambda: check_project(_project(root), screen), as_json)
 
 
+@app.command("board")
+def board_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
+    """Write the review board: one self-contained file at ui/build/board/index.html."""
+    from figma_lite.board import build_board
+
+    finish(lambda: build_board(_project(root)), as_json)
+
+
+@app.command("serve")
+def serve_cmd(
+    root: RootOpt = ".",
+    port: Annotated[int, typer.Option("--port", help="Port on 127.0.0.1.")] = 8765,
+) -> None:
+    """Serve the board on 127.0.0.1 so reviewers can add, reply to and resolve comments."""
+    from figma_lite.server import make_server
+
+    project = _project(root)
+    code, text = run_command(lambda: _ready(project), as_json=False)
+    if code != 0:
+        print(text, file=sys.stderr)
+        raise typer.Exit(code)
+    try:
+        server = make_server(project, port)
+    except OSError as error:
+        print(f"fl: cannot listen on 127.0.0.1:{port}: {error}", file=sys.stderr)
+        raise typer.Exit(4) from error
+    print(
+        f"Board at http://127.0.0.1:{server.server_address[1]}/ (this machine only). Ctrl+C stops."
+    )
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Stopped.")
+    finally:
+        server.server_close()
+
+
+def _ready(project: UiProject) -> CommandResult:
+    project.require_ui()
+    return CommandResult(command="serve", summary="ready")
+
+
+comment_app = typer.Typer(help="Review comments on screens.", no_args_is_help=True)
+app.add_typer(comment_app, name="comment")
+AuthorOpt = Annotated[str, typer.Option("--author", help="Who is writing.")]
+
+
+@comment_app.command("add")
+def comment_add(
+    screen: str,
+    text: str,
+    author: AuthorOpt = "reviewer",
+    state: Annotated[str | None, typer.Option("--state", help="Which state it is about.")] = None,
+    target: Annotated[str | None, typer.Option("--target", help="A control's data-fl-id.")] = None,
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Add a comment on a screen."""
+    from figma_lite.comments import add_comment
+
+    finish(
+        lambda: add_comment(
+            _project(root), screen, text, author=author, state=state, target=target
+        ),
+        as_json,
+    )
+
+
+@comment_app.command("list")
+def comment_list(
+    screen: Annotated[str | None, typer.Argument(help="One screen, or all.")] = None,
+    status: Annotated[str | None, typer.Option("--status", help="open or resolved")] = None,
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """List comments."""
+    from figma_lite.comments import list_comments
+
+    finish(lambda: list_comments(_project(root), screen, status), as_json)
+
+
+@comment_app.command("reply")
+def comment_reply(
+    screen: str,
+    comment_id: str,
+    text: str,
+    author: AuthorOpt = "reviewer",
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Reply to a comment."""
+    from figma_lite.comments import reply_comment
+
+    finish(lambda: reply_comment(_project(root), screen, comment_id, text, author=author), as_json)
+
+
+@comment_app.command("resolve")
+def comment_resolve(
+    screen: str,
+    comment_id: str,
+    author: AuthorOpt = "reviewer",
+    root: RootOpt = ".",
+    as_json: JsonOpt = False,
+) -> None:
+    """Mark a comment resolved."""
+    from figma_lite.comments import resolve_comment
+
+    finish(lambda: resolve_comment(_project(root), screen, comment_id, author=author), as_json)
+
+
 def main() -> None:
     """Entry point for the ``fl`` script."""
     app()

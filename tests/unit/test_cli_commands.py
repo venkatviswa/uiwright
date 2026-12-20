@@ -45,3 +45,27 @@ def test_check_exits_1_with_problems_and_0_when_clean(started: Path) -> None:
     good = runner.invoke(app, ["check", "--root", str(started), "--screen", "home", "--json"])
     assert good.exit_code == 0
     assert json.loads(good.output)["problems"] == []
+
+
+def test_comment_commands_and_board(started: Path) -> None:
+    from tests.conftest import write_screen
+
+    write_screen(started, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  full: {}\n")
+    root = ["--root", str(started)]
+    added = runner.invoke(app, ["comment", "add", "home", "Too plain", "--author", "Priya", *root])
+    assert added.exit_code == 0, added.output
+    assert (
+        runner.invoke(app, ["comment", "reply", "home", "c1", "Added a card", *root]).exit_code == 0
+    )
+    listed = runner.invoke(app, ["comment", "list", *root])
+    assert "home c1 [open] Priya: Too plain (1 replies)" in listed.output
+    assert runner.invoke(app, ["comment", "resolve", "home", "c1", *root]).exit_code == 0
+    assert runner.invoke(app, ["comment", "resolve", "home", "c1", *root]).exit_code == 3
+    board = runner.invoke(app, ["board", *root])
+    assert board.exit_code == 0
+    assert (started / "ui/build/board/index.html").is_file()
+
+
+def test_serve_refuses_without_ui(workdir: Path) -> None:
+    result = runner.invoke(app, ["serve", "--root", str(workdir)])
+    assert result.exit_code == 3

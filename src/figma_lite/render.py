@@ -10,7 +10,7 @@ from jinja2.sandbox import ImmutableSandboxedEnvironment
 from pydantic import BaseModel, ConfigDict
 
 from figma_lite.errors import RefusedError
-from figma_lite.kit import Kit, load_kit, make_env, render_template
+from figma_lite.kit import Kit, load_kit, make_env, render_source, render_template
 from figma_lite.outputs import BASE_CSS, tokens_css, utilities_for
 from figma_lite.project import UiProject, load_yaml
 from figma_lite.tokens import Tokens, load_tokens
@@ -69,14 +69,21 @@ class Renderer:
         )
         return states, markup
 
+    def base_css(self) -> str:
+        """Token variables and base styles: the same for every page."""
+        return tokens_css(self.tokens) + BASE_CSS
+
+    def page_css(self, markup: str) -> str:
+        """Only the utility classes this markup uses."""
+        return utilities_for(self.tokens, classes_in(markup))
+
+    def snippet(self, source: str) -> str:
+        """Render a template string with the kit (kit examples for the board)."""
+        return render_source(self.project, self.env, source)
+
     def page(self, screen_id: str, state: str, theme: str = DEFAULT_THEME) -> str:
         states, markup = self.body(screen_id, state)
-        css = (
-            tokens_css(self.tokens)
-            + BASE_CSS
-            + utilities_for(self.tokens, classes_in(markup))
-            + self.kit.css
-        )
+        css = self.base_css() + self.page_css(markup) + self.kit.css
         title = html.escape(f"{states.title} · {state}")
         return (
             "<!doctype html>\n"

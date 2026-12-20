@@ -130,8 +130,11 @@ def render_template(
     return str(_guard(project, lambda: env.get_template(name).render(**context)))
 
 
+def render_source(project: UiProject, env: ImmutableSandboxedEnvironment, source: str) -> str:
+    return str(_guard(project, lambda: env.from_string(source).render()))
+
+
 def render_snippet(project: UiProject, source: str) -> str:
     """Render a template string with the kit; used for kit examples and tests."""
     kit = load_kit(project)
-    env = make_env(project, kit)
-    return str(_guard(project, lambda: env.from_string(source).render()))
+    return render_source(project, make_env(project, kit), source)
