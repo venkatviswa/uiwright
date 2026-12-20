@@ -4,7 +4,7 @@
 - **SPEC IDs:** GATE-01, HND-01, SHOT-01, AC-04
 - **ADRs touched:** none
 - **Size:** one day
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
