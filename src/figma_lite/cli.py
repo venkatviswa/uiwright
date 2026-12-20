@@ -88,6 +88,18 @@ def build_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
     finish(lambda: build_all(_project(root)), as_json)
 
 
+@app.command("check")
+def check_cmd(
+    root: RootOpt = ".",
+    screen: Annotated[str | None, typer.Option("--screen", help="Check one screen only.")] = None,
+    as_json: JsonOpt = False,
+) -> None:
+    """Check screens against the kit, tokens, contrast (every theme) and flows. Exit 1 on problems."""
+    from figma_lite.lint import check_project
+
+    finish(lambda: check_project(_project(root), screen), as_json)
+
+
 def main() -> None:
     """Entry point for the ``fl`` script."""
     app()

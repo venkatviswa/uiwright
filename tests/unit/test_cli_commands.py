@@ -31,3 +31,17 @@ def test_build_without_ui_is_refused(workdir: Path) -> None:
     result = runner.invoke(app, ["build", "--root", str(workdir)])
     assert result.exit_code == 3
     assert "fl init" in result.output
+
+
+def test_check_exits_1_with_problems_and_0_when_clean(started: Path) -> None:
+    from tests.conftest import write_screen
+
+    states = "title: T\nstates:\n  full: {}\n"
+    write_screen(started, "home", '<main>\n<p style="x">a</p>\n</main>\n', states)
+    bad = runner.invoke(app, ["check", "--root", str(started)])
+    assert bad.exit_code == 1
+    assert "ui/screens/home/screen.html:2: [inline-style]" in bad.output
+    write_screen(started, "home", '<main class="p-4">\n<p class="text-fg">a</p>\n</main>\n', states)
+    good = runner.invoke(app, ["check", "--root", str(started), "--screen", "home", "--json"])
+    assert good.exit_code == 0
+    assert json.loads(good.output)["problems"] == []

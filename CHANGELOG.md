@@ -19,6 +19,7 @@ Release notes for Figma Lite. Each version lists Highlights first (what a user n
 - `scripts/check.sh` full gate and CI workflow (INT-001).
 - `fl init` writes a starter `ui/` folder; `fl build` turns W3C design tokens into CSS variables, utility classes, a Tailwind theme, Qt stylesheets and Python constants (INT-002, ADR-0002).
 - A starter kit of 12 components (button, field, select, checkbox, table, card, tabs, nav rail, dialog, toast, badge, empty state); `fl build` renders every screen in every state to a standalone page and writes a manifest (INT-003).
+- `fl check` finds raw colors, spacing off the scale, components outside the kit, raw interactive tags, inline styles, unknown classes, text below 4.5:1 contrast in any theme and broken flows, each with file, line and a fix (INT-004).
 
 ### Changed
 

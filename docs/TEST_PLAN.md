@@ -53,7 +53,7 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | `outputs.py` | `tests/unit/test_outputs.py` | CSS vars per theme; utilities per spacing step and semantic color; Tailwind theme; QSS per theme; Python constants import | INT-002 |
 | `kit.py` | `tests/unit/test_kit.py` | 12 components in kit.yaml match macro files; each macro renders `data-fl-component`; variants, states, errors and empty text; data escaped | INT-003 |
 | `render.py`, `build.py` | `tests/unit/test_render.py` | every screen and state rendered standalone; only used utilities inlined; unknown state, undefined variable and syntax error refused with file:line; sandbox blocks Python internals; manifest written | INT-003 |
-| `lint.py`, `contrast.py`, `flows.py`, `htmltree.py` | `tests/unit/test_lint.py` | one failing and one passing case per rule (raw color, spacing, unknown component, raw tag, inline style, unknown token, contrast, flow control) | INT-004 |
+| `lint.py`, `contrast.py`, `flows.py`, `htmltree.py` | `tests/unit/test_lint.py` | one failing and one passing case per rule (raw color, spacing, unknown component, raw tag, inline style, unknown token, unknown class, contrast per theme, flow screen and control); every starter kit example passes in light and dark; WCAG ratio | INT-004 |
 | `board.py` | `tests/unit/test_board.py` | self-contained; every screen, state, flow and comment present; width presets | INT-005 |
 | `comments.py`, `server.py` | `tests/unit/test_comments.py` | add, reply, resolve, list; unknown screen refused; API handler adds and resolves | INT-005 |
 | `gate.py` | `tests/unit/test_gate.py` | approve writes hash; refuses with lint problems or open comments; token change makes it stale | INT-006 |

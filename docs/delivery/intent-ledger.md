@@ -7,7 +7,7 @@ One row per intent: what it was for (SPEC IDs), where it landed (commit or PR) a
 | INT-001 | Repo skeleton and gates | CLI-01, CON-01, CON-03 | bc1ac98 | v0.1.0 (planned) | done |  |
 | INT-002 | Tokens and their build outputs | TOK-01, TOK-02, CLI-02 | 55fa237 | v0.1.0 (planned) | done |  |
 | INT-003 | Kit and screen rendering | KIT-01, SCR-01, SCR-02 | a5d588a | v0.1.0 (planned) | done |  |
-| INT-004 | fl check | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01 | — | v0.1.0 (planned) | planned |  |
+| INT-004 | fl check | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01 | — | v0.1.0 (planned) | in progress |  |
 | INT-005 | Board, flows and comments | BRD-01, BRD-02, BRD-03 | — | v0.1.0 (planned) | planned |  |
 | INT-006 | UI-approved gate and handoff | GATE-01, HND-01, SHOT-01 | — | v0.1.0 (planned) | planned |  |
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | — | v0.1.0 (planned) | planned |  |
