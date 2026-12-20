@@ -61,7 +61,8 @@ Everything is a file in the project's `ui/` folder. `fl` reads the sources (toke
 | `screenshot.py` | `fl screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
 | `starter/` | Package data: starter tokens (W3C JSON), theme files, 12 kit macros and `kit.yaml` | CLI-02, KIT-01 | INT-002 |
 | `assets/board.html` | Board page template (vanilla JS and CSS, no external files) | BRD-01 | INT-005 |
-| `scripts/demo.py` | Runs the example from ask to handoff in a temporary copy and writes a transcript | DEMO-01 | INT-007 |
+| `scripts/demo.py` | Runs the example from ask to handoff in `demo-run/` (or `--out`), applying the recorded drafts (ADR-0003), and writes `transcript.md` | DEMO-01 | INT-007 |
+| `examples/import-flow/` | The synthetic DataLoader++ import flow: the ask and Claude's three recorded drafts | DEMO-01 | INT-007 |
 | `skill/figma-lite/` | The Claude skill folder; `scripts/build_skill_zip.py` zips it | SKL-01 | INT-007 |
 
 ## 4. Data model

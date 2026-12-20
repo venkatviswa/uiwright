@@ -7,8 +7,8 @@ Living document. Each intent updates its rows in the same commit: tests built, t
 | Layer | Folder | What it proves | Network |
 |---|---|---|---|
 | Unit and property | `tests/unit/` | One module at a time: token resolution, outputs, kit, render, each lint rule, board, comments, gate, handoff, CLI contract | Blocked |
-| Integration | `tests/integration/` | The CLI end to end on the example project, and the demo script | Blocked |
-| Security | `tests/security/` | The rules in AGENTS.md "This repository" and THREAT_MODEL.md | Blocked |
+| Integration | `tests/integration/` | The CLI end to end on the example project, and the demo script | Written |
+| Security | `tests/security/` | The rules in AGENTS.md "This repository" and THREAT_MODEL.md | Written |
 | Live | any folder, marker `live` | A real headless browser for `fl screenshot`; skipped unless `-m live` | Allowed |
 
 Network is blocked for every test that is not `live` (a socket guard fixture fails the test on any connection). The `fl serve` test binds a real socket on 127.0.0.1 and talks to it through a test client that does not open a network connection (it calls the handler directly).
@@ -26,7 +26,7 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 
 1. `uv lock --check`
 2. `uv run ruff check .` and `uv run ruff format --check .`
-3. `uv run mypy src tests scripts`
+3. `uv run mypy src tests scripts/demo.py scripts/build_skill_zip.py` (scripts/ain is ain-kit's own tooling)
 4. `python -I scripts/ain/scan_secrets.py --tracked`
 5. `uv run pytest --cov` (not `live`), with the coverage floor from `pyproject.toml` (85%)
 6. `uv audit` (skipped only with `--no-audit` on an offline machine, and reported)
@@ -36,9 +36,9 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | Test | Rule it proves | SPEC | Release |
 |---|---|---|---|
 | `tests/conftest.py::_no_network` with every test | No test opens a network connection | CON-01 | 0.1.0 |
-| `tests/security/test_offline.py` | `fl serve` binds 127.0.0.1 only; the package source names no remote host | CON-01, BRD-03 | 0.1.0 |
-| `tests/security/test_refusals.py` | Exit 3 leaves `ui/` byte-for-byte unchanged (init over files, bad tokens, stale handoff) | CLI-01 | 0.1.0 |
-| `tests/security/test_inputs.py` | YAML tags that build Python objects are refused; screen data with HTML is escaped | THR-02, THR-03 | 0.1.0 |
+| `tests/security/test_offline.py` | no network client imports in the package; `fl serve` binds 127.0.0.1 only; the board template names no external URL | CON-01, BRD-03 | 0.1.0 |
+| `tests/security/test_refusals.py` | Exit 3 leaves `ui/` byte-for-byte unchanged (init over files, handoff without approval, approve with problems) | CLI-01 | 0.1.0 |
+| `tests/security/test_inputs.py` | YAML tags that build Python objects are refused; templates cannot reach Python internals; state and comment text is escaped in the board | THR-02, THR-03 | 0.1.0 |
 | `tests/unit/test_board.py::test_board_loads_nothing_external` | The board loads nothing from outside the file | BRD-01, AC-03 | 0.1.0 |
 | `tests/unit/test_gate.py::test_token_change_makes_approval_stale` | Handoff only from a current approval | GATE-01, AC-04 | 0.1.0 |
 
@@ -61,10 +61,9 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | `gate.py` | `tests/unit/test_gate.py` | approve writes hash; refuses with lint problems or open comments; changes to tokens, kit, states or flows make it stale | INT-006 |
 | `handoff.py` | `tests/unit/test_handoff.py` | md and json written with layout tree, components, tokens, states, interactions, checks; refuses when not approved | INT-006 |
 | `screenshot.py` | `tests/unit/test_screenshot.py` | says plainly when Playwright is missing (exit 3); one PNG per state and theme against a stand-in for Playwright; a real Chromium run is a manual check on a Mac | INT-006 |
-| CLI end to end | `tests/integration/test_cli_flow.py` | init, build, check, board, comment, approve, handoff through the CLI runner with `--json` | INT-007 |
-| `scripts/demo.py` | `tests/integration/test_demo.py` | AC-01, AC-02, AC-05 | INT-007 |
-| `scripts/build_skill_zip.py` | `tests/unit/test_skill_zip.py` | zip holds SKILL.md at its root folder and nothing outside it | INT-007 |
+| `scripts/demo.py` | `tests/integration/test_demo.py` | the demo in-process with the socket guard on: AC-01, AC-02, AC-03, AC-04, AC-05, open comment blocks approval | INT-007 |
+| `scripts/build_skill_zip.py`, `skill/` | `tests/integration/test_skill.py` | zip holds SKILL.md with valid front matter in one folder, same bytes each build; the skill's reference example passes `fl check` | INT-007 |
 
 ## 6. Acceptance
 
-AC-01, AC-02 and AC-05 are automated in `tests/integration/test_demo.py`; AC-03 and AC-04 in the unit tests named in SPEC §5. The owner's acceptance check is by hand: open `ui/build/board/index.html` from the demo output, switch states and themes, play the import flow, then read one handoff file and judge whether a coding agent could build the screen from it.
+AC-01 to AC-05 are automated in `tests/integration/test_demo.py` (AC-03 and AC-04 also in the unit tests named in SPEC §5). The owner's acceptance check is by hand: open `ui/build/board/index.html` from the demo output, switch states and themes, play the import flow, then read one handoff file and judge whether a coding agent could build the screen from it.

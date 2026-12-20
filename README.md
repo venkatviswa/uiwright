@@ -1,19 +1,74 @@
 # Figma Lite
 
-<!-- TODO(owner): one paragraph on what Figma Lite does and for whom. /ain-init-project fills this from the spec. -->
+Screens as code for apps built with Claude. You describe a screen in plain words; Claude drafts it from your own component kit and design tokens; the `fl` command line checks it, renders every state in light and dark, and builds a local review board where people compare screens and leave comments. Once a person approves a screen, `fl handoff` writes one file per screen that a coding agent builds from. Everything runs on your machine with no network.
 
-**Status:** pre-release. See [BUILD_PLAN.md](BUILD_PLAN.md).
+It is not a drawing tool and has no shared canvas. It is for teams that already build with Claude and want the UI agreed before the code is written.
 
-## Quickstart
+**Status:** 0.1.0, offline demo. See [BUILD_PLAN.md](BUILD_PLAN.md) for what is next and its known issues.
 
-> Placeholder until the first runnable build.
+## Run the demo on a Mac
+
+You need [uv](https://docs.astral.sh/uv/) (`brew install uv`). uv fetches Python 3.14 itself if you don't have it.
 
 ```bash
-uv sync --frozen
-uv run figma-lite --help
+cd figma-lite
+uv sync
+uv run python scripts/demo.py
+open demo-run/project/ui/build/board/index.html
 ```
 
-Requirements: Python 3.14 and uv.
+The demo takes the DataLoader++ import example (`examples/import-flow/`, all synthetic) through 20 steps: the ask, Claude's first draft, `fl check` catching a raw button and hex colors, the fix, the board, a reviewer's comment, approval refused while that comment is open, the revision, approval of all three screens and the handoff. Claude's drafts are recorded files so it runs offline ([ADR-0003](docs/adr/0003-recorded-claude-drafts-in-the-demo.md)). It writes:
+
+- `demo-run/transcript.md`: every command, its output and exit code
+- `demo-run/project/ui/build/board/index.html`: the review board (one file; open it straight from Finder)
+- `demo-run/project/ui/handoff/*.md` and `*.json`: what a coding agent builds from
+
+To comment from the board itself instead of the command line:
+
+```bash
+uv run fl serve --root demo-run/project
+```
+
+Then open the address it prints (127.0.0.1 only, this machine).
+
+## Use it on your own project
+
+```bash
+uv run fl init --root ~/code/my-app        # ui/ with tokens, the kit and empty screens
+# ask Claude (with the skill) to draft screens into ui/screens/
+uv run fl check --root ~/code/my-app       # fix what it lists
+uv run fl board --root ~/code/my-app
+uv run fl approve import-file --by "Your Name" --root ~/code/my-app
+uv run fl handoff --root ~/code/my-app
+```
+
+`uv run fl --help` lists every command. Exit codes: 0 done, 1 problems found, 2 usage error, 3 refused, 4 internal error. Every command takes `--json`.
+
+Optional screenshots (one PNG per state and theme):
+
+```bash
+uv sync --extra screenshots
+uv run playwright install chromium
+uv run fl screenshot --root demo-run/project
+```
+
+## The Claude skill
+
+`skill/figma-lite/` tells Claude how to draft screens from your kit, run `fl check` until clean, answer review comments and wait for a person's approval before the handoff. Build the uploadable zip with:
+
+```bash
+uv run python scripts/build_skill_zip.py     # writes dist/figma-lite-skill.zip
+```
+
+Upload that zip as a custom skill in Claude; on a company account, upload it there the same way.
+
+## For developers
+
+```bash
+bash scripts/check.sh      # ruff, mypy, secrets scan, pytest with coverage, uv audit
+```
+
+Requirements: Python 3.14 and uv. Built intent by intent with ain-kit; see [CLAUDE.md](CLAUDE.md).
 
 ## Docs map
 
@@ -40,4 +95,4 @@ Scaffolded with [ain-kit](https://github.com/venkatviswa/ain-kit) v0.2.1.
 
 ## License
 
-<!-- TODO(owner): license. -->
+Not chosen yet; private repository.

@@ -98,7 +98,7 @@ def approve(
     if open_ids:
         word = "comment" if len(open_ids) == 1 else "comments"
         raise RefusedError(
-            f"{screen} has {len(open_ids)} open {word} ({', '.join(open_ids)}); resolve them first"
+            f"{screen} has {len(open_ids)} open {word} ({', '.join(open_ids)}); resolve {'it' if len(open_ids) == 1 else 'them'} first"
         )
     if not by.strip():
         raise RefusedError("an approval needs a name (--by)")

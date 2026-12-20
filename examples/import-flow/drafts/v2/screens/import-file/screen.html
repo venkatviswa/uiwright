@@ -1,0 +1,27 @@
+{%- set nav = [{"label": "Import", "icon": "upload"}, {"label": "Map", "icon": "map"}, {"label": "Load", "icon": "play"}, {"label": "History", "icon": "history"}, {"label": "Settings", "icon": "settings"}] -%}
+<div class="flex min-h-screen">
+  {{ kit.nav_rail(nav, active="Import", product="DataLoader++", id="nav") }}
+  <main class="flex-1 min-w-0 p-8 flex flex-col gap-6">
+    <header class="flex flex-col gap-1">
+      <p class="text-sm text-fg-muted uppercase tracking-wide">Step 1 of 3</p>
+      <h1 class="text-2xl font-semibold">Choose a file</h1>
+    </header>
+    {% if state == "empty" %}
+      {{ kit.empty_state("No file yet", body="Choose a CSV with a header row. Files up to 50 MB.", action={"label": "Choose file", "id": "choose-file"}, id="no-file") }}
+    {% else %}
+      {% call kit.card(file, subtitle=(size ~ " · " ~ rows ~ " rows") if state == "full" else ("Could not read this file" if state == "error" else "Reading the file"), id="file-card") %}
+        {% if state == "loading" %}
+          {{ kit.table(["Name", "Industry", "City"], [], state="loading", id="preview") }}
+        {% elif state == "error" %}
+          {{ kit.field("File", "file", value=file, error=error, id="file-field") }}
+        {% else %}
+          {{ kit.table(["Name", "Industry", "City"], preview, caption="First five rows", id="preview") }}
+        {% endif %}
+      {% endcall %}
+      <div class="flex justify-end gap-3">
+        {{ kit.button("Choose another file", variant="secondary", id="choose-again") }}
+        {{ kit.button("Next: map fields", state="default" if state == "full" else "disabled", id="next-map") }}
+      </div>
+    {% endif %}
+  </main>
+</div>

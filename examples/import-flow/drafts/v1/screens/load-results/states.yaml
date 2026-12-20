@@ -1,0 +1,14 @@
+title: Load results
+states:
+  loading:
+    progress: Loading 600 of 1,240 rows
+  full:
+    done: 1,236
+    failed: 4
+    rows:
+      - {Row: "18", Name: Cedar & Pine Co, Result: {badge: Duplicate, tone: warning}}
+      - {Row: "203", Name: Harbor Point LLC, Result: {badge: Missing Name, tone: danger}}
+      - {Row: "577", Name: Oakline Foods, Result: {badge: Bad picklist, tone: danger}}
+      - {Row: "1102", Name: Sable Analytics, Result: {badge: Duplicate, tone: warning}}
+  error:
+    message: Salesforce refused the session. Sign in again to finish the last 640 rows.

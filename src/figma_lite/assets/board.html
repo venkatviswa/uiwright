@@ -153,7 +153,7 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     var out = [];
     out.push(screen.problems.length ? el("span", { "class": "chip bad", text: screen.problems.length + " check problems" }) : el("span", { "class": "chip ok", text: "check passed" }));
     var open = openComments(screen.id);
-    if (open) out.push(el("span", { "class": "chip warn", text: open + " open comments" }));
+    if (open) out.push(el("span", { "class": "chip warn", text: count(open, "open comment") }));
     var approval = (DATA.approvals || {})[screen.id];
     if (approval && approval.status === "current") out.push(el("span", { "class": "chip ok", text: "UI approved" }));
     else if (approval && approval.status === "stale") out.push(el("span", { "class": "chip bad", text: "approval stale" }));
@@ -169,12 +169,13 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     var states = DATA.screens.reduce(function (n, s) { return n + s.states.length; }, 0);
     var problems = DATA.screens.reduce(function (n, s) { return n + s.problems.length; }, 0);
     var open = DATA.screens.reduce(function (n, s) { return n + openComments(s.id); }, 0);
+    function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
     var stats = document.getElementById("stats");
     stats.textContent = "";
-    stats.appendChild(el("span", { "class": "chip", text: DATA.screens.length + " screens, " + states + " states" }));
-    stats.appendChild(el("span", { "class": "chip", text: DATA.flows.length + " flows" }));
-    stats.appendChild(el("span", { "class": problems ? "chip bad" : "chip ok", text: problems ? problems + " check problems" : "fl check passed" }));
-    stats.appendChild(el("span", { "class": open ? "chip warn" : "chip", text: open + " open comments" }));
+    stats.appendChild(el("span", { "class": "chip", text: count(DATA.screens.length, "screen") + ", " + count(states, "state") }));
+    stats.appendChild(el("span", { "class": "chip", text: count(DATA.flows.length, "flow") }));
+    stats.appendChild(el("span", { "class": problems ? "chip bad" : "chip ok", text: problems ? count(problems, "check problem") : "fl check passed" }));
+    stats.appendChild(el("span", { "class": open ? "chip warn" : "chip", text: count(open, "open comment") }));
     var mode = document.getElementById("mode");
     mode.textContent = LIVE ? "Live: comments save to ui/comments" : "Read-only file: run fl serve to comment";
     mode.className = LIVE ? "chip live" : "chip";

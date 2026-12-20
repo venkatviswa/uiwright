@@ -1,0 +1,20 @@
+title: Choose a file
+states:
+  empty:
+    file: null
+  loading:
+    file: accounts-2026-12.csv
+    reading: true
+  error:
+    file: accounts-2026-12.csv
+    error: Row 1 has 3 empty column names. Add a header row and choose the file again.
+  full:
+    file: accounts-2026-12.csv
+    size: 2.4 MB
+    rows: 1,240
+    preview:
+      - {Name: Northwind Trading, Industry: Retail, City: Leesburg}
+      - {Name: Blue Fjord Labs, Industry: Biotech, City: Reston}
+      - {Name: Cedar & Pine Co, Industry: Construction, City: Ashburn}
+      - {Name: Lumen Health Partners, Industry: Healthcare, City: Herndon}
+      - {Name: Quarry Street Bank, Industry: Finance, City: Sterling}

@@ -1,0 +1,16 @@
+title: Map fields
+states:
+  full:
+    object: Account
+    unmapped: 0
+    rows:
+      - {Column: Name, Field: Account Name, Status: {badge: Mapped, tone: success}}
+      - {Column: Industry, Field: Industry, Status: {badge: Mapped, tone: success}}
+      - {Column: City, Field: Billing City, Status: {badge: Mapped, tone: success}}
+  error:
+    object: Account
+    unmapped: 1
+    rows:
+      - {Column: Name, Field: "—", Status: {badge: Required, tone: danger}}
+      - {Column: Industry, Field: Industry, Status: {badge: Mapped, tone: success}}
+      - {Column: City, Field: Billing City, Status: {badge: Mapped, tone: success}}

@@ -1,0 +1,25 @@
+{%- set nav = [{"label": "Import", "icon": "upload"}, {"label": "Map", "icon": "map"}, {"label": "Load", "icon": "play"}, {"label": "History", "icon": "history"}, {"label": "Settings", "icon": "settings"}] -%}
+<div class="flex min-h-screen">
+  {{ kit.nav_rail(nav, active="Load", product="DataLoader++", id="nav") }}
+  <main class="flex-1 min-w-0 p-8 flex flex-col gap-6">
+    <header class="flex flex-col gap-1">
+      <p class="text-sm text-fg-muted uppercase tracking-wide">Step 3 of 3</p>
+      <h1 class="text-2xl font-semibold">Load results</h1>
+    </header>
+    {% if state == "loading" %}
+      <p class="text-sm text-fg-muted">{{ progress }}</p>
+      {{ kit.table(["Row", "Name", "Result"], [], state="loading", id="results") }}
+    {% elif state == "error" %}
+      {% call kit.dialog("Load stopped", actions=[{"label": "Sign in again", "variant": "primary", "id": "sign-in"}, {"label": "Close", "variant": "secondary", "id": "close"}], tone="danger", id="stopped") %}
+        <p class="text-sm">{{ message }}</p>
+      {% endcall %}
+    {% else %}
+      {{ kit.toast("Load finished", tone="success", id="done-toast") }}
+      {{ kit.table(["Row", "Name", "Result"], rows, caption="Rows that failed", id="results") }}
+      <div class="flex justify-end gap-3">
+        {{ kit.button("Download failed rows", variant="secondary", id="download-failed") }}
+        {{ kit.button("Start a new import", id="new-import") }}
+      </div>
+    {% endif %}
+  </main>
+</div>

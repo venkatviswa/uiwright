@@ -1,0 +1,19 @@
+{%- set nav = [{"label": "Import", "icon": "upload"}, {"label": "Map", "icon": "map"}, {"label": "Load", "icon": "play"}, {"label": "History", "icon": "history"}, {"label": "Settings", "icon": "settings"}] -%}
+<div class="flex min-h-screen">
+  {{ kit.nav_rail(nav, active="Map", product="DataLoader++", id="nav") }}
+  <main class="flex-1 min-w-0 p-8 flex flex-col gap-6">
+    <header class="flex flex-col gap-1">
+      <p class="text-sm text-fg-muted uppercase tracking-wide">Step 2 of 3</p>
+      <h1 class="text-2xl font-semibold">Map fields</h1>
+    </header>
+    <div class="grid grid-cols-3 gap-4">
+      {{ kit.select("Salesforce object", "object", ["Account", "Contact", "Lead"], value=object, id="object") }}
+    </div>
+    {{ kit.tabs(["All columns", {"label": "Unmapped", "count": unmapped}], active="All columns", id="map-tabs") }}
+    {{ kit.table(["Column", "Field", "Status"], rows, caption="Column mapping", id="mapping") }}
+    <div class="flex justify-end gap-3">
+      {{ kit.button("Back", variant="ghost", id="back") }}
+      {{ kit.button("Start load", state="disabled" if unmapped else "default", id="start-load") }}
+    </div>
+  </main>
+</div>

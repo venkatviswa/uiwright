@@ -15,4 +15,4 @@ We aim to acknowledge a report within 3 business days and to agree on a fix and 
 
 ## What counts
 
-<!-- TODO(owner): what is in scope for Figma Lite, pointing at docs/THREAT_MODEL.md. -->
+In scope: the `fl` command line, the local comments API that `fl serve` runs on 127.0.0.1, the generated review board file, and the skill in `skill/figma-lite/`. The threats and the tests that cover them are in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).

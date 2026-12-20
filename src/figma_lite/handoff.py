@@ -78,7 +78,8 @@ def _components(bodies: dict[str, str]) -> list[dict[str, Any]]:
             if variant:
                 entry["variant"] = variant.group(1)
             entry.setdefault("label", _text_of(node)[:60])
-            entry["states"].append(state)
+            if state not in entry["states"]:
+                entry["states"].append(state)
     return list(found.values())
 
 
@@ -121,7 +122,7 @@ def handoff_data(project: UiProject, screen: str, renderer: Renderer) -> dict[st
     notes_path = project.screens_dir / screen / "notes.md"
     notes_text = notes_path.read_text(encoding="utf-8") if notes_path.is_file() else ""
     intent = INTENT.search(notes_text)
-    last_state = list(states.states)[-1]
+    layout_state = max(states.states, key=lambda s: bodies[s].count("data-fl-component"))
     interactions = [
         {"flow": flow.name, "control": step.control, "to": step.to}
         for flow in load_flows(project).flows
@@ -137,8 +138,8 @@ def handoff_data(project: UiProject, screen: str, renderer: Renderer) -> dict[st
         "approval": {"by": approval.by, "at": approval.at, "hash": approval.hash},
         "states": list(states.states),
         "state_data": {k: sorted(v) for k, v in states.states.items()},
-        "layout": _layout(parse(bodies[last_state])),
-        "layout_state": last_state,
+        "layout": _layout(parse(bodies[layout_state])),
+        "layout_state": layout_state,
         "components": components,
         "tokens": _tokens(renderer, bodies),
         "interactions": interactions,
@@ -245,6 +246,7 @@ def _markdown(d: dict[str, Any]) -> str:
             f"- Colors: {', '.join(t['colors'])}",
             f"- Spacing steps: {', '.join(t['spacing']) or 'none'}",
             f"- Font sizes: {', '.join(t['font_sizes']) or 'base'}",
+            "- Kit components carry their own token styles in ui/kit/kit.css.",
             f"- Web: {d['build']['web']}",
             f"- Qt: {d['build']['qt']}",
             "",

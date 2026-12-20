@@ -28,5 +28,6 @@ Add one line per issue under the release that will fix it. Remove the line in th
 
 ### Before 0.2.0
 
-- Screenshots were not exercised in the build sandbox (no Chromium there); `fl screenshot` is tested only for its "Playwright not installed" path.
+- Screenshots were not taken with a real browser in the build sandbox (no Chromium could run there); `fl screenshot` is tested for its "Playwright not installed" path and against a stand-in for Playwright. First real run is on a Mac.
+- `uv audit` was not run in the build sandbox (the vulnerability database was unreachable); run `bash scripts/check.sh` once online.
 - Tailwind is not run; screens use fl's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.

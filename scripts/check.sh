@@ -11,7 +11,7 @@ done
 echo "== uv lock --check";            uv lock --check
 echo "== ruff check";                 uv run --locked ruff check .
 echo "== ruff format --check";        uv run --locked ruff format --check .
-echo "== mypy";                       uv run --locked mypy src tests
+echo "== mypy";                       uv run --locked mypy src tests scripts/demo.py scripts/build_skill_zip.py
 echo "== secrets scan";               uv run --locked python -I scripts/ain/scan_secrets.py --tracked
 echo "== pytest with coverage";       uv run --locked pytest --cov --cov-report=term-missing ${args[@]+"${args[@]}"}
 if [[ $audit == 1 ]]; then

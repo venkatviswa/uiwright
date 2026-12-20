@@ -1,0 +1,15 @@
+flows:
+  - name: Import a CSV
+    steps:
+      - screen: import-file
+        state: full
+        control: next-map
+        to: map-fields
+        to_state: full
+        say: The file reads cleanly, so Next opens the mapping.
+      - screen: map-fields
+        state: full
+        control: start-load
+        to: load-results
+        to_state: full
+        say: Every required field is mapped, so Start load runs the load.
