@@ -4,7 +4,7 @@
 - **SPEC IDs:** CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01
 - **ADRs touched:** none
 - **Size:** one day
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
