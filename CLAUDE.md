@@ -79,4 +79,4 @@ INT-NNN and commit hash · tests added / total passing · each gate and its resu
 
 ## 8. Status
 
-Current release: 0.1.0 Offline demo. Next intent: see the first row that is not done in `docs/delivery/intent-ledger.md`.
+Current release: 0.1.0 Offline demo. All seven intents are done (December 20, 2026); the release is not tagged yet. Next: the owner runs the demo on a Mac and checks the board by eye, then the open decisions for 0.2.0 in SPEC §7.1. Known gaps are in BUILD_PLAN.md "Known issues".

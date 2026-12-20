@@ -4,7 +4,7 @@
 - **SPEC IDs:** DEMO-01, SKL-01, AC-01, AC-02, AC-03, AC-04, AC-05
 - **ADRs touched:** ADR-0003
 - **Size:** one day
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
