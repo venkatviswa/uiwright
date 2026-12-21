@@ -1,0 +1,5 @@
+# Keep LF line endings on every OS, so the skill zip, screen files and
+# recorded drafts are byte-identical on Windows, macOS and Linux.
+* text=auto eol=lf
+*.png binary
+*.zip binary

@@ -34,7 +34,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 
 ### Fixed
 
-- Nothing yet.
+- On Windows, git turned line endings into CRLF, so the skill zip's SKILL.md front matter did not match and CI failed; `.gitattributes` now keeps LF everywhere.
 
 ### Security
 
