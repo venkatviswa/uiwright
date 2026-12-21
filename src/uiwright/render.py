@@ -9,7 +9,9 @@ from typing import Any
 from jinja2.sandbox import ImmutableSandboxedEnvironment
 from pydantic import BaseModel, ConfigDict
 
+from uiwright.apps import AppConfig, AppType, load_app, screen_app
 from uiwright.errors import RefusedError
+from uiwright.frames import frame_css, frame_html
 from uiwright.kit import Kit, load_kit, make_env, render_source, render_template
 from uiwright.outputs import BASE_CSS, tokens_css, utilities_for
 from uiwright.project import UiProject, load_yaml
@@ -25,6 +27,7 @@ class ScreenStates(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     title: str
+    app_type: AppType | None = None
     states: dict[str, dict[str, Any]]
 
 
@@ -51,12 +54,13 @@ class Renderer:
     tokens: Tokens
     kit: Kit
     env: ImmutableSandboxedEnvironment
+    app: AppConfig
 
     @classmethod
     def open(cls, project: UiProject) -> Renderer:
         tokens = load_tokens(project)
         kit = load_kit(project)
-        return cls(project, tokens, kit, make_env(project, kit))
+        return cls(project, tokens, kit, make_env(project, kit), load_app(project))
 
     def body(self, screen_id: str, state: str) -> tuple[ScreenStates, str]:
         states = load_states(self.project, screen_id)
@@ -68,6 +72,12 @@ class Renderer:
             self.project, self.env, f"screens/{screen_id}/screen.html", context
         )
         return states, markup
+
+    def framed(self, screen_id: str, state: str) -> tuple[ScreenStates, str]:
+        """The screen inside the frame of its app type; the bare markup when it has none."""
+        states, markup = self.body(screen_id, state)
+        app_type = states.app_type or self.app.app_type
+        return states, frame_html(app_type, self.app.name, screen_id, states.title, markup)
 
     def base_css(self) -> str:
         """Token variables and base styles: the same for every page."""
@@ -82,8 +92,9 @@ class Renderer:
         return render_source(self.project, self.env, source)
 
     def page(self, screen_id: str, state: str, theme: str = DEFAULT_THEME) -> str:
-        states, markup = self.body(screen_id, state)
-        css = self.base_css() + self.page_css(markup) + self.kit.css
+        states, markup = self.framed(screen_id, state)
+        app_type = screen_app(self.project, screen_id)
+        css = self.base_css() + self.page_css(markup) + self.kit.css + frame_css(app_type)
         title = html.escape(f"{states.title} · {state}")
         return (
             "<!doctype html>\n"

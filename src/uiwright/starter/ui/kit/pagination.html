@@ -1,0 +1,6 @@
+{% macro pagination(shown, previous=true, next=true, id=none) -%}
+<nav class="uiw-pages" aria-label="Pages" data-uiw-component="pagination"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <span>{{ shown }}</span>
+  <span class="uiw-pages-buttons"><button type="button" class="uiw-page"{% if not previous %} disabled{% endif %}>Previous</button><button type="button" class="uiw-page"{% if not next %} disabled{% endif %}>Next</button></span>
+</nav>
+{%- endmacro %}

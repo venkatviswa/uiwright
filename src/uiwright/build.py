@@ -1,9 +1,11 @@
 """uiw build: token outputs (and, from INT-003, rendered screens) in one pass."""
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 from uiwright import __version__
+from uiwright.apps import screen_app, sizes_for
 from uiwright.outputs import python_constants, qss, tailwind_theme, tokens_css, utilities_css
 from uiwright.project import UiProject
 from uiwright.render import COMPONENT_ATTR, Renderer, load_states, screen_notes
@@ -60,10 +62,13 @@ def build_all(project: UiProject) -> CommandResult:
             )
             state_names.append(state)
             total += 1
+        app_type = screen_app(project, screen_id)
         screens.append(
             {
                 "id": screen_id,
                 "title": states.title,
+                "app_type": app_type,
+                "sizes": [asdict(size) for size in sizes_for(app_type)],
                 "states": state_names,
                 "notes": screen_notes(project.screens_dir / screen_id),
                 "components": sorted(used),

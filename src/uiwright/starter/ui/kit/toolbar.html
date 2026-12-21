@@ -1,0 +1,12 @@
+{% from "kit/_icons.html" import icon %}
+{% macro toolbar(items, label="Tools", id=none) -%}
+<div class="uiw-toolbar" role="toolbar" aria-label="{{ label }}" data-uiw-component="toolbar"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- for item in items %}
+  {%- if item == "|" %}<span class="uiw-toolbar-line" aria-hidden="true"></span>
+  {%- elif item == ">" %}<span class="uiw-toolbar-space"></span>
+  {%- else %}
+  <button type="button" class="uiw-tool{% if item.get('variant') == 'primary' %} uiw-tool--primary{% endif %}"{% if item.get('id') %} data-uiw-id="{{ item.id }}"{% endif %}{% if item.get('state') == 'disabled' %} disabled{% endif %}>{{ icon(item.get('icon', 'file'), 16) }}<span>{{ item.label }}</span></button>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- endmacro %}

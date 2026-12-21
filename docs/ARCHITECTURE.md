@@ -30,7 +30,7 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 |---|---|---|---|
 | CLI | `cli.py` | every core module, Typer | nothing imports it |
 | Commands | `init.py`, `build.py`, `lint.py`, `board.py`, `comments.py`, `server.py`, `gate.py`, `handoff.py`, `screenshot.py` | model and support modules | `cli.py`, Typer |
-| Model | `tokens.py`, `outputs.py`, `kit.py`, `render.py`, `flows.py`, `contrast.py`, `htmltree.py`, `project.py` | support modules, Jinja2, PyYAML, Pydantic | commands, `cli.py` |
+| Model | `apps.py`, `frames.py`, `tokens.py`, `outputs.py`, `kit.py`, `render.py`, `flows.py`, `contrast.py`, `htmltree.py`, `project.py` | support modules, Jinja2, PyYAML, Pydantic | commands, `cli.py` |
 | Support | `errors.py`, `result.py` | standard library, Pydantic | everything above |
 
 `screenshot.py` imports Playwright lazily, inside the function, so the package works without the optional extra.
@@ -44,6 +44,8 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 | `result.py` | `Problem` and `CommandResult`, shared by text and `--json` output | CLI-01, CHK-05 | INT-001 |
 | `project.py` | Finds `ui/` under `--root`; paths; loads YAML through Pydantic models | CLI-02, SCR-01 | INT-002 |
 | `init.py` | `uiw init`: copies the starter `ui/` from package data, refusing to overwrite | CLI-02 | INT-002 |
+| `apps.py` | The three app types, their sizes and breakpoints; reads `ui/app.yaml` and a screen's own `app_type` | APP-01, APP-02 | INT-009 |
+| `frames.py`, `assets/frame.css` | The desktop window, browser bar and phone drawn around a screen | APP-02 | INT-009 |
 | `tokens.py` | Loads W3C tokens and theme files; resolves aliases; refuses unknown aliases and cycles | TOK-01 | INT-002 |
 | `outputs.py` | Writes tokens.css, utilities.css, tailwind.theme.js, theme-NAME.qss, tokens.py | TOK-02 | INT-002 |
 | `kit.py` | Loads `kit.yaml` and the macro files; builds the Jinja environment with `kit` in scope | KIT-01 | INT-003 |
@@ -59,7 +61,7 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 | `gate.py` | `uiw approve`: source hash, checks, `ui/approvals.yaml`, staleness | GATE-01 | INT-006 |
 | `handoff.py` | `uiw handoff`: layout tree, components, tokens used, states, interactions, checks; md and json | HND-01 | INT-006 |
 | `screenshot.py` | `uiw screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
-| `starter/` | Package data: starter tokens (W3C JSON), theme files, 12 kit macros and `kit.yaml` | CLI-02, KIT-01 | INT-002 |
+| `starter/` | Package data: starter tokens (W3C JSON), theme files, 24 kit macros (12 shared, 4 per app type) and `kit.yaml` | CLI-02, KIT-01, KIT-02 | INT-002 |
 | `assets/board.html` | Board page template (vanilla JS and CSS, no external files) | BRD-01 | INT-005 |
 | `scripts/demo.py` | Runs the example from ask to handoff in `demo-run/` (or `--out`), applying the recorded drafts (ADR-0003), and writes `transcript.md` | DEMO-01 | INT-007 |
 | `examples/import-flow/` | The synthetic DataLoader++ import flow: the ask and Claude's three recorded drafts | DEMO-01 | INT-007 |
@@ -71,13 +73,14 @@ Project layout (`ui/` inside any repo):
 
 ```
 ui/
+  app.yaml                      optional: app type (desktop, web, mobile) and name
   tokens/tokens.json            base tokens, W3C format
   tokens/themes/light.json      semantic tokens aliasing base tokens
   tokens/themes/dark.json
-  kit/kit.yaml                  component registry: name, params, variants, states, usage
+  kit/kit.yaml                  component registry: name, app types, params, usage, example
   kit/*.html                    one Jinja macro per component
   screens/<id>/screen.html      Jinja using kit macros, layout tags and utilities
-  screens/<id>/states.yaml      synthetic data per state
+  screens/<id>/states.yaml      synthetic data per state; optional app_type
   screens/<id>/notes.md         purpose, intent link, acceptance notes
   flows/flows.yaml              named flows: steps {screen, control, to}
   comments/<id>.yaml            review comments with status and replies
@@ -86,9 +89,9 @@ ui/
   handoff/<id>.md, <id>.json    generated, committed with the approval
 ```
 
-Utility classes come from tokens: `bg-*`, `text-*` and `border-*` for each semantic color; `p-*`, `px-*`, `py-*`, `m-*`, `gap-*` and friends for each spacing step; `rounded-*`, `text-<size>`, `font-<weight>`, `shadow-*`; plus a fixed set of layout classes (`flex`, `grid`, `items-center` and so on) listed in `outputs.py`.
+Utility classes come from tokens: `bg-*`, `text-*` and `border-*` for each semantic color; `p-*`, `px-*`, `py-*`, `m-*`, `gap-*` and friends for each spacing step; `rounded-*`, `text-<size>`, `font-<weight>`, `shadow-*`; plus a fixed set of layout classes (`flex`, `grid`, `items-center` and so on) listed in `outputs.py`. Web screens may prefix any of them with `md:` or `lg:` (ADR-0006).
 
-The approval hash is SHA-256 over the screen folder's files, the kit folder, the token files and `flows.yaml`, in sorted path order.
+The approval hash is SHA-256 over the screen folder's files, the kit folder, the token files, `flows.yaml` and, when it exists, `app.yaml`, in sorted path order.
 
 ## 5. Tech stack
 

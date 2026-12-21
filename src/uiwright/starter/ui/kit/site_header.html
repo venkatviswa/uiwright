@@ -1,0 +1,13 @@
+{% from "kit/_icons.html" import icon %}
+{% macro site_header(product, links, active=none, user=none, id=none) -%}
+<header class="uiw-site" data-uiw-component="site_header"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <a href="#" class="uiw-site-product">{{ product }}</a>
+  <nav class="uiw-site-links" aria-label="Main">
+  {%- for link in links %}
+    <a href="#" class="uiw-site-link{% if link == active %} uiw-site-link--active{% endif %}"{% if link == active %} aria-current="page"{% endif %}>{{ link }}</a>
+  {%- endfor %}
+  </nav>
+  {%- if user %}<span class="uiw-site-user" aria-label="Signed in as {{ user }}">{{ user.split(" ") | map("first") | join }}</span>{% endif %}
+  <button type="button" class="uiw-site-menu" aria-label="Open menu">{{ icon("menu", 22) }}</button>
+</header>
+{%- endmacro %}

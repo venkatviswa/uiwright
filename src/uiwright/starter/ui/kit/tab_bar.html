@@ -1,0 +1,8 @@
+{% from "kit/_icons.html" import icon %}
+{% macro tab_bar(items, active=none, id=none) -%}
+<nav class="uiw-tabbar" aria-label="Main" data-uiw-component="tab_bar"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- for item in items %}
+  <a href="#" class="uiw-tabbar-item{% if item.label == active %} uiw-tabbar-item--active{% endif %}"{% if item.label == active %} aria-current="page"{% endif %}>{{ icon(item.get('icon', 'home'), 24) }}<span>{{ item.label }}</span></a>
+  {%- endfor %}
+</nav>
+{%- endmacro %}

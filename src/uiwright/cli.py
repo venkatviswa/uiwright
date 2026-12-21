@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 
 from uiwright import __version__
+from uiwright.apps import AppType
 from uiwright.errors import UiwError
 from uiwright.project import UiProject
 from uiwright.result import CommandResult
@@ -73,11 +74,18 @@ def _project(root: str) -> UiProject:
 
 
 @app.command("init")
-def init_cmd(root: RootOpt = ".", as_json: JsonOpt = False) -> None:
+def init_cmd(
+    root: RootOpt = ".",
+    app_type: Annotated[
+        AppType | None, typer.Option("--app", help="What kind of app the screens are for.")
+    ] = None,
+    name: Annotated[str, typer.Option("--name", help="The app's name, for its frame.")] = "",
+    as_json: JsonOpt = False,
+) -> None:
     """Write the starter ui/ folder: tokens, themes, kit, flows. Refuses to overwrite."""
     from uiwright.init import init_project
 
-    finish(lambda: init_project(Path(root).resolve()), as_json)
+    finish(lambda: init_project(Path(root).resolve(), app_type, name), as_json)
 
 
 @app.command("build")

@@ -32,12 +32,11 @@ def _files(folder: Path) -> list[Path]:
 
 
 def source_hash(project: UiProject, screen: str) -> str:
-    """SHA-256 over the screen folder, the kit, the tokens and flows.yaml (paths and bytes)."""
+    """SHA-256 over the screen folder, kit, tokens, flows.yaml and app.yaml (paths and bytes)."""
     folder = project.require_screen(screen)
     digest = hashlib.sha256()
     paths = _files(folder) + _files(project.kit_dir) + _files(project.tokens_dir)
-    if project.flows_file.is_file():
-        paths.append(project.flows_file)
+    paths += [p for p in (project.flows_file, project.app_file) if p.is_file()]
     for path in paths:
         digest.update(project.rel(path).encode("utf-8") + b"\0")
         digest.update(path.read_bytes() + b"\0")

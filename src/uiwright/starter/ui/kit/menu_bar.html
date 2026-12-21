@@ -1,0 +1,9 @@
+{% macro menu_bar(menus, id=none) -%}
+<nav class="uiw-menubar" aria-label="Menu bar" data-uiw-component="menu_bar"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <ul class="uiw-menubar-list">
+  {%- for menu in menus %}
+    <li><button type="button" class="uiw-menu" aria-haspopup="menu">{{ menu }}</button></li>
+  {%- endfor %}
+  </ul>
+</nav>
+{%- endmacro %}

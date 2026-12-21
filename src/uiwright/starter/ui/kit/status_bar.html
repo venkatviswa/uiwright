@@ -1,0 +1,6 @@
+{% macro status_bar(items, progress=none, id=none) -%}
+<div class="uiw-statusbar" role="status" data-uiw-component="status_bar"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- for item in items %}<span>{{ item }}</span>{% endfor %}
+  {%- if progress is not none %}<progress class="uiw-progress" max="100" value="{{ progress }}" aria-label="Progress">{{ progress }}%</progress>{% endif %}
+</div>
+{%- endmacro %}

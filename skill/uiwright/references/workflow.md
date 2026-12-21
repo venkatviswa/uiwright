@@ -4,7 +4,7 @@ Every command takes `--root PATH` (default: current folder) and `--json`. Exit c
 
 | Command | What it does |
 |---|---|
-| `uiw init` | Starter `ui/` folder: tokens (light and dark), 12 kit components, empty screens and flows |
+| `uiw init [--app desktop\|web\|mobile] [--name NAME]` | Starter `ui/` folder: tokens (light and dark), 24 kit components (12 shared, 4 each for desktop, web and mobile), empty screens and flows |
 | `uiw build` | Tokens to `ui/build/tokens.css`, `utilities.css`, `tailwind.theme.js`, `theme-*.qss`, `tokens.py`; every screen state to `ui/build/screens/<id>/<state>.html` |
 | `uiw check [--screen ID]` | Raw colors, raw tags, inline styles, spacing off the scale, unknown components, tokens or classes, text below 4.5:1 contrast in any theme, broken flows, render errors |
 | `uiw board` | One self-contained `ui/build/board/index.html`: screens side by side by state, theme and width, focus view, flow player, kit gallery, comments |

@@ -9,10 +9,12 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 - Repository scaffolded with ain-kit v0.2.1; doc set written from the UIwright spec draft.
 - The product is now called UIwright, and its command is `uiw` (it was Figma Lite and `fl`).
 - One command runs the whole loop offline, from a plain-language ask to an approved handoff file for a coding agent.
+- Mockups come in three types, desktop app, web app and mobile app, and the type is an input: `uiw init --app desktop|web|mobile`.
 
 ### Upgrade notes
 
 - If you made a `ui/` folder with an earlier build, rename the kit's `fl-` class prefix to `uiw-` and the `data-fl-` attributes to `data-uiw-`, then run `uiw build` (INT-008).
+- A `ui/` folder made earlier keeps working with no app type. To give it one, run `uiw init --app TYPE --name NAME --root NEW-FOLDER`, copy that folder's `ui/app.yaml` and `ui/kit/` over your own (keep your changes to the kit), then run `uiw check`. Approvals go stale, because their sources changed.
 
 ### Added
 
@@ -28,6 +30,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 - `uiw screenshot` saves a PNG per state and theme when the optional Playwright extra is installed (INT-006).
 - Offline end-to-end demo: `uv run python scripts/demo.py` takes the DataLoader++ import example from the ask, through Claude's recorded drafts, `uiw check`, the board, a review comment and approval, to the handoff, and writes a transcript (INT-007, ADR-0003).
 - The UIwright Claude skill in `skill/uiwright/`; `scripts/build_skill_zip.py` packages it as an uploadable zip (INT-007).
+- App type as an input (INT-009, ADR-0006): `uiw init --app` writes `ui/app.yaml`; `app_type` in a screen's `states.yaml` overrides it. Each type has its own frame (window, browser, phone with safe areas), four components of its own, and web screens get `md:` and `lg:` utility classes.
 
 ### Changed
 

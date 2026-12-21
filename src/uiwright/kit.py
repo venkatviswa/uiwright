@@ -9,8 +9,9 @@ from typing import Any
 from jinja2 import FileSystemLoader, StrictUndefined, TemplateError, TemplateSyntaxError
 from jinja2.exceptions import SecurityError
 from jinja2.sandbox import ImmutableSandboxedEnvironment
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
+from uiwright.apps import AppType
 from uiwright.errors import RefusedError
 from uiwright.project import UiProject, load_yaml
 
@@ -29,6 +30,13 @@ KIT_COMPONENTS = (
     "empty_state",
 )
 
+# Components made for one app type (ADR-0006). The twelve above are the shared starter kit.
+APP_COMPONENTS = {
+    AppType.DESKTOP: ("menu_bar", "toolbar", "data_grid", "status_bar"),
+    AppType.WEB: ("site_header", "breadcrumbs", "steps", "pagination"),
+    AppType.MOBILE: ("nav_bar", "tab_bar", "list", "sheet"),
+}
+
 
 class KitComponent(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -36,6 +44,7 @@ class KitComponent(BaseModel):
     usage: str
     params: str
     example: str
+    apps: list[AppType] = Field(default_factory=list, description="Empty means every app type.")
 
 
 class KitFile(BaseModel):
@@ -52,11 +61,32 @@ class Kit:
     def names(self) -> list[str]:
         return [c.name for c in self.components]
 
-    def example(self, name: str) -> str:
+    def component(self, name: str) -> KitComponent:
         for component in self.components:
             if component.name == name:
-                return component.example
+                return component
         raise RefusedError(f"the kit has no component named {name!r}")
+
+    def example(self, name: str) -> str:
+        return self.component(name).example
+
+    def suits(self, name: str, app_type: AppType | None) -> bool:
+        """Whether a screen of this app type may use the component. No type allows them all."""
+        apps = self.component(name).apps
+        return app_type is None or not apps or app_type in apps
+
+    def shown_for(self, app_types: set[AppType | None]) -> list[KitComponent]:
+        """The components worth showing beside screens of these types, in kit order.
+
+        A screen with no type gets the shared parts, not the ones made for a single type.
+        """
+        return [
+            c
+            for c in self.components
+            if any(a in c.apps for a in app_types)
+            or not c.apps
+            or (None in app_types and len(c.apps) > 1)
+        ]
 
 
 def load_kit(project: UiProject) -> Kit:

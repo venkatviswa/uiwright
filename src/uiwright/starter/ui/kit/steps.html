@@ -1,0 +1,9 @@
+{% macro steps(items, active, id=none) -%}
+{%- set at = namespace(done=true) -%}
+<ol class="uiw-steps" data-uiw-component="steps"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- for item in items %}
+  {%- if item == active %}{% set at.done = false %}{% endif %}
+  <li class="uiw-step{% if item == active %} uiw-step--active{% elif at.done %} uiw-step--done{% endif %}"{% if item == active %} aria-current="step"{% endif %}><span class="uiw-step-mark">{{ loop.index }}</span><span class="uiw-step-label">{{ item }}</span></li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}

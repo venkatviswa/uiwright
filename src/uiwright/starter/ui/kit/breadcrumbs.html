@@ -1,0 +1,9 @@
+{% macro breadcrumbs(items, id=none) -%}
+<nav class="uiw-crumbs" aria-label="Breadcrumb" data-uiw-component="breadcrumbs"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <ol>
+  {%- for item in items %}
+    <li>{% if loop.last %}<span aria-current="page">{{ item }}</span>{% else %}<a href="#">{{ item }}</a>{% endif %}</li>
+  {%- endfor %}
+  </ol>
+</nav>
+{%- endmacro %}

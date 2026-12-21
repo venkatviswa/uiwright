@@ -1,0 +1,28 @@
+{% from "kit/_icons.html" import icon %}
+{% macro data_grid(columns, rows, selected=none, empty="Nothing to show yet", state="default", caption=none, id=none) -%}
+<div class="uiw-grid-wrap" data-uiw-component="data_grid"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+<table class="uiw-grid"{% if state == 'loading' %} aria-busy="true"{% endif %}>
+  {%- if caption %}<caption class="sr-only">{{ caption }}</caption>{% endif %}
+  <thead><tr><th scope="col" class="uiw-grid-num"><span class="sr-only">Row</span></th>
+    {%- for col in columns %}<th scope="col"{% if col is mapping and col.get('align') %} class="uiw-{{ col.align }}"{% endif %}>{{ col.label if col is mapping else col }}</th>{% endfor -%}
+  </tr></thead>
+  <tbody>
+  {%- if state == 'loading' %}
+    {%- for _ in range(8) %}<tr><td class="uiw-grid-num">{{ loop.index }}</td>{% for col in columns %}<td><span class="uiw-skeleton"></span></td>{% endfor %}</tr>{% endfor %}
+  {%- elif not rows %}
+    <tr><td class="uiw-grid-empty" colspan="{{ (columns | length) + 1 }}">{{ empty }}</td></tr>
+  {%- else %}
+    {%- for row in rows %}<tr{% if loop.index == selected %} class="uiw-grid-selected" aria-selected="true"{% endif %}><td class="uiw-grid-num">{{ loop.index }}</td>
+      {%- for col in columns %}{% set key = col.key if col is mapping else col %}{% set cell = row[key] if key in row else "" %}
+      <td{% if col is mapping and col.get('align') %} class="uiw-{{ col.align }}"{% endif %}>
+        {%- if cell is mapping and cell.get('pick') %}<span class="uiw-grid-pick">{{ cell.pick }}{{ icon("down", 14) }}</span>
+        {%- elif cell is mapping %}<span class="uiw-grid-status uiw-grid-status--{{ cell.get('tone', 'neutral') }}">{{ cell.badge }}</span>
+        {%- else %}{{ cell }}{% endif -%}
+      </td>
+      {%- endfor %}
+    </tr>{% endfor %}
+  {%- endif %}
+  </tbody>
+</table>
+</div>
+{%- endmacro %}

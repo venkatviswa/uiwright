@@ -4,6 +4,7 @@ import json
 from importlib.resources import files
 from typing import Any
 
+from uiwright.apps import screen_app
 from uiwright.comments import all_comments
 from uiwright.flows import load_flows
 from uiwright.gate import approval_states
@@ -38,7 +39,8 @@ def board_data(project: UiProject) -> dict[str, Any]:
             }
         )
     kit = []
-    for component in renderer.kit.components:
+    types = {screen_app(project, s) for s in project.screen_ids()} or {renderer.app.app_type}
+    for component in renderer.kit.shown_for(types):
         markup = renderer.snippet(component.example)
         kit.append(
             {

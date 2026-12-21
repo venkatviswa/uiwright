@@ -1,0 +1,21 @@
+{% from "kit/_icons.html" import icon %}
+{% macro list(rows, header=none, footer=none, state="default", id=none) -%}
+<section class="uiw-list" data-uiw-component="list"{% if id %} data-uiw-id="{{ id }}"{% endif %}{% if state == 'loading' %} aria-busy="true"{% endif %}>
+  {%- if header %}<h2 class="uiw-list-header">{{ header }}</h2>{% endif %}
+  <ul class="uiw-list-rows">
+  {%- if state == 'loading' %}
+    {%- for _ in range(4) %}<li class="uiw-list-row"><span class="uiw-skeleton uiw-list-skeleton"></span></li>{% endfor %}
+  {%- else %}
+  {%- for row in rows %}
+    {%- set opens = row.get('opens', true) %}
+    <li>{% if opens %}<button type="button" class="uiw-list-row"{% if row.get('id') %} data-uiw-id="{{ row.id }}"{% endif %}>{% else %}<div class="uiw-list-row">{% endif %}
+      <span class="uiw-list-text"><span class="uiw-list-title">{{ row.title }}</span>{% if row.get('detail') %}<span class="uiw-list-detail">{{ row.detail }}</span>{% endif %}</span>
+      {%- if row.get('value') %}<span class="uiw-list-value">{{ row.value }}</span>{% endif %}
+      {%- if row.get('badge') %}<span class="uiw-badge uiw-badge--{{ row.get('tone', 'neutral') }}">{{ row.badge }}</span>{% endif %}
+      {%- if opens %}<span class="uiw-list-chevron">{{ icon("chevron", 16) }}</span></button>{% else %}</div>{% endif %}</li>
+  {%- endfor %}
+  {%- endif %}
+  </ul>
+  {%- if footer %}<p class="uiw-list-footer">{{ footer }}</p>{% endif %}
+</section>
+{%- endmacro %}

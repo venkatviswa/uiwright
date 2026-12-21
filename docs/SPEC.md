@@ -42,10 +42,14 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 | ID | Requirement | Priority | Release |
 |---|---|---|---|
 | CLI-01 | One command, `uiw`, with subcommands `init`, `build`, `check`, `board`, `serve`, `comment`, `approve`, `handoff`, `screenshot`. Every subcommand takes `--root`; those that return data take `--json`. Exit codes: 0 done, 1 problems found, 2 usage error, 3 refused with nothing changed, 4 internal error. | Must | 0.1.0 |
-| CLI-02 | `uiw init` writes a `ui/` folder with the starter tokens, kit, an empty `screens/`, `flows/flows.yaml` and `comments/`, and refuses rather than overwrite a file. | Must | 0.1.0 |
+| CLI-02 | `uiw init` writes a `ui/` folder with the starter tokens, kit, an empty `screens/`, `flows/flows.yaml` and `comments/`, and refuses rather than overwrite a file. `--app desktop\|web\|mobile` and `--name` also write `ui/app.yaml` (APP-01). | Must | 0.1.0 |
 | TOK-01 | Tokens are W3C Design Tokens (2025.10) JSON: `$value`, `$type`, groups and `{alias}` references. Base tokens live in `ui/tokens/tokens.json`; each theme (light, dark) is a file in `ui/tokens/themes/` whose semantic tokens alias base tokens. Unknown aliases and alias cycles are refused with the token path. | Must | 0.1.0 |
 | TOK-02 | `uiw build` writes, from the same tokens: CSS variables (`tokens.css`, one block per theme), utility classes (`utilities.css`), a Tailwind theme (`tailwind.theme.js`), one Qt stylesheet per theme (`theme-<name>.qss`) and Python constants (`tokens.py`). | Must | 0.1.0 |
 | KIT-01 | A starter kit of 12 components (button, field, select, checkbox, table, card, tabs, nav rail, dialog, toast, badge, empty state), each a Jinja macro with variants and states as parameters, listed in `ui/kit/kit.yaml` with a one-line usage note Claude reads. Every rendered component carries `data-uiw-component` and, where given, `data-uiw-id`. | Must | 0.1.0 |
+| KIT-02 | Twelve more components, four for each app type: menu bar, toolbar, data grid and status bar (desktop); site header, breadcrumbs, steps and pagination (web); nav bar, tab bar, list and sheet (mobile). `kit.yaml` marks which app types a component suits (`apps`); without the mark it suits all three. | Must | 0.1.0 |
+| APP-01 | The app type is an input: `desktop`, `web` or `mobile`, set for the project by `uiw init --app` in `ui/app.yaml`. A screen that differs sets `app_type` in its `states.yaml`. With neither, a screen is drawn, checked and handed off as before app types existed. | Must | 0.1.0 |
+| APP-02 | Each app type draws its screens in its own frame and sizes: a desktop window (1280 by 800); a web page at laptop 1280, tablet 820 and phone 390; a phone (390 by 844) with safe areas. The frame is hidden from assistive technology and is not part of the screen's source. | Must | 0.1.0 |
+| APP-03 | Web screens can use `md:` (768 and up) and `lg:` (1024 and up) versions of the utility classes. | Must | 0.1.0 |
 | SCR-01 | A screen is a folder `ui/screens/<id>/` with `screen.html` (Jinja that uses only kit macros, layout tags and uiw utility classes), `states.yaml` (synthetic data per state: empty, loading, error, full) and `notes.md` (purpose and intent link). | Must | 0.1.0 |
 | SCR-02 | `uiw build` renders every screen in every state to standalone HTML under `ui/build/screens/<id>/<state>.html`, with the theme switched by a `data-theme` attribute. | Must | 0.1.0 |
 | CHK-01 | `uiw check` fails on raw colors (hex, `rgb()`, `hsl()`, `oklch()`, Tailwind arbitrary color values) in screen source. | Must | 0.1.0 |
@@ -99,7 +103,7 @@ The spec draft ended with ten open questions. The demo needed an answer for each
 
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
-| DEC-01 | Target apps: web, PySide6 or both? Demo default: HTML mockups for both, Qt stylesheets from the same tokens, real Qt render after the pilot. | Venkat | 0.3.0 |
+| DEC-01 | Target apps: web, PySide6 or both? Demo default: HTML mockups for both, Qt stylesheets from the same tokens, real Qt render after the pilot. Widened December 21, 2026 (Venkat): desktop, web and mobile, with the type as an input (ADR-0006). | Venkat | 0.3.0 |
 | DEC-02 | Where the board lives. Demo default: local only, one self-contained HTML file, served by `uiw serve` for comments. | Venkat | 0.2.0 |
 | DEC-03 | Reviewers. Demo default: owner only, through the local server; PDF export next. | Venkat | 0.2.0 |
 | DEC-04 | Own tool or ain-kit module. Demo default: own small CLI `uiw`, scaffolded and run with ain-kit. | Venkat | 0.2.0 |

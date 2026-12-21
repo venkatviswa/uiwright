@@ -1,0 +1,10 @@
+{% from "kit/_icons.html" import icon %}
+{% macro nav_bar(title, back=none, action=none, id=none) -%}
+<header class="uiw-navbar" data-uiw-component="nav_bar"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <div class="uiw-navbar-row">
+    {%- if back %}<button type="button" class="uiw-navbar-button"{% if back is mapping and back.get('id') %} data-uiw-id="{{ back.id }}"{% endif %}>{{ icon("back", 20) }}<span>{{ back.label if back is mapping else back }}</span></button>{% else %}<span></span>{% endif %}
+    {%- if action %}<button type="button" class="uiw-navbar-button"{% if action is mapping and action.get('id') %} data-uiw-id="{{ action.id }}"{% endif %}>{{ action.label if action is mapping else action }}</button>{% endif %}
+  </div>
+  <h1 class="uiw-navbar-title">{{ title }}</h1>
+</header>
+{%- endmacro %}

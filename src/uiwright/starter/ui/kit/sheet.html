@@ -1,0 +1,12 @@
+{% macro sheet(title, actions=[], id=none) -%}
+<div class="uiw-scrim uiw-scrim--sheet">
+<section class="uiw-sheet" role="dialog" aria-modal="true" aria-label="{{ title }}" data-uiw-component="sheet"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <span class="uiw-sheet-grip" aria-hidden="true"></span>
+  <h2 class="uiw-sheet-title">{{ title }}</h2>
+  <div class="uiw-sheet-body">{{ caller() }}</div>
+  {%- for action in actions %}
+  <button type="button" class="uiw-btn uiw-btn--{{ action.get('variant', 'secondary') }} uiw-btn--md"{% if action.get('id') %} data-uiw-id="{{ action.id }}"{% endif %}>{{ action.label }}</button>
+  {%- endfor %}
+</section>
+</div>
+{%- endmacro %}

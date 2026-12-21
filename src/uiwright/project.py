@@ -40,6 +40,10 @@ class UiProject:
         return self.ui / "flows" / "flows.yaml"
 
     @property
+    def app_file(self) -> Path:
+        return self.ui / "app.yaml"
+
+    @property
     def comments_dir(self) -> Path:
         return self.ui / "comments"
 

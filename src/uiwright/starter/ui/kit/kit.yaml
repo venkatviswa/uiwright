@@ -1,5 +1,6 @@
 # The UIwright starter kit. Screens use only these macros, layout tags and uiw utility classes.
 # Claude reads this file before drafting a screen: name, what it is for, its parameters, an example.
+# apps says which app types a component suits (desktop, web, mobile); without it, it suits all three.
 components:
   - name: button
     usage: The one way to make a button. One primary button per view; secondary for the rest.
@@ -18,6 +19,7 @@ components:
     params: label, name, checked, help, state=default|disabled, id
     example: '{{ kit.checkbox("Skip blank rows", "skip_blank", checked=true, id="skip-blank") }}'
   - name: table
+    apps: [desktop, web]
     usage: Rows of data. Columns are strings or {key, label, align}. A cell may be {badge, tone}. Shows its empty text with no rows and skeleton rows when loading.
     params: columns, rows, empty, state=default|loading, caption, id
     example: '{{ kit.table(["File", "Rows"], [{"File": "accounts.csv", "Rows": 1200}], id="files") }}'
@@ -30,7 +32,8 @@ components:
     params: items, active, id
     example: '{{ kit.tabs(["Mapped", {"label": "Unmapped", "count": 3}], active="Mapped", id="map-tabs") }}'
   - name: nav_rail
-    usage: The app's left navigation. Items are {label, icon}; icons are upload, map, play, history, settings, home.
+    apps: [desktop, web]
+    usage: The app's left navigation. On the web, show it from lg up and give phones the site header. Items are {label, icon}; icons are upload, map, play, history, settings, home.
     params: items, active, product, id
     example: '{{ kit.nav_rail([{"label": "Import", "icon": "upload"}], active="Import", id="nav") }}'
   - name: dialog
@@ -49,3 +52,63 @@ components:
     usage: What a view shows when it has nothing yet, with one next step. Action is {label, variant, id}.
     params: title, body, action, id
     example: '{{ kit.empty_state("No files yet", body="Drop a CSV to start.", action={"label": "Choose file", "id": "choose"}, id="no-files") }}'
+  - name: menu_bar
+    apps: [desktop]
+    usage: The menus along the top of a desktop window. Every desktop screen has one, first.
+    params: menus (list of names), id
+    example: '{{ kit.menu_bar(["File", "Edit", "View", "Help"], id="menus") }}'
+  - name: toolbar
+    apps: [desktop]
+    usage: The commands people use most, under the menu bar. Items are {label, icon, id, variant, state}; "|" is a divider and ">" pushes the rest right.
+    params: items, label, id
+    example: '{{ kit.toolbar([{"label": "Open", "icon": "folder", "id": "open"}, "|", {"label": "Start load", "icon": "play", "variant": "primary", "id": "run"}], id="tools") }}'
+  - name: data_grid
+    apps: [desktop]
+    usage: Dense rows with row numbers and one selected row. Columns are strings or {key, label, align}. A cell may be {badge, tone} for a status or {pick} for a value chosen from a list.
+    params: columns, rows, selected (row number), empty, state=default|loading, caption, id
+    example: '{{ kit.data_grid(["Column", "Field", "Status"], [{"Column": "City", "Field": {"pick": "Billing City"}, "Status": {"badge": "Mapped", "tone": "success"}}], selected=1, id="grid") }}'
+  - name: status_bar
+    apps: [desktop]
+    usage: One quiet line along the bottom of a window for counts and progress (0 to 100).
+    params: items (list of texts), progress, id
+    example: '{{ kit.status_bar(["1,240 rows", "Signed in to Sandbox"], progress=48, id="status") }}'
+  - name: site_header
+    apps: [web]
+    usage: The top of every web page. Links fold into a menu button below 768 wide.
+    params: product, links (list of names), active, user, id
+    example: '{{ kit.site_header("DataLoader++", ["Import", "History"], active="Import", user="Priya Shah", id="site") }}'
+  - name: breadcrumbs
+    apps: [web]
+    usage: Where this page sits. The last item is the page itself.
+    params: items (list of names), id
+    example: '{{ kit.breadcrumbs(["Imports", "accounts.csv"], id="crumbs") }}'
+  - name: steps
+    apps: [web]
+    usage: Progress through a task with a fixed order. Phones show only the current step's name.
+    params: items (list of names), active, id
+    example: '{{ kit.steps(["Choose file", "Map fields", "Results"], active="Map fields", id="steps") }}'
+  - name: pagination
+    apps: [web]
+    usage: Moves through a long table a page at a time.
+    params: shown (text), previous=true|false, next=true|false, id
+    example: '{{ kit.pagination("1 to 25 of 1,240", previous=false, id="pages") }}'
+  - name: nav_bar
+    apps: [mobile]
+    usage: The top of every phone screen, with its title. Back and action are a name or {label, id}.
+    params: title, back, action, id
+    example: '{{ kit.nav_bar("Map fields", back={"label": "Import", "id": "back"}, action="Edit", id="bar") }}'
+  - name: tab_bar
+    apps: [mobile]
+    usage: The app's 2 to 5 main places, along the bottom. Items are {label, icon}.
+    params: items, active, id
+    example: '{{ kit.tab_bar([{"label": "Import", "icon": "upload"}, {"label": "History", "icon": "history"}], active="Import", id="tabs") }}'
+  - name: list
+    apps: [mobile]
+    usage: Grouped rows; use it where a wider app would use a table. Rows are {title, detail, value, badge, tone, id, opens=true|false}.
+    params: rows, header, footer, state=default|loading, id
+    example: '{{ kit.list([{"title": "City", "detail": "Billing City", "badge": "Mapped", "tone": "success"}], header="Columns", id="columns") }}'
+  - name: sheet
+    apps: [mobile]
+    usage: A panel that slides up for a short choice. Actions are {label, variant, id}. Use with call to pass the body.
+    params: title, actions, id (body via call)
+    example: '{% call kit.sheet("Start load?", actions=[{"label": "Start load", "variant": "primary", "id": "go"}], id="confirm") %}<p>1,240 rows go to Account.</p>{% endcall %}'

@@ -1,0 +1,37 @@
+/* The frame uiw draws around a screen. Not part of the project's kit; screens never use it. */
+html:has(.uiw-app), .uiw-app { background-color: var(--uiw-surface-sunken); }
+.uiw-app { display: flex; flex-direction: column; position: relative; margin: 0 auto; background-color: var(--uiw-surface); color: var(--uiw-fg); }
+.uiw-app-view { flex: 1 1 0%; min-height: 0; min-width: 0; position: relative; }
+.uiw-app--desktop, .uiw-app--mobile { width: var(--uiw-frame-width); height: var(--uiw-frame-height); max-width: 100vw; overflow: hidden; }
+.uiw-app--desktop .uiw-app-view, .uiw-app--mobile .uiw-app-view { overflow: auto; }
+.uiw-app .min-h-screen, .uiw-app .uiw-rail { min-height: 100%; }
+.uiw-app--desktop .uiw-scrim { position: absolute; }
+.uiw-app--mobile .uiw-scrim { position: absolute; }
+
+.uiw-window-bar { display: flex; align-items: center; justify-content: center; position: relative; height: 34px; flex-shrink: 0;
+  background-color: var(--uiw-surface-sunken); border-bottom: 1px solid var(--uiw-line); color: var(--uiw-fg-muted); font-size: 12px; }
+.uiw-window-buttons { position: absolute; right: 14px; top: 11px; display: flex; gap: 18px; }
+.uiw-window-buttons i { display: block; width: 11px; height: 11px; position: relative; }
+.uiw-window-min::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 1.5px solid var(--uiw-fg-muted); }
+.uiw-window-max { border: 1.5px solid var(--uiw-fg-muted); border-radius: 1px; }
+.uiw-window-close::before, .uiw-window-close::after { content: ""; position: absolute; left: -1px; right: -1px; top: 5px; border-top: 1.5px solid var(--uiw-fg-muted); transform: rotate(45deg); }
+.uiw-window-close::after { transform: rotate(-45deg); }
+
+.uiw-app--web { min-height: 100vh; }
+.uiw-browser-bar { display: flex; align-items: center; gap: 14px; height: 40px; flex-shrink: 0; padding: 0 14px; position: sticky; top: 0; z-index: 30;
+  background-color: var(--uiw-surface-sunken); border-bottom: 1px solid var(--uiw-line); }
+.uiw-browser-dots { display: flex; gap: 6px; }
+.uiw-browser-dots i { width: 10px; height: 10px; border-radius: 50%; background-color: var(--uiw-line-strong); }
+.uiw-browser-address { flex: 1; max-width: 460px; margin: 0 auto; text-align: center; font-size: 12px; line-height: 24px; border-radius: 12px; padding: 0 12px;
+  background-color: var(--uiw-surface); border: 1px solid var(--uiw-line); color: var(--uiw-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uiw-app--web .uiw-app-view { display: flex; flex-direction: column; }
+.uiw-app--web .uiw-app-view > * { flex: 1 0 auto; min-width: 0; max-width: 100%; }
+
+.uiw-phone-status { height: var(--uiw-safe-top); flex-shrink: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 10px;
+  font-size: 15px; line-height: 18px; font-weight: 600; background-color: var(--uiw-surface-raised); color: var(--uiw-fg); }
+.uiw-phone-signs { display: flex; align-items: center; gap: 7px; height: 18px; }
+.uiw-phone-signal { width: 17px; height: 11px; background: linear-gradient(to right, currentColor 3px, transparent 3px 5px, currentColor 5px 8px, transparent 8px 10px, currentColor 10px 13px, transparent 13px 15px, currentColor 15px); clip-path: polygon(0 65%, 100% 0, 100% 100%, 0 100%); }
+.uiw-phone-battery { width: 25px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; position: relative; }
+.uiw-phone-battery::before { content: ""; position: absolute; inset: 1.5px 6px 1.5px 1.5px; border-radius: 1.5px; background-color: currentColor; }
+.uiw-phone-home { height: var(--uiw-safe-bottom); flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; background-color: var(--uiw-surface-raised); }
+.uiw-phone-home i { width: 134px; height: 5px; border-radius: 3px; background-color: var(--uiw-fg); }

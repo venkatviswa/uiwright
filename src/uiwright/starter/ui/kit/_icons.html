@@ -1,0 +1,26 @@
+{#- Line icons shared by the app components. Add a name and its path to use it. -#}
+{%- set paths = {
+  "upload": "M12 16V4m0 0l-4 4m4-4l4 4M4 20h16",
+  "download": "M12 4v12m0 0l-4-4m4 4l4-4M4 20h16",
+  "map": "M4 6h7m2 0h7M4 12h4m2 0h10M4 18h9m2 0h5",
+  "play": "M7 5l12 7-12 7V5z",
+  "stop": "M6 6h12v12H6z",
+  "history": "M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4",
+  "settings": "M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4",
+  "home": "M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z",
+  "save": "M5 4h11l3 3v13H5V4zM8 4v5h7V4M8 20v-6h8v6",
+  "folder": "M3 6h6l2 2h10v11H3V6z",
+  "refresh": "M20 11a8 8 0 0 0-14-4L4 9m0-5v5h5M4 13a8 8 0 0 0 14 4l2-2m0 5v-5h-5",
+  "search": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+  "file": "M6 3h8l4 4v14H6V3zM14 3v4h4",
+  "check": "M5 12l5 5 9-10",
+  "alert": "M12 4l9 16H3l9-16zM12 10v4m0 3v.5",
+  "menu": "M4 7h16M4 12h16M4 17h16",
+  "chevron": "M9 5l7 7-7 7",
+  "back": "M15 5l-7 7 7 7",
+  "down": "M6 9l6 6 6-6",
+  "more": "M5 12h.5M12 12h.5M19 12h.5"
+} -%}
+{% macro icon(name, size=18) -%}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true"><path d="{{ paths.get(name, paths.file) }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
