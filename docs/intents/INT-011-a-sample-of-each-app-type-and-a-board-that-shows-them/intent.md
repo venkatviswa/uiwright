@@ -4,7 +4,7 @@
 - **SPEC IDs:** BRD-01, BRD-05, DEMO-02
 - **ADRs touched:** ADR-0004, ADR-0006
 - **Size:** two days
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** the sample itself
 
 ## Why
@@ -51,8 +51,8 @@ The three app types only help if a person can see them. One board has to show a 
 
 ## Done when
 
-- [ ] One board shows a desktop, a web and a mobile mockup of the same flow
-- [ ] The board's script runs in every view, wide and narrow, with an open comment
-- [ ] Full gate green (`bash scripts/check.sh`)
-- [ ] Red run saved in `evidence/red-run.md` and quoted in the report
-- [ ] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
+- [x] One board shows a desktop, a web and a mobile mockup of the same flow
+- [x] The board's script runs in every view, wide and narrow, with an open comment
+- [x] Full gate green (`bash scripts/check.sh`)
+- [x] Red run saved in `evidence/red-run.md` and quoted in the report
+- [x] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
