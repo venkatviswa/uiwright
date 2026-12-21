@@ -95,4 +95,4 @@ Scaffolded with [ain-kit](https://github.com/venkatviswa/ain-kit) v0.2.1.
 
 ## License
 
-Not chosen yet; private repository.
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 Venkat Viswanathan.

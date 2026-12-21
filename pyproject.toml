@@ -1,8 +1,10 @@
 [project]
 name = "uiwright"
 version = "0.1.0"
-description = "Screens-as-code review and handoff loop: tokens, kit, screens, board, handoff. Working name."
+description = "Screens-as-code review and handoff loop: tokens, kit, screens, board, handoff."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.14"
 dependencies = [
     "jinja2>=3.1,<4",

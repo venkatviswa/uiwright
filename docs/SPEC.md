@@ -106,7 +106,7 @@ The spec draft ended with ten open questions. The demo needed an answer for each
 | DEC-05 | CLI language. Demo default: Python 3.14. | Venkat | 0.2.0 |
 | DEC-06 | Kit format. Demo default: Jinja macros that render plain HTML (HTML partials with parameters). | Venkat | 0.2.0 |
 | DEC-07 | Pilot project. Demo default: DataLoader++ import screens (the example is a synthetic version). | Venkat | 0.2.0 |
-| DEC-08 | Open source and name. Name decided December 21, 2026: UIwright, CLI `uiw` (ADR-0005). The repo is public on GitHub from December 21, 2026 (Venkat); a license is not chosen yet, and a trademark search is still due before a release. | Venkat | before any public repo |
+| DEC-08 | Open source and name. Name decided December 21, 2026: UIwright, CLI `uiw` (ADR-0005). The repo is public on GitHub from December 21, 2026, under the Apache License 2.0, chosen the same day (Venkat); a trademark search is still due before a release. | Venkat | before any public repo |
 | DEC-09 | Penpot role. Demo default: ignored for now. | Venkat | later |
 | DEC-10 | Company Claude. Demo default: the skill ships as an uploadable zip. | Venkat | 0.2.0 |
 

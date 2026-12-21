@@ -16,6 +16,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 
 ### Added
 
+- Apache License 2.0: `LICENSE`, `NOTICE` (copyright Venkat Viswanathan) and the license fields in `pyproject.toml`.
 - Documentation set and coding standards: SPEC with requirement IDs, ARCHITECTURE, TEST_PLAN, THREAT_MODEL, BUILD_PLAN for 0.1.0.
 - `uiw` command skeleton with the exit-code contract (INT-001).
 - `scripts/check.sh` full gate and CI workflow (INT-001).
