@@ -4,7 +4,7 @@
 - **SPEC IDs:** CHK-06, HND-02, SHOT-01, TOK-02
 - **ADRs touched:** ADR-0006
 - **Size:** two days
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
@@ -53,8 +53,8 @@ A frame alone does not make a mobile mockup right. The rules that differ between
 
 ## Done when
 
-- [ ] Each rule has a failing and a passing case
-- [ ] The handoff of a desktop, web and mobile screen each names what to build with
-- [ ] Full gate green (`bash scripts/check.sh`)
-- [ ] Red run saved in `evidence/red-run.md` and quoted in the report
-- [ ] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
+- [x] Each rule has a failing and a passing case
+- [x] The handoff of a desktop, web and mobile screen each names what to build with
+- [x] Full gate green (`bash scripts/check.sh`)
+- [x] Red run saved in `evidence/red-run.md` and quoted in the report
+- [x] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
