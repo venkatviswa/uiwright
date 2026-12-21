@@ -10,19 +10,19 @@ flowchart LR
   tokens[ui/tokens: W3C JSON, light and dark] --> build
   kit[ui/kit: Jinja macros + kit.yaml] --> build
   screens[ui/screens/id: screen.html, states.yaml, notes.md] --> build
-  build[fl build] --> out[ui/build: tokens.css, utilities.css, tailwind theme, QSS, tokens.py, rendered screens]
-  out --> check[fl check: raw colors, spacing, kit, contrast, flows]
-  out --> board[fl board: one self-contained HTML]
+  build[uiw build] --> out[ui/build: tokens.css, utilities.css, tailwind theme, QSS, tokens.py, rendered screens]
+  out --> check[uiw check: raw colors, spacing, kit, contrast, flows]
+  out --> board[uiw board: one self-contained HTML]
   flows[ui/flows/flows.yaml] --> board
-  comments[ui/comments/id.yaml] <--> serve[fl serve on 127.0.0.1]
+  comments[ui/comments/id.yaml] <--> serve[uiw serve on 127.0.0.1]
   board --> serve
-  check --> approve[fl approve: UI-approved gate, ui/approvals.yaml]
+  check --> approve[uiw approve: UI-approved gate, ui/approvals.yaml]
   comments --> approve
-  approve --> handoff[fl handoff: ui/handoff/id.md + .json]
+  approve --> handoff[uiw handoff: ui/handoff/id.md + .json]
   handoff --> agent[Coding agent builds the screen]
 ```
 
-Everything is a file in the project's `ui/` folder. `fl` reads the sources (tokens, kit, screens, flows, comments), writes generated files under `ui/build/` and `ui/handoff/`, and keeps two small state files a person can read: `ui/comments/<id>.yaml` and `ui/approvals.yaml`.
+Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tokens, kit, screens, flows, comments), writes generated files under `ui/build/` and `ui/handoff/`, and keeps two small state files a person can read: `ui/comments/<id>.yaml` and `ui/approvals.yaml`.
 
 ## 2. Layers and allowed imports
 
@@ -39,31 +39,31 @@ Everything is a file in the project's `ui/` folder. `fl` reads the sources (toke
 
 | Module | Responsibility | SPEC | First intent |
 |---|---|---|---|
-| `cli.py` | Typer app `fl`; parses flags, calls one core function, prints text or JSON, maps errors to exit codes | CLI-01 | INT-001 |
-| `errors.py` | `FlError` and subclasses, each with its exit code (2 usage, 3 refused, 4 internal) | CLI-01 | INT-001 |
+| `cli.py` | Typer app `uiw`; parses flags, calls one core function, prints text or JSON, maps errors to exit codes | CLI-01 | INT-001 |
+| `errors.py` | `UiwError` and subclasses, each with its exit code (2 usage, 3 refused, 4 internal) | CLI-01 | INT-001 |
 | `result.py` | `Problem` and `CommandResult`, shared by text and `--json` output | CLI-01, CHK-05 | INT-001 |
 | `project.py` | Finds `ui/` under `--root`; paths; loads YAML through Pydantic models | CLI-02, SCR-01 | INT-002 |
-| `init.py` | `fl init`: copies the starter `ui/` from package data, refusing to overwrite | CLI-02 | INT-002 |
+| `init.py` | `uiw init`: copies the starter `ui/` from package data, refusing to overwrite | CLI-02 | INT-002 |
 | `tokens.py` | Loads W3C tokens and theme files; resolves aliases; refuses unknown aliases and cycles | TOK-01 | INT-002 |
 | `outputs.py` | Writes tokens.css, utilities.css, tailwind.theme.js, theme-NAME.qss, tokens.py | TOK-02 | INT-002 |
 | `kit.py` | Loads `kit.yaml` and the macro files; builds the Jinja environment with `kit` in scope | KIT-01 | INT-003 |
 | `render.py` | Renders each screen in each state to standalone HTML | SCR-02 | INT-003 |
-| `build.py` | `fl build`: token outputs (INT-002), then rendered screens (INT-003) in one pass | TOK-02, SCR-02 | INT-002, INT-003 |
-| `htmltree.py` | Parses rendered HTML into a small element tree (tag, classes, `data-fl-*`, text) | CHK-04, HND-01 | INT-004 |
+| `build.py` | `uiw build`: token outputs (INT-002), then rendered screens (INT-003) in one pass | TOK-02, SCR-02 | INT-002, INT-003 |
+| `htmltree.py` | Parses rendered HTML into a small element tree (tag, classes, `data-uiw-*`, text) | CHK-04, HND-01 | INT-004 |
 | `contrast.py` | WCAG relative luminance and contrast ratio | CHK-04 | INT-004 |
-| `lint.py` | `fl check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-05, FLW-01 | INT-004 |
+| `lint.py` | `uiw check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-05, FLW-01 | INT-004 |
 | `flows.py` | Loads and validates `flows.yaml` | FLW-01, BRD-02 | INT-004 |
-| `board.py` | `fl board`: one self-contained HTML with every screen, state, flow and comment inlined | BRD-01, BRD-02 | INT-005 |
+| `board.py` | `uiw board`: one self-contained HTML with every screen, state, flow and comment inlined | BRD-01, BRD-02 | INT-005 |
 | `comments.py` | Reads and writes `ui/comments/<id>.yaml`: add, reply, resolve, list | BRD-03 | INT-005 |
-| `server.py` | `fl serve`: stdlib HTTP server on 127.0.0.1 for the board and the comments API | BRD-03, CON-01 | INT-005 |
-| `gate.py` | `fl approve`: source hash, checks, `ui/approvals.yaml`, staleness | GATE-01 | INT-006 |
-| `handoff.py` | `fl handoff`: layout tree, components, tokens used, states, interactions, checks; md and json | HND-01 | INT-006 |
-| `screenshot.py` | `fl screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
+| `server.py` | `uiw serve`: stdlib HTTP server on 127.0.0.1 for the board and the comments API | BRD-03, CON-01 | INT-005 |
+| `gate.py` | `uiw approve`: source hash, checks, `ui/approvals.yaml`, staleness | GATE-01 | INT-006 |
+| `handoff.py` | `uiw handoff`: layout tree, components, tokens used, states, interactions, checks; md and json | HND-01 | INT-006 |
+| `screenshot.py` | `uiw screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
 | `starter/` | Package data: starter tokens (W3C JSON), theme files, 12 kit macros and `kit.yaml` | CLI-02, KIT-01 | INT-002 |
 | `assets/board.html` | Board page template (vanilla JS and CSS, no external files) | BRD-01 | INT-005 |
 | `scripts/demo.py` | Runs the example from ask to handoff in `demo-run/` (or `--out`), applying the recorded drafts (ADR-0003), and writes `transcript.md` | DEMO-01 | INT-007 |
 | `examples/import-flow/` | The synthetic DataLoader++ import flow: the ask and Claude's three recorded drafts | DEMO-01 | INT-007 |
-| `skill/figma-lite/` | The Claude skill folder; `scripts/build_skill_zip.py` zips it | SKL-01 | INT-007 |
+| `skill/uiwright/` | The Claude skill folder; `scripts/build_skill_zip.py` zips it | SKL-01 | INT-007 |
 
 ## 4. Data model
 

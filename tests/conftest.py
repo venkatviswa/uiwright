@@ -17,7 +17,7 @@ LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
 @pytest.fixture(autouse=True)
 def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Refuse every connection except to this machine's loopback (fl serve tests use it)."""
+    """Refuse every connection except to this machine's loopback (uiw serve tests use it)."""
     real_connect = socket.socket.connect
     real_create = socket.create_connection
 
@@ -43,7 +43,7 @@ def _isolated_env(
     home = tmp_path_factory.mktemp("home")
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
-    monkeypatch.setenv("FIGMA_LITE_DATA_DIR", str(tmp_path_factory.mktemp("data")))
+    monkeypatch.setenv("UIWRIGHT_DATA_DIR", str(tmp_path_factory.mktemp("data")))
     monkeypatch.setenv("NO_COLOR", "1")
     monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
 
@@ -57,8 +57,8 @@ def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 @pytest.fixture
 def started(workdir: Path) -> Path:
-    """A project with the starter ui/ folder written by fl init."""
-    from figma_lite.init import init_project
+    """A project with the starter ui/ folder written by uiw init."""
+    from uiwright.init import init_project
 
     init_project(workdir)
     return workdir

@@ -1,15 +1,15 @@
-"""fl check: one failing and one passing case per rule (CHK-01 to CHK-05, FLW-01)."""
+"""uiw check: one failing and one passing case per rule (CHK-01 to CHK-05, FLW-01)."""
 
 from pathlib import Path
 
 import pytest
 
-from figma_lite.contrast import contrast_ratio
-from figma_lite.errors import RefusedError
-from figma_lite.kit import load_kit
-from figma_lite.lint import check_project
-from figma_lite.project import UiProject
 from tests.conftest import write_screen
+from uiwright.contrast import contrast_ratio
+from uiwright.errors import RefusedError
+from uiwright.kit import load_kit
+from uiwright.lint import check_project
+from uiwright.project import UiProject
 
 STATES = "title: T\nstates:\n  full: {}\n"
 CLEAN = '<main class="p-4 bg-surface"><h1 class="text-lg text-fg">Hello</h1>\n{{ kit.button("Go", id="go") }}\n</main>\n'
@@ -84,7 +84,7 @@ def test_color_class_naming_no_token_fails(started: Path) -> None:
 
 
 def test_other_unknown_class_fails(started: Path) -> None:
-    write_screen(started, "home", '<main>\n<p class="fl-btn">x</p>\n</main>\n', STATES)
+    write_screen(started, "home", '<main>\n<p class="uiw-btn">x</p>\n</main>\n', STATES)
     assert ("ui/screens/home/screen.html", 2, "unknown-class") in rules(started)
 
 

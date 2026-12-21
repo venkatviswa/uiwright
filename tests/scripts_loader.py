@@ -9,7 +9,7 @@ from tests.conftest import REPO
 
 def load_script(name: str) -> ModuleType:
     path = REPO / "scripts" / f"{name}.py"
-    spec = importlib.util.spec_from_file_location(f"fl_script_{name}", path)
+    spec = importlib.util.spec_from_file_location(f"uiw_script_{name}", path)
     assert spec is not None
     assert spec.loader is not None
     module = importlib.util.module_from_spec(spec)

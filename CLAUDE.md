@@ -1,10 +1,10 @@
-# Figma Lite: build brief for Claude Code
+# UIwright: build brief for Claude Code
 
 Coding standards: @AGENTS.md (read it whole; it is short on purpose).
 
 ## 1. What this is
 
-Figma Lite (working name) is a screens-as-code review and handoff loop for Venkat's AI-native SDLC: design tokens, a component kit and screens live as files in a project's `ui/` folder, and the `fl` CLI builds them, lints them, lays them out on a board with flows and comments, records the UI-approved gate and exports a handoff file a coding agent builds from. The property that matters most: it all runs locally and offline, with sources in git.
+UIwright (working name) is a screens-as-code review and handoff loop for Venkat's AI-native SDLC: design tokens, a component kit and screens live as files in a project's `ui/` folder, and the `uiw` CLI builds them, lints them, lays them out on a board with flows and comments, records the UI-approved gate and exports a handoff file a coding agent builds from. The property that matters most: it all runs locally and offline, with sources in git.
 
 Stack: Python 3.14, uv, Typer, Jinja2, PyYAML, Pydantic; Playwright optional for screenshots.
 Platforms: macOS, Linux and Windows; the board is one HTML file any browser opens.
@@ -44,12 +44,12 @@ Platforms: macOS, Linux and Windows; the board is one HTML file any browser open
 
 1. **Test first.** Write the intent's tests from TEST_PLAN, run them, see them fail, and save the failing run (test names and the failure line, pasted, not summarized) to the intent's `evidence/red-run.md`. Tests written against code that already exists can't fail first; say so in `intent.md`.
 2. **Never delete or weaken a safety test to make an intent pass.** If a test must move, name its replacement and show it covers the same case first.
-3. **Synthetic data only** in code, tests, fixtures, docs and defaults. If the app keeps data on disk, tests point it at a temporary folder through `FIGMA_LITE_DATA_DIR`.
+3. **Synthetic data only** in code, tests, fixtures, docs and defaults. If the app keeps data on disk, tests point it at a temporary folder through `UIWRIGHT_DATA_DIR`.
 4. **Python 3.14 and uv only:** `uv add`, never pip; commit `uv.lock`; `uv sync --frozen` in CI.
 5. **No secrets in logs, output, arguments or files.** Never ask for, store or print passwords, tokens or keys.
 6. **Decisions are recorded.** A change that makes or reverses a design decision adds an ADR in the same commit, with the next free number in `docs/adr/`. Open decisions in SPEC belong to the owner: if an intent needs one, stop and ask.
 7. **No live or paid calls without asking.** Tests use fakes. Stop and ask before any live call or network install.
-8. **Offline always.** No command opens a network connection; `fl serve` binds to 127.0.0.1 only (`tests/security/test_offline.py`).
+8. **Offline always.** No command opens a network connection; `uiw serve` binds to 127.0.0.1 only (`tests/security/test_offline.py`).
 9. **Refuse rather than half-do.** On exit 3 nothing under `ui/` has changed (`tests/security/test_refusals.py`).
 10. **The board is one self-contained file.** No external scripts, styles or fonts (`tests/unit/test_board.py`).
 11. **Handoff only from a current approval.** A changed screen, kit, token or flow makes the approval stale (`tests/unit/test_gate.py`).

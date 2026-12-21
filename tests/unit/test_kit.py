@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.kit import KIT_COMPONENTS, load_kit, render_snippet
-from figma_lite.project import UiProject
+from uiwright.kit import KIT_COMPONENTS, load_kit, render_snippet
+from uiwright.project import UiProject
 
 
 def test_kit_lists_twelve_components_each_with_a_macro(started: Path) -> None:
@@ -22,7 +22,7 @@ def test_kit_lists_twelve_components_each_with_a_macro(started: Path) -> None:
 def test_every_component_renders_with_its_mark(started: Path, name: str) -> None:
     kit = load_kit(UiProject(started))
     html = render_snippet(UiProject(started), kit.example(name))
-    assert f'data-fl-component="{name}"' in html
+    assert f'data-uiw-component="{name}"' in html
 
 
 def test_button_variant_state_and_id(started: Path) -> None:
@@ -30,8 +30,8 @@ def test_button_variant_state_and_id(started: Path) -> None:
         UiProject(started),
         '{{ kit.button("Load", variant="secondary", state="disabled", id="load") }}',
     )
-    assert 'data-fl-id="load"' in html
-    assert "fl-btn--secondary" in html
+    assert 'data-uiw-id="load"' in html
+    assert "uiw-btn--secondary" in html
     assert re.search(r"<button[^>]* disabled", html)
 
 

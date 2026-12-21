@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from figma_lite.cli import app
 from tests.scripts_loader import load_script
+from uiwright.cli import app
 
 demo_module = load_script("demo")
 runner = CliRunner()
@@ -42,7 +42,7 @@ def test_ends_with_three_approved_screens_and_handoff(demo: object) -> None:
         {"flow": "Import a CSV", "control": "next-map", "to": "map-fields"}
     ]
     transcript = (demo.out / "transcript.md").read_text(encoding="utf-8")  # type: ignore[attr-defined]
-    assert "$ fl handoff --root project" in transcript
+    assert "$ uiw handoff --root project" in transcript
     assert str(project) not in transcript
 
 
@@ -71,7 +71,7 @@ def test_board_loads_nothing_external(demo: object) -> None:
 
 
 def test_contrast_passes_in_both_themes(demo: object) -> None:
-    """AC-05: fl check covers 4.5:1 in light and dark."""
+    """AC-05: uiw check covers 4.5:1 in light and dark."""
     assert "checked in dark and light" in _step(demo, "Check the revision").output  # type: ignore[attr-defined]
 
 

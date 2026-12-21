@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.board import build_board
-from figma_lite.comments import add_comment
-from figma_lite.errors import RefusedError
-from figma_lite.lint import check_project
-from figma_lite.project import UiProject
-from figma_lite.render import load_states
 from tests.conftest import write_screen
+from uiwright.board import build_board
+from uiwright.comments import add_comment
+from uiwright.errors import RefusedError
+from uiwright.lint import check_project
+from uiwright.project import UiProject
+from uiwright.render import load_states
 
 
 def test_yaml_python_tags_are_refused(started: Path) -> None:

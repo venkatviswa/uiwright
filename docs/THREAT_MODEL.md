@@ -6,13 +6,13 @@ Each threat names the control and the test that proves it; a control with no tes
 
 - Screen sources and review comments, which on a client engagement can describe unreleased client systems.
 - The approval record: it decides what a coding agent builds.
-- The owner's machine: `fl` reads and writes files under the project folder and runs a local web server.
+- The owner's machine: `uiw` reads and writes files under the project folder and runs a local web server.
 
 ## Trust boundaries
 
-1. The owner and the `fl` CLI on their machine.
+1. The owner and the `uiw` CLI on their machine.
 2. Files in the project's `ui/` folder (written by the owner, by Claude or by a reviewer's comment).
-3. A browser on the same machine talking to `fl serve` on 127.0.0.1.
+3. A browser on the same machine talking to `uiw serve` on 127.0.0.1.
 4. Anything off the machine: never contacted.
 
 ## Threats and controls
@@ -28,5 +28,5 @@ Each threat names the control and the test that proves it; a control with no tes
 
 ## Out of scope
 
-- Other users on the same machine reaching `fl serve`: it has no sign-in. Run it only while reviewing.
+- Other users on the same machine reaching `uiw serve`: it has no sign-in. Run it only while reviewing.
 - Authentication, hosting and multi-user review: not in 0.1.0.

@@ -1,0 +1,5 @@
+{% macro button(label, variant="primary", size="md", state="default", id=none, type="button") -%}
+<button type="{{ type }}" class="uiw-btn uiw-btn--{{ variant }} uiw-btn--{{ size }}{% if state == 'loading' %} uiw-btn--loading{% endif %}" data-uiw-component="button"{% if id %} data-uiw-id="{{ id }}"{% endif %}{% if state in ('disabled', 'loading') %} disabled{% endif %}{% if state == 'loading' %} aria-busy="true"{% endif %}>
+  {%- if state == 'loading' %}<span class="uiw-spinner" aria-hidden="true"></span>{% endif %}{{ label -}}
+</button>
+{%- endmacro %}

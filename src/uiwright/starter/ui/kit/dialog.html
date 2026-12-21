@@ -1,0 +1,14 @@
+{% macro dialog(title, actions=[], tone="default", id=none) -%}
+<div class="uiw-scrim" data-uiw-component="dialog"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <div class="uiw-dialog uiw-dialog--{{ tone }}" role="dialog" aria-modal="true" aria-labelledby="{{ (id or 'dialog') ~ '-title' }}">
+    <h2 class="uiw-dialog-title" id="{{ (id or 'dialog') ~ '-title' }}">{{ title }}</h2>
+    <div class="uiw-dialog-body">{{ caller() if caller else "" }}</div>
+    <div class="uiw-dialog-actions">
+      <button type="button" class="uiw-btn uiw-btn--secondary uiw-btn--md" data-uiw-component="button">Cancel</button>
+      {%- for a in actions %}
+      <button type="button" class="uiw-btn uiw-btn--{{ a.get('variant', 'primary') }} uiw-btn--md" data-uiw-component="button"{% if a.get('id') %} data-uiw-id="{{ a.id }}"{% endif %}>{{ a.label }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+{%- endmacro %}

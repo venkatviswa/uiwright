@@ -1,0 +1,7 @@
+{% macro tabs(items, active=none, id=none) -%}
+<div class="uiw-tabs" role="tablist" data-uiw-component="tabs"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- for item in items %}{% set label = item.label if item is mapping else item %}
+  <button type="button" role="tab" class="uiw-tab{% if label == active %} uiw-tab--active{% endif %}" aria-selected="{{ 'true' if label == active else 'false' }}">{{ label }}{% if item is mapping and item.count is defined %}<span class="uiw-tab-count">{{ item.count }}</span>{% endif %}</button>
+  {%- endfor %}
+</div>
+{%- endmacro %}

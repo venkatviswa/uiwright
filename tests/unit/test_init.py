@@ -1,11 +1,11 @@
-"""fl init (CLI-02)."""
+"""uiw init (CLI-02)."""
 
 from pathlib import Path
 
 import pytest
 
-from figma_lite.errors import RefusedError
-from figma_lite.init import init_project
+from uiwright.errors import RefusedError
+from uiwright.init import init_project
 
 
 def test_init_writes_the_starter_tree(workdir: Path) -> None:

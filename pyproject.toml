@@ -1,5 +1,5 @@
 [project]
-name = "figma-lite"
+name = "uiwright"
 version = "0.1.0"
 description = "Screens-as-code review and handoff loop: tokens, kit, screens, board, handoff. Working name."
 readme = "README.md"
@@ -15,7 +15,7 @@ dependencies = [
 screenshots = ["playwright>=1.50"]
 
 [project.scripts]
-fl = "figma_lite.cli:main"
+uiw = "uiwright.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
@@ -33,7 +33,7 @@ markers = [
 [tool.ruff]
 target-version = "py314"
 line-length = 100
-extend-exclude = ["src/figma_lite/starter", "src/figma_lite/assets", "examples", "docs", "*.md"]
+extend-exclude = ["src/uiwright/starter", "src/uiwright/assets", "examples", "docs", "*.md"]
 
 [tool.ruff.lint]
 select = [
@@ -60,8 +60,8 @@ enable_error_code = ["ignore-without-code"]
 
 [tool.coverage.run]
 branch = true
-source = ["figma_lite"]
-omit = ["*/figma_lite/__main__.py"]   # two-line entry shim; covered by the demo run
+source = ["uiwright"]
+omit = ["*/uiwright/__main__.py"]   # two-line entry shim; covered by the demo run
 
 [tool.coverage.report]
 show_missing = true

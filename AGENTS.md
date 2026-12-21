@@ -113,13 +113,13 @@ Never write "all tests pass" if only targeted tests ran. Never call a mocked API
 
 ## This repository
 
-- **Profile:** A (CLI). Typer is used because `fl` has several subcommands (profile A allows it).
+- **Profile:** A (CLI). Typer is used because `uiw` has several subcommands (profile A allows it).
 - **Contract documents:** `docs/SPEC.md` (requirement IDs), `docs/adr/`, `BUILD_PLAN.md`, `docs/delivery/intent-ledger.md`.
 - **Commands:** full gate `bash scripts/check.sh` (`--no-audit` only offline, and say so); fast loop `uv run pytest -q --tb=short tests/<file>`; demo `uv run python scripts/demo.py`.
 - **Rules that must not break:**
-  - Offline: no network connection from any command or test; `fl serve` binds 127.0.0.1 (`tests/security/test_offline.py`).
+  - Offline: no network connection from any command or test; `uiw serve` binds 127.0.0.1 (`tests/security/test_offline.py`).
   - Refuse rather than half-do: exit 3 leaves `ui/` unchanged (`tests/security/test_refusals.py`).
   - The board is a single self-contained HTML file (`tests/unit/test_board.py`).
   - Handoff only from a current approval (`tests/unit/test_gate.py`).
   - YAML through `yaml.safe_load` only; Jinja autoescape on (`tests/security/test_inputs.py`).
-- **Exceptions to these standards:** `src/figma_lite/starter/`, `src/figma_lite/assets/` and `examples/` hold Jinja, HTML, JSON and YAML, not Python, so Ruff and mypy skip them.
+- **Exceptions to these standards:** `src/uiwright/starter/`, `src/uiwright/assets/` and `examples/` hold Jinja, HTML, JSON and YAML, not Python, so Ruff and mypy skip them.

@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.comments import add_comment, resolve_comment
-from figma_lite.errors import RefusedError
-from figma_lite.gate import approval_states, approve, require_current
-from figma_lite.project import UiProject
 from tests.conftest import write_screen
+from uiwright.comments import add_comment, resolve_comment
+from uiwright.errors import RefusedError
+from uiwright.gate import approval_states, approve, require_current
+from uiwright.project import UiProject
 
 NOW = datetime(2026, 12, 20, 16, 0, tzinfo=UTC)
 CLEAN = '<main class="p-4">\n{{ kit.button("Go", id="go") }}\n</main>\n'
@@ -34,7 +34,7 @@ def test_approve_records_a_current_approval(project: UiProject) -> None:
 
 def test_approve_is_refused_while_check_finds_problems(project: UiProject) -> None:
     write_screen(project.root, "home", '<main>\n<p style="x">a</p>\n</main>\n', STATES)
-    with pytest.raises(RefusedError, match="fl check"):
+    with pytest.raises(RefusedError, match="uiw check"):
         approve(project, "home", by="Venkat", now=NOW)
     assert not project.approvals_file.exists()
 

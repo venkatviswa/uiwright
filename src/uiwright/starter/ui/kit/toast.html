@@ -1,0 +1,6 @@
+{% macro toast(message, tone="info", action=none, id=none) -%}
+<div class="uiw-toast uiw-toast--{{ tone }}" role="status" data-uiw-component="toast"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <span class="uiw-toast-dot" aria-hidden="true"></span><span>{{ message }}</span>
+  {%- if action %}<button type="button" class="uiw-toast-action">{{ action }}</button>{% endif %}
+</div>
+{%- endmacro %}

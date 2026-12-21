@@ -1,6 +1,0 @@
-{% macro toast(message, tone="info", action=none, id=none) -%}
-<div class="fl-toast fl-toast--{{ tone }}" role="status" data-fl-component="toast"{% if id %} data-fl-id="{{ id }}"{% endif %}>
-  <span class="fl-toast-dot" aria-hidden="true"></span><span>{{ message }}</span>
-  {%- if action %}<button type="button" class="fl-toast-action">{{ action }}</button>{% endif %}
-</div>
-{%- endmacro %}

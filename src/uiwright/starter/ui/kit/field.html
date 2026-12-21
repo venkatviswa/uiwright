@@ -1,0 +1,8 @@
+{% macro field(label, name, value="", placeholder="", help=none, error=none, type="text", state="default", id=none) -%}
+{%- set fid = "f-" ~ (id or name) -%}
+<div class="uiw-field{% if error %} uiw-field--error{% endif %}" data-uiw-component="field"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <label class="uiw-label" for="{{ fid }}">{{ label }}</label>
+  <input class="uiw-input" id="{{ fid }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}{% if state == 'disabled' %} disabled{% endif %}{% if error %} aria-invalid="true" aria-describedby="{{ fid }}-msg"{% elif help %} aria-describedby="{{ fid }}-msg"{% endif %}>
+  {%- if error %}<p class="uiw-msg uiw-msg--error" id="{{ fid }}-msg">{{ error }}</p>{% elif help %}<p class="uiw-msg" id="{{ fid }}-msg">{{ help }}</p>{% endif %}
+</div>
+{%- endmacro %}

@@ -1,5 +1,0 @@
-{% macro button(label, variant="primary", size="md", state="default", id=none, type="button") -%}
-<button type="{{ type }}" class="fl-btn fl-btn--{{ variant }} fl-btn--{{ size }}{% if state == 'loading' %} fl-btn--loading{% endif %}" data-fl-component="button"{% if id %} data-fl-id="{{ id }}"{% endif %}{% if state in ('disabled', 'loading') %} disabled{% endif %}{% if state == 'loading' %} aria-busy="true"{% endif %}>
-  {%- if state == 'loading' %}<span class="fl-spinner" aria-hidden="true"></span>{% endif %}{{ label -}}
-</button>
-{%- endmacro %}

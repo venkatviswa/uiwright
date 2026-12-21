@@ -1,6 +1,0 @@
-{% macro card(title=none, subtitle=none, id=none) -%}
-<section class="fl-card" data-fl-component="card"{% if id %} data-fl-id="{{ id }}"{% endif %}>
-  {%- if title %}<header class="fl-card-head"><h2 class="fl-card-title">{{ title }}</h2>{% if subtitle %}<p class="fl-card-sub">{{ subtitle }}</p>{% endif %}</header>{% endif %}
-  <div class="fl-card-body">{{ caller() if caller else "" }}</div>
-</section>
-{%- endmacro %}

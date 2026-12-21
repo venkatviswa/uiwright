@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.errors import RefusedError
-from figma_lite.project import UiProject
-from figma_lite.tokens import load_tokens
+from uiwright.errors import RefusedError
+from uiwright.project import UiProject
+from uiwright.tokens import load_tokens
 
 
 def _write(path: Path, doc: dict[str, object]) -> None:
@@ -74,7 +74,7 @@ def test_srgb_components_and_plain_hex_both_load(started: Path) -> None:
 
 
 def test_missing_ui_folder_is_refused(workdir: Path) -> None:
-    with pytest.raises(RefusedError, match="fl init"):
+    with pytest.raises(RefusedError, match="uiw init"):
         load_tokens(UiProject(workdir))
 
 

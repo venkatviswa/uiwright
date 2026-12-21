@@ -1,0 +1,3 @@
+{% macro badge(text, tone="neutral", id=none) -%}
+<span class="uiw-badge uiw-badge--{{ tone }}" data-uiw-component="badge"{% if id %} data-uiw-id="{{ id }}"{% endif %}>{{ text }}</span>
+{%- endmacro %}

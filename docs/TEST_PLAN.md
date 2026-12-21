@@ -9,14 +9,14 @@ Living document. Each intent updates its rows in the same commit: tests built, t
 | Unit and property | `tests/unit/` | One module at a time: token resolution, outputs, kit, render, each lint rule, board, comments, gate, handoff, CLI contract | Blocked |
 | Integration | `tests/integration/` | The CLI end to end on the example project, and the demo script | Written |
 | Security | `tests/security/` | The rules in AGENTS.md "This repository" and THREAT_MODEL.md | Written |
-| Live | any folder, marker `live` | A real headless browser for `fl screenshot`; skipped unless `-m live` | Allowed |
+| Live | any folder, marker `live` | A real headless browser for `uiw screenshot`; skipped unless `-m live` | Allowed |
 
-Network is blocked for every test that is not `live` (a socket guard fixture fails the test on any connection). The `fl serve` test binds a real socket on 127.0.0.1 and talks to it through a test client that does not open a network connection (it calls the handler directly).
+Network is blocked for every test that is not `live` (a socket guard fixture fails the test on any connection). The `uiw serve` test binds a real socket on 127.0.0.1 and talks to it through a test client that does not open a network connection (it calls the handler directly).
 
 ## 2. Fixtures and isolation
 
-- `tests/conftest.py` (INT-001): temporary `HOME` and `FIGMA_LITE_DATA_DIR`; socket guard; `workdir` (temporary current folder).
-- `started` (INT-002): a project with the starter `ui/` written by `fl init`.
+- `tests/conftest.py` (INT-001): temporary `HOME` and `UIWRIGHT_DATA_DIR`; socket guard; `workdir` (temporary current folder).
+- `started` (INT-002): a project with the starter `ui/` written by `uiw init`.
 - `example` (INT-004): a copy of `examples/import-flow/ui`, the synthetic DataLoader++ import flow after its recorded fixes.
 - Synthetic data only. The example's states use invented organizations and names.
 
@@ -36,7 +36,7 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | Test | Rule it proves | SPEC | Release |
 |---|---|---|---|
 | `tests/conftest.py::_no_network` with every test | No test opens a network connection | CON-01 | 0.1.0 |
-| `tests/security/test_offline.py` | no network client imports in the package; `fl serve` binds 127.0.0.1 only; the board template names no external URL | CON-01, BRD-03 | 0.1.0 |
+| `tests/security/test_offline.py` | no network client imports in the package; `uiw serve` binds 127.0.0.1 only; the board template names no external URL | CON-01, BRD-03 | 0.1.0 |
 | `tests/security/test_refusals.py` | Exit 3 leaves `ui/` byte-for-byte unchanged (init over files, handoff without approval, approve with problems) | CLI-01 | 0.1.0 |
 | `tests/security/test_inputs.py` | YAML tags that build Python objects are refused; templates cannot reach Python internals; state and comment text is escaped in the board | THR-02, THR-03 | 0.1.0 |
 | `tests/unit/test_board.py::test_board_loads_nothing_external` | The board loads nothing from outside the file | BRD-01, AC-03 | 0.1.0 |
@@ -51,7 +51,7 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | `tokens.py` | `tests/unit/test_tokens.py` | aliases resolve through themes; unknown alias and cycle refused with the path; non-W3C value refused | INT-002 |
 | `cli.py` commands | `tests/unit/test_cli_commands.py` | each command through the real CLI: exit codes and JSON | INT-002 onward |
 | `outputs.py` | `tests/unit/test_outputs.py` | CSS vars per theme; utilities per spacing step and semantic color; Tailwind theme; QSS per theme; Python constants import | INT-002 |
-| `kit.py` | `tests/unit/test_kit.py` | 12 components in kit.yaml match macro files; each macro renders `data-fl-component`; variants, states, errors and empty text; data escaped | INT-003 |
+| `kit.py` | `tests/unit/test_kit.py` | 12 components in kit.yaml match macro files; each macro renders `data-uiw-component`; variants, states, errors and empty text; data escaped | INT-003 |
 | `render.py`, `build.py` | `tests/unit/test_render.py` | every screen and state rendered standalone; only used utilities inlined; unknown state, undefined variable and syntax error refused with file:line; sandbox blocks Python internals; manifest written | INT-003 |
 | `lint.py`, `contrast.py`, `flows.py`, `htmltree.py` | `tests/unit/test_lint.py` | one failing and one passing case per rule (raw color, spacing, unknown component, raw tag, inline style, unknown token, unknown class, contrast per theme, flow screen and control); every starter kit example passes in light and dark; WCAG ratio | INT-004 |
 | `board.py` | `tests/unit/test_board.py` | one file; every screen, state, flow and kit example present; nothing external; comment text cannot close the data block; check results carried | INT-005 |
@@ -62,7 +62,7 @@ Each gate runs separately and its exit code is checked (`set -euo pipefail`):
 | `handoff.py` | `tests/unit/test_handoff.py` | md and json written with layout tree, components, tokens, states, interactions, checks; refuses when not approved | INT-006 |
 | `screenshot.py` | `tests/unit/test_screenshot.py` | says plainly when Playwright is missing (exit 3); one PNG per state and theme against a stand-in for Playwright; a real Chromium run is a manual check on a Mac | INT-006 |
 | `scripts/demo.py` | `tests/integration/test_demo.py` | the demo in-process with the socket guard on: AC-01, AC-02, AC-03, AC-04, AC-05, open comment blocks approval | INT-007 |
-| `scripts/build_skill_zip.py`, `skill/` | `tests/integration/test_skill.py` | zip holds SKILL.md with valid front matter in one folder, same bytes each build; the skill's reference example passes `fl check` | INT-007 |
+| `scripts/build_skill_zip.py`, `skill/` | `tests/integration/test_skill.py` | zip holds SKILL.md with valid front matter in one folder, same bytes each build; the skill's reference example passes `uiw check` | INT-007 |
 
 ## 6. Acceptance
 

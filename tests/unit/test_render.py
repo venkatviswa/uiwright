@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.build import build_all
-from figma_lite.errors import RefusedError
-from figma_lite.project import UiProject
-from figma_lite.render import render_screen
 from tests.conftest import write_screen
+from uiwright.build import build_all
+from uiwright.errors import RefusedError
+from uiwright.project import UiProject
+from uiwright.render import render_screen
 
 TEMPLATE = """<main class="p-4 bg-surface">
   <h1 class="text-lg font-semibold text-fg">{{ title }}</h1>
@@ -37,8 +37,8 @@ def test_screen_renders_each_state_standalone(started: Path) -> None:
     full = render_screen(project, "files", "full")
     assert empty.startswith("<!doctype html>")
     assert 'data-theme="light"' in empty
-    assert 'data-fl-screen="files"' in empty
-    assert 'data-fl-component="empty_state"' in empty
+    assert 'data-uiw-screen="files"' in empty
+    assert 'data-uiw-component="empty_state"' in empty
     assert "accounts.csv" in full
     assert "<link" not in full
     assert "<script" not in full
@@ -49,7 +49,7 @@ def test_only_used_utilities_are_inlined(started: Path) -> None:
     html = render_screen(UiProject(started), "files", "full")
     assert ".p-4 {" in html
     assert ".p-8 {" not in html
-    assert "--fl-surface:" in html
+    assert "--uiw-surface:" in html
 
 
 def test_unknown_state_is_refused(started: Path) -> None:

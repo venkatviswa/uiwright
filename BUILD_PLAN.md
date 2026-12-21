@@ -12,13 +12,14 @@ Branch `build/0.1.0-offline-demo`. From a plain-language ask to a handoff file, 
 
 | Intent | What | SPEC | Done when |
 |---|---|---|---|
-| INT-001 | Repo skeleton and gates | CLI-01, CON-01, CON-03 | `uv run fl --help` works; `scripts/check.sh` runs every gate in TEST_PLAN §3 and fails on any one; socket guard and temporary HOME fixtures in place. |
-| INT-002 | Tokens and their build outputs | TOK-01, TOK-02, CLI-02 | `fl init` writes the starter `ui/`; `fl build` writes tokens.css, utilities.css, tailwind.theme.js, two QSS files and tokens.py; bad aliases and cycles exit 3 with the token path. |
-| INT-003 | Kit and screen rendering | KIT-01, SCR-01, SCR-02 | 12 kit macros listed in kit.yaml; every screen renders in every state to standalone HTML with `data-fl-component` marks. |
-| INT-004 | fl check | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01 | Each rule has a failing fixture and a passing one; problems carry file, line, rule and fix; exit 1 on problems. |
-| INT-005 | Board, flows and comments | BRD-01, BRD-02, BRD-03 | One self-contained board file; flows play; comments add, reply and resolve through the CLI and through `fl serve` on 127.0.0.1. |
+| INT-001 | Repo skeleton and gates | CLI-01, CON-01, CON-03 | `uv run uiw --help` works; `scripts/check.sh` runs every gate in TEST_PLAN §3 and fails on any one; socket guard and temporary HOME fixtures in place. |
+| INT-002 | Tokens and their build outputs | TOK-01, TOK-02, CLI-02 | `uiw init` writes the starter `ui/`; `uiw build` writes tokens.css, utilities.css, tailwind.theme.js, two QSS files and tokens.py; bad aliases and cycles exit 3 with the token path. |
+| INT-003 | Kit and screen rendering | KIT-01, SCR-01, SCR-02 | 12 kit macros listed in kit.yaml; every screen renders in every state to standalone HTML with `data-uiw-component` marks. |
+| INT-004 | uiw check | CHK-01, CHK-02, CHK-03, CHK-04, CHK-05, FLW-01 | Each rule has a failing fixture and a passing one; problems carry file, line, rule and fix; exit 1 on problems. |
+| INT-005 | Board, flows and comments | BRD-01, BRD-02, BRD-03 | One self-contained board file; flows play; comments add, reply and resolve through the CLI and through `uiw serve` on 127.0.0.1. |
 | INT-006 | UI-approved gate and handoff | GATE-01, HND-01, SHOT-01 | Approval refuses with problems or open comments and goes stale on any source change; handoff md and json written only for a current approval. |
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | `uv run python scripts/demo.py` runs the example from ask to handoff with the network blocked; transcript saved; skill zip builds. |
+| INT-008 | Rename to UIwright | CLI-01, SKL-01 | Package, CLI (`uiw`), docs, board, handoff and skill zip carry the new name; full gate and the demo pass. |
 
 The 0.2.0 pilot and later releases are in SPEC §2 and §6. Their intents are drafted here once the open decisions in SPEC §7.1 are confirmed.
 
@@ -28,6 +29,6 @@ Add one line per issue under the release that will fix it. Remove the line in th
 
 ### Before 0.2.0
 
-- Screenshots were not taken with a real browser in the build sandbox (no Chromium could run there); `fl screenshot` is tested for its "Playwright not installed" path and against a stand-in for Playwright. First real run is on a Mac.
+- Screenshots were not taken with a real browser in the build sandbox (no Chromium could run there); `uiw screenshot` is tested for its "Playwright not installed" path and against a stand-in for Playwright. First real run is on a Mac.
 - `uv audit` was not run in the build sandbox (the vulnerability database was unreachable); run `bash scripts/check.sh` once online.
-- Tailwind is not run; screens use fl's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.
+- Tailwind is not run; screens use uiw's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.

@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.comments import (
+from tests.conftest import write_screen
+from uiwright.comments import (
     add_comment,
     list_comments,
     load_comments,
@@ -13,9 +14,8 @@ from figma_lite.comments import (
     reply_comment,
     resolve_comment,
 )
-from figma_lite.errors import RefusedError, UsageError
-from figma_lite.project import UiProject
-from tests.conftest import write_screen
+from uiwright.errors import RefusedError, UsageError
+from uiwright.project import UiProject
 
 NOW = datetime(2026, 12, 20, 15, 30, tzinfo=UTC)
 STATES = "title: Home\nstates:\n  empty: {}\n  full: {}\n"

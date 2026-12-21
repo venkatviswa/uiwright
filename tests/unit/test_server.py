@@ -1,4 +1,4 @@
-"""fl serve: loopback only, comments API (BRD-03, THR-04)."""
+"""uiw serve: loopback only, comments API (BRD-03, THR-04)."""
 
 import http.client
 import json
@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.comments import load_comments
-from figma_lite.project import UiProject
-from figma_lite.server import handle_api, make_server
 from tests.conftest import write_screen
+from uiwright.comments import load_comments
+from uiwright.project import UiProject
+from uiwright.server import handle_api, make_server
 
 HOST = {"Host": "127.0.0.1:8765", "Content-Type": "application/json"}
 
@@ -89,7 +89,7 @@ def test_server_binds_loopback_and_serves_the_board(project: UiProject) -> None:
         response = conn.getresponse()
         page = response.read().decode()
         assert response.status == 200
-        assert 'id="fl-data"' in page
+        assert 'id="uiw-data"' in page
         conn.request(
             "POST",
             "/api/comments",

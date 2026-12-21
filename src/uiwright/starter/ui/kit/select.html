@@ -1,0 +1,12 @@
+{% macro select(label, name, options, value=none, help=none, error=none, state="default", id=none) -%}
+{%- set fid = "s-" ~ (id or name) -%}
+<div class="uiw-field{% if error %} uiw-field--error{% endif %}" data-uiw-component="select"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <label class="uiw-label" for="{{ fid }}">{{ label }}</label>
+  <select class="uiw-input uiw-select" id="{{ fid }}" name="{{ name }}"{% if state == 'disabled' %} disabled{% endif %}{% if error %} aria-invalid="true" aria-describedby="{{ fid }}-msg"{% endif %}>
+    {%- for opt in options %}{% set v = opt.value if opt is mapping else opt %}{% set l = opt.label if opt is mapping else opt %}
+    <option value="{{ v }}"{% if v == value %} selected{% endif %}>{{ l }}</option>
+    {%- endfor %}
+  </select>
+  {%- if error %}<p class="uiw-msg uiw-msg--error" id="{{ fid }}-msg">{{ error }}</p>{% elif help %}<p class="uiw-msg">{{ help }}</p>{% endif %}
+</div>
+{%- endmacro %}

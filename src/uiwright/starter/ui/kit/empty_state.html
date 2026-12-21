@@ -1,0 +1,8 @@
+{% macro empty_state(title, body=none, action=none, id=none) -%}
+<div class="uiw-empty" data-uiw-component="empty_state"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <div class="uiw-empty-mark" aria-hidden="true"></div>
+  <h2 class="uiw-empty-title">{{ title }}</h2>
+  {%- if body %}<p class="uiw-empty-body">{{ body }}</p>{% endif %}
+  {%- if action %}<button type="button" class="uiw-btn uiw-btn--{{ action.get('variant', 'primary') }} uiw-btn--md" data-uiw-component="button"{% if action.get('id') %} data-uiw-id="{{ action.id }}"{% endif %}>{{ action.label }}</button>{% endif %}
+</div>
+{%- endmacro %}

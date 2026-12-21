@@ -1,3 +1,0 @@
-# Flows: which control on which screen leads where. The board plays them.
-# Each step names a screen id, a control's data-fl-id on that screen, and the screen it leads to.
-flows: []

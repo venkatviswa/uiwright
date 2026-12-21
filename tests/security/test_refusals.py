@@ -5,8 +5,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from figma_lite.cli import app
 from tests.conftest import write_screen
+from uiwright.cli import app
 
 runner = CliRunner()
 

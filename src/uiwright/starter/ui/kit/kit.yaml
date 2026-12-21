@@ -1,0 +1,51 @@
+# The UIwright starter kit. Screens use only these macros, layout tags and uiw utility classes.
+# Claude reads this file before drafting a screen: name, what it is for, its parameters, an example.
+components:
+  - name: button
+    usage: The one way to make a button. One primary button per view; secondary for the rest.
+    params: label, variant=primary|secondary|ghost|danger, size=md|sm, state=default|disabled|loading, id
+    example: '{{ kit.button("Start load", id="start-load") }}'
+  - name: field
+    usage: A labelled text input with optional help and error text.
+    params: label, name, value, placeholder, help, error, type=text|number|email|search, state=default|disabled, id
+    example: '{{ kit.field("Batch size", "batch", value="200", help="Records per call", id="batch") }}'
+  - name: select
+    usage: A labelled dropdown. Options are strings or {value, label}.
+    params: label, name, options, value, help, error, state=default|disabled, id
+    example: '{{ kit.select("Object", "object", ["Account", "Contact"], value="Account", id="object") }}'
+  - name: checkbox
+    usage: A single labelled checkbox for an on/off choice.
+    params: label, name, checked, help, state=default|disabled, id
+    example: '{{ kit.checkbox("Skip blank rows", "skip_blank", checked=true, id="skip-blank") }}'
+  - name: table
+    usage: Rows of data. Columns are strings or {key, label, align}. A cell may be {badge, tone}. Shows its empty text with no rows and skeleton rows when loading.
+    params: columns, rows, empty, state=default|loading, caption, id
+    example: '{{ kit.table(["File", "Rows"], [{"File": "accounts.csv", "Rows": 1200}], id="files") }}'
+  - name: card
+    usage: A raised panel that groups related content. Use with call to pass the body.
+    params: title, subtitle, id (body via call)
+    example: '{% call kit.card("Summary", id="summary") %}<p class="text-sm text-fg-muted">3 files</p>{% endcall %}'
+  - name: tabs
+    usage: Switches between views of the same thing. Items are strings or {label, count}.
+    params: items, active, id
+    example: '{{ kit.tabs(["Mapped", {"label": "Unmapped", "count": 3}], active="Mapped", id="map-tabs") }}'
+  - name: nav_rail
+    usage: The app's left navigation. Items are {label, icon}; icons are upload, map, play, history, settings, home.
+    params: items, active, product, id
+    example: '{{ kit.nav_rail([{"label": "Import", "icon": "upload"}], active="Import", id="nav") }}'
+  - name: dialog
+    usage: A modal that asks one question. Actions are {label, variant, id}. Use with call to pass the body.
+    params: title, actions, tone=default|danger, id (body via call)
+    example: '{% call kit.dialog("Discard mapping?", actions=[{"label": "Discard", "variant": "danger"}], id="discard") %}<p>You lose 4 changes.</p>{% endcall %}'
+  - name: toast
+    usage: A short message after an action. Tones are info, success, warning, danger.
+    params: message, tone, action, id
+    example: '{{ kit.toast("Load finished", tone="success", id="done") }}'
+  - name: badge
+    usage: A short status label. Tones are neutral, accent, success, warning, danger.
+    params: text, tone, id
+    example: '{{ kit.badge("Ready", tone="success") }}'
+  - name: empty_state
+    usage: What a view shows when it has nothing yet, with one next step. Action is {label, variant, id}.
+    params: title, body, action, id
+    example: '{{ kit.empty_state("No files yet", body="Drop a CSV to start.", action={"label": "Choose file", "id": "choose"}, id="no-files") }}'

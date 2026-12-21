@@ -1,7 +1,0 @@
-{% macro tabs(items, active=none, id=none) -%}
-<div class="fl-tabs" role="tablist" data-fl-component="tabs"{% if id %} data-fl-id="{{ id }}"{% endif %}>
-  {%- for item in items %}{% set label = item.label if item is mapping else item %}
-  <button type="button" role="tab" class="fl-tab{% if label == active %} fl-tab--active{% endif %}" aria-selected="{{ 'true' if label == active else 'false' }}">{{ label }}{% if item is mapping and item.count is defined %}<span class="fl-tab-count">{{ item.count }}</span>{% endif %}</button>
-  {%- endfor %}
-</div>
-{%- endmacro %}

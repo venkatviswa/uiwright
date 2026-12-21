@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from figma_lite.errors import RefusedError
-from figma_lite.gate import approve
-from figma_lite.handoff import handoff
-from figma_lite.project import UiProject
 from tests.conftest import write_screen
+from uiwright.errors import RefusedError
+from uiwright.gate import approve
+from uiwright.handoff import handoff
+from uiwright.project import UiProject
 
 NOW = datetime(2026, 12, 20, 16, 0, tzinfo=UTC)
 TEMPLATE = """<main class="p-6 bg-surface">

@@ -12,12 +12,12 @@ Browsers restrict what a page opened from `file://` can load: separate HTML file
 
 ## Decision
 
-`fl board` writes one file, `ui/build/board/index.html`. All data (each screen's rendered markup per state, the CSS, flows, comments, `fl check` results, kit examples) is inlined as a JSON block, with `<`, `>` and `&` escaped so no text can close the script. The board's own script builds each preview as an iframe from `srcdoc`, with the theme set on `data-theme`. Previews are sandboxed with no scripts; only the flow player's frame may run the small hotspot script, and it can only post a message to the board.
+`uiw board` writes one file, `ui/build/board/index.html`. All data (each screen's rendered markup per state, the CSS, flows, comments, `uiw check` results, kit examples) is inlined as a JSON block, with `<`, `>` and `&` escaped so no text can close the script. The board's own script builds each preview as an iframe from `srcdoc`, with the theme set on `data-theme`. Previews are sandboxed with no scripts; only the flow player's frame may run the small hotspot script, and it can only post a message to the board.
 
-Opened as a file, the board is read-only. `fl serve` serves the same board on 127.0.0.1 and adds a small JSON API for adding, replying to and resolving comments, which are saved to `ui/comments/<id>.yaml`. The server answers only requests whose Host is 127.0.0.1 or localhost, refuses foreign Origins and anything that is not `application/json`, and caps bodies at 16 KB.
+Opened as a file, the board is read-only. `uiw serve` serves the same board on 127.0.0.1 and adds a small JSON API for adding, replying to and resolving comments, which are saved to `ui/comments/<id>.yaml`. The server answers only requests whose Host is 127.0.0.1 or localhost, refuses foreign Origins and anything that is not `application/json`, and caps bodies at 16 KB.
 
 ## Consequences
 
 - The board opens offline, by double-click, in any modern browser, and can be shared as one file.
 - The file grows with screens and states (shared CSS is stored once; pages carry only their markup and the utilities they use).
-- Live commenting needs `fl serve`; a reviewer without the repo can read a board but not comment. PDF export for such reviewers is BRD-04 (0.2.0).
+- Live commenting needs `uiw serve`; a reviewer without the repo can read a board but not comment. PDF export for such reviewers is BRD-04 (0.2.0).

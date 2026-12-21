@@ -12,15 +12,15 @@ What screens actually use is a small set: semantic colors (background, text, bor
 
 ## Decision
 
-`fl build` writes its own `ui/build/utilities.css` from the tokens, using Tailwind's class names for that small set (`bg-surface`, `text-fg-muted`, `p-4`, `gap-2`, `rounded-md`, `text-sm`, `flex`). Every value is a `var(--fl-…)` reference to `tokens.css`, so switching `data-theme` re-themes a screen with no rebuild.
+`uiw build` writes its own `ui/build/utilities.css` from the tokens, using Tailwind's class names for that small set (`bg-surface`, `text-fg-muted`, `p-4`, `gap-2`, `rounded-md`, `text-sm`, `flex`). Every value is a `var(--uiw-…)` reference to `tokens.css`, so switching `data-theme` re-themes a screen with no rebuild.
 
-`fl build` also writes `ui/build/tailwind.theme.js`, so a web app that does run Tailwind gets the same names and values.
+`uiw build` also writes `ui/build/tailwind.theme.js`, so a web app that does run Tailwind gets the same names and values.
 
-`fl check` treats a class that is not in the generated set as a problem, which keeps screens on the tokens.
+`uiw check` treats a class that is not in the generated set as a problem, which keeps screens on the tokens.
 
 ## Consequences
 
 - No Node, no Tailwind download, works offline, one toolchain.
-- Screens can only use what `utilities.css` defines. New layout needs either a kit component or a new entry in `figma_lite.outputs.LAYOUT`.
+- Screens can only use what `utilities.css` defines. New layout needs either a kit component or a new entry in `uiwright.outputs.LAYOUT`.
 - Class names match Tailwind, so moving a screen into a Tailwind app later means loading the generated theme, not rewriting markup.
 - Tailwind features we do not copy (variants such as `hover:` and `md:`, arbitrary values) are not available in screens. Kit components carry their own hover and focus styles.

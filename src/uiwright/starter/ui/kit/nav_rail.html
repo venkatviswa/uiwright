@@ -1,0 +1,20 @@
+{% macro nav_rail(items, active=none, product="App", id=none) -%}
+{%- set icons = {
+  "upload": "M12 16V4m0 0l-4 4m4-4l4 4M4 20h16",
+  "map": "M4 6h7m2 0h7M4 12h4m2 0h10M4 18h9m2 0h5",
+  "play": "M7 5l12 7-12 7V5z",
+  "history": "M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4",
+  "settings": "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4 12h2m12 0h2M12 4v2m0 12v2",
+  "home": "M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z"
+} -%}
+<nav class="uiw-rail" aria-label="Main" data-uiw-component="nav_rail"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <div class="uiw-rail-product">{{ product }}</div>
+  <ul class="uiw-rail-list">
+  {%- for item in items %}
+    <li><a href="#" class="uiw-rail-item{% if item.label == active %} uiw-rail-item--active{% endif %}"{% if item.label == active %} aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="{{ icons.get(item.get('icon', 'home'), icons.home) }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>{{ item.label }}</span></a></li>
+  {%- endfor %}
+  </ul>
+</nav>
+{%- endmacro %}

@@ -1,0 +1,7 @@
+{% macro checkbox(label, name, checked=false, help=none, state="default", id=none) -%}
+{%- set fid = "c-" ~ (id or name) -%}
+<div class="uiw-check" data-uiw-component="checkbox"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  <input type="checkbox" id="{{ fid }}" name="{{ name }}"{% if checked %} checked{% endif %}{% if state == 'disabled' %} disabled{% endif %}>
+  <label for="{{ fid }}">{{ label }}{% if help %}<span class="uiw-msg">{{ help }}</span>{% endif %}</label>
+</div>
+{%- endmacro %}

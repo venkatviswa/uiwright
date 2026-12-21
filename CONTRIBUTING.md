@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Figma Lite is built in small, tested steps called intents; this guide explains how a change gets in.
+Thanks for helping. UIwright is built in small, tested steps called intents; this guide explains how a change gets in.
 
 ## Before you start
 

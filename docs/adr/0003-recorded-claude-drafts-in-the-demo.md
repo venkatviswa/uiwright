@@ -6,13 +6,13 @@
 
 ## Context
 
-The demo has to run end to end with no network, on a laptop or in CI, and give the same result every time. In real use Claude writes the screen files from a plain-language ask, which needs a model call over the network and gives different words each run. The part that Figma Lite itself owns starts once the files exist: check, fix, board, comments, approval and handoff.
+The demo has to run end to end with no network, on a laptop or in CI, and give the same result every time. In real use Claude writes the screen files from a plain-language ask, which needs a model call over the network and gives different words each run. The part that UIwright itself owns starts once the files exist: check, fix, board, comments, approval and handoff.
 
 ## Decision
 
-The demo ships Claude's drafts as recorded files in `examples/import-flow/drafts/`: v1 (the first draft, with two planted mistakes so `fl check` has something to catch), v2 (the fix made from `fl check`'s output) and v3 (the revision made after the reviewer's comment). `scripts/demo.py` copies each draft into the project at the point Claude would have written it and labels it "recorded" in the transcript. Every other step runs the real `fl` command.
+The demo ships Claude's drafts as recorded files in `examples/import-flow/drafts/`: v1 (the first draft, with two planted mistakes so `uiw check` has something to catch), v2 (the fix made from `uiw check`'s output) and v3 (the revision made after the reviewer's comment). `scripts/demo.py` copies each draft into the project at the point Claude would have written it and labels it "recorded" in the transcript. Every other step runs the real `uiw` command.
 
-The skill in `skill/figma-lite/` is what makes Claude write the same kind of files live.
+The skill in `skill/uiwright/` is what makes Claude write the same kind of files live.
 
 ## Consequences
 

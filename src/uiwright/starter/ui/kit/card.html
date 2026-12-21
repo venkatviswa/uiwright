@@ -1,0 +1,6 @@
+{% macro card(title=none, subtitle=none, id=none) -%}
+<section class="uiw-card" data-uiw-component="card"{% if id %} data-uiw-id="{{ id }}"{% endif %}>
+  {%- if title %}<header class="uiw-card-head"><h2 class="uiw-card-title">{{ title }}</h2>{% if subtitle %}<p class="uiw-card-sub">{{ subtitle }}</p>{% endif %}</header>{% endif %}
+  <div class="uiw-card-body">{{ caller() if caller else "" }}</div>
+</section>
+{%- endmacro %}

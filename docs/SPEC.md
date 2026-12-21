@@ -1,6 +1,6 @@
-# Figma Lite: specification
+# UIwright: specification
 
-Source: the Figma Lite spec draft (Claude Doc "Figma Lite spec (draft)", December 20, 2026), turned into requirement IDs for the 0.1.0 offline demo. "Figma Lite" is a working name only (DEC-08). Requirements marked 0.1.0 are built in this repo; later ones are the roadmap.
+Source: the UIwright spec draft (Claude Doc "UIwright spec (draft)", December 20, 2026), turned into requirement IDs for the 0.1.0 offline demo. The product is named UIwright (DEC-08, ADR-0005; it was "Figma Lite" in the first draft). Requirements marked 0.1.0 are built in this repo; later ones are the roadmap.
 
 ## 1. Vision
 
@@ -10,7 +10,7 @@ The AI-native SDLC (intent, spec, plan, tasks, code, tests) has nothing at the U
 
 ### 1.2 Goals
 
-Figma Lite is a screens-as-code review and handoff loop, not a drawing tool. It keeps what Figma gives a project (a shared picture, a design system, clickable flows and developer handoff) and drops the canvas, vector tools and live multiplayer editing.
+UIwright is a screens-as-code review and handoff loop, not a drawing tool. It keeps what Figma gives a project (a shared picture, a design system, clickable flows and developer handoff) and drops the canvas, vector tools and live multiplayer editing.
 
 - **Shared picture:** every screen and its states can be seen and argued over before code exists.
 - **One design system:** tokens and components defined once and used by the mockups and the real app.
@@ -27,12 +27,12 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 |---|---|---|
 | Owner | Venkat, or the architect on an engagement | Writes the intent, asks for screens, approves boards and handoffs |
 | Reviewer | Client stakeholder, BA or colleague | Opens the board, plays flows, leaves comments; needs no git |
-| Claude as designer | Claude Code with the Figma Lite skill | Drafts screens and states, fixes lint findings and comments, writes handoffs |
+| Claude as designer | Claude Code with the UIwright skill | Drafts screens and states, fixes lint findings and comments, writes handoffs |
 | Coding agent | Claude Code in the app repo | Builds the screen from its handoff and checks the result against the board |
 
 ## 2. Scope and release boundaries
 
-- **0.1.0 Offline demo (this release):** one project folder goes from a plain-language ask to screens built from the kit, `fl check`, a board with flows and comments, the UI-approved gate and the handoff export, with no network. Claude's drafting step is pre-recorded in the example (DEC-11).
+- **0.1.0 Offline demo (this release):** one project folder goes from a plain-language ask to screens built from the kit, `uiw check`, a board with flows and comments, the UI-approved gate and the handoff export, with no network. Claude's drafting step is pre-recorded in the example (DEC-11).
 - **0.2.0 Pilot:** the next real DataLoader++ screens through the loop; PDF export of the board; variants side by side; screenshots in the handoff by default.
 - **0.3.0 Desktop fidelity:** real Qt render of PySide6 screens and a drift check against the built app.
 - **Later:** MCP server over the CLI; publishing a board to a claude.ai Design canvas and pulling comments back; token export to the claude.ai Design System format; Penpot or Figma import.
@@ -41,27 +41,27 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 
 | ID | Requirement | Priority | Release |
 |---|---|---|---|
-| CLI-01 | One command, `fl`, with subcommands `init`, `build`, `check`, `board`, `serve`, `comment`, `approve`, `handoff`, `screenshot`. Every subcommand takes `--root`; those that return data take `--json`. Exit codes: 0 done, 1 problems found, 2 usage error, 3 refused with nothing changed, 4 internal error. | Must | 0.1.0 |
-| CLI-02 | `fl init` writes a `ui/` folder with the starter tokens, kit, an empty `screens/`, `flows/flows.yaml` and `comments/`, and refuses rather than overwrite a file. | Must | 0.1.0 |
+| CLI-01 | One command, `uiw`, with subcommands `init`, `build`, `check`, `board`, `serve`, `comment`, `approve`, `handoff`, `screenshot`. Every subcommand takes `--root`; those that return data take `--json`. Exit codes: 0 done, 1 problems found, 2 usage error, 3 refused with nothing changed, 4 internal error. | Must | 0.1.0 |
+| CLI-02 | `uiw init` writes a `ui/` folder with the starter tokens, kit, an empty `screens/`, `flows/flows.yaml` and `comments/`, and refuses rather than overwrite a file. | Must | 0.1.0 |
 | TOK-01 | Tokens are W3C Design Tokens (2025.10) JSON: `$value`, `$type`, groups and `{alias}` references. Base tokens live in `ui/tokens/tokens.json`; each theme (light, dark) is a file in `ui/tokens/themes/` whose semantic tokens alias base tokens. Unknown aliases and alias cycles are refused with the token path. | Must | 0.1.0 |
-| TOK-02 | `fl build` writes, from the same tokens: CSS variables (`tokens.css`, one block per theme), utility classes (`utilities.css`), a Tailwind theme (`tailwind.theme.js`), one Qt stylesheet per theme (`theme-<name>.qss`) and Python constants (`tokens.py`). | Must | 0.1.0 |
-| KIT-01 | A starter kit of 12 components (button, field, select, checkbox, table, card, tabs, nav rail, dialog, toast, badge, empty state), each a Jinja macro with variants and states as parameters, listed in `ui/kit/kit.yaml` with a one-line usage note Claude reads. Every rendered component carries `data-fl-component` and, where given, `data-fl-id`. | Must | 0.1.0 |
-| SCR-01 | A screen is a folder `ui/screens/<id>/` with `screen.html` (Jinja that uses only kit macros, layout tags and fl utility classes), `states.yaml` (synthetic data per state: empty, loading, error, full) and `notes.md` (purpose and intent link). | Must | 0.1.0 |
-| SCR-02 | `fl build` renders every screen in every state to standalone HTML under `ui/build/screens/<id>/<state>.html`, with the theme switched by a `data-theme` attribute. | Must | 0.1.0 |
-| CHK-01 | `fl check` fails on raw colors (hex, `rgb()`, `hsl()`, `oklch()`, Tailwind arbitrary color values) in screen source. | Must | 0.1.0 |
-| CHK-02 | `fl check` fails on spacing classes outside the token spacing scale and on arbitrary spacing values. | Must | 0.1.0 |
-| CHK-03 | `fl check` fails on calls to components that are not in the kit, and on raw interactive tags (`button`, `input`, `select`, `textarea`, `table`, `dialog`) written outside the kit. | Must | 0.1.0 |
-| CHK-04 | `fl check` fails on text whose contrast with its background is below 4.5:1 in any theme, measured on the rendered output. | Must | 0.1.0 |
-| CHK-05 | `fl check` fails on inline `style` attributes and on color utilities that name no token. Each problem gives the file, line, rule and a one-line fix. | Must | 0.1.0 |
-| FLW-01 | `ui/flows/flows.yaml` lists named flows as steps `{screen, control, to}`; `fl check` fails when a screen or control (`data-fl-id`) in a flow does not exist. | Must | 0.1.0 |
-| BRD-01 | `fl board` writes one self-contained `ui/build/board/index.html` (no network, no external files) that shows screens side by side, switches state, theme and width (desktop 1280, phone 390), and opens one screen in a focus view. | Must | 0.1.0 |
+| TOK-02 | `uiw build` writes, from the same tokens: CSS variables (`tokens.css`, one block per theme), utility classes (`utilities.css`), a Tailwind theme (`tailwind.theme.js`), one Qt stylesheet per theme (`theme-<name>.qss`) and Python constants (`tokens.py`). | Must | 0.1.0 |
+| KIT-01 | A starter kit of 12 components (button, field, select, checkbox, table, card, tabs, nav rail, dialog, toast, badge, empty state), each a Jinja macro with variants and states as parameters, listed in `ui/kit/kit.yaml` with a one-line usage note Claude reads. Every rendered component carries `data-uiw-component` and, where given, `data-uiw-id`. | Must | 0.1.0 |
+| SCR-01 | A screen is a folder `ui/screens/<id>/` with `screen.html` (Jinja that uses only kit macros, layout tags and uiw utility classes), `states.yaml` (synthetic data per state: empty, loading, error, full) and `notes.md` (purpose and intent link). | Must | 0.1.0 |
+| SCR-02 | `uiw build` renders every screen in every state to standalone HTML under `ui/build/screens/<id>/<state>.html`, with the theme switched by a `data-theme` attribute. | Must | 0.1.0 |
+| CHK-01 | `uiw check` fails on raw colors (hex, `rgb()`, `hsl()`, `oklch()`, Tailwind arbitrary color values) in screen source. | Must | 0.1.0 |
+| CHK-02 | `uiw check` fails on spacing classes outside the token spacing scale and on arbitrary spacing values. | Must | 0.1.0 |
+| CHK-03 | `uiw check` fails on calls to components that are not in the kit, and on raw interactive tags (`button`, `input`, `select`, `textarea`, `table`, `dialog`) written outside the kit. | Must | 0.1.0 |
+| CHK-04 | `uiw check` fails on text whose contrast with its background is below 4.5:1 in any theme, measured on the rendered output. | Must | 0.1.0 |
+| CHK-05 | `uiw check` fails on inline `style` attributes and on color utilities that name no token. Each problem gives the file, line, rule and a one-line fix. | Must | 0.1.0 |
+| FLW-01 | `ui/flows/flows.yaml` lists named flows as steps `{screen, control, to}`; `uiw check` fails when a screen or control (`data-uiw-id`) in a flow does not exist. | Must | 0.1.0 |
+| BRD-01 | `uiw board` writes one self-contained `ui/build/board/index.html` (no network, no external files) that shows screens side by side, switches state, theme and width (desktop 1280, phone 390), and opens one screen in a focus view. | Must | 0.1.0 |
 | BRD-02 | The board plays each flow: hotspot controls are outlined, and clicking one moves to the next screen. | Must | 0.1.0 |
-| BRD-03 | Comments are saved per screen in `ui/comments/<id>.yaml` with author, state, text, status (open or resolved), replies and times. `fl comment add`, `list`, `reply` and `resolve` edit them from the command line; `fl serve` serves the board on 127.0.0.1 only and lets the board add, reply to and resolve comments. Opened as a plain file, the board shows comments read-only. | Must | 0.1.0 |
-| GATE-01 | `fl approve <id>` records the UI-approved gate in `ui/approvals.yaml` with a hash of the screen's sources, the kit and the tokens. It refuses while `fl check` finds problems for the screen or the screen has open comments. An approval goes stale when any hashed source changes. | Must | 0.1.0 |
-| HND-01 | `fl handoff <id>` writes `ui/handoff/<id>.md` and `<id>.json`: purpose and intent link, layout tree, components with their settings, tokens used, states, interactions from flows, accessibility notes, acceptance checks and the screenshot path. It refuses unless the approval is current. | Must | 0.1.0 |
-| SHOT-01 | `fl screenshot` saves PNGs of each screen and state with Playwright when the optional `screenshots` extra and its browser are installed, and says plainly when they are not. | Should | 0.1.0 |
+| BRD-03 | Comments are saved per screen in `ui/comments/<id>.yaml` with author, state, text, status (open or resolved), replies and times. `uiw comment add`, `list`, `reply` and `resolve` edit them from the command line; `uiw serve` serves the board on 127.0.0.1 only and lets the board add, reply to and resolve comments. Opened as a plain file, the board shows comments read-only. | Must | 0.1.0 |
+| GATE-01 | `uiw approve <id>` records the UI-approved gate in `ui/approvals.yaml` with a hash of the screen's sources, the kit and the tokens. It refuses while `uiw check` finds problems for the screen or the screen has open comments. An approval goes stale when any hashed source changes. | Must | 0.1.0 |
+| HND-01 | `uiw handoff <id>` writes `ui/handoff/<id>.md` and `<id>.json`: purpose and intent link, layout tree, components with their settings, tokens used, states, interactions from flows, accessibility notes, acceptance checks and the screenshot path. It refuses unless the approval is current. | Must | 0.1.0 |
+| SHOT-01 | `uiw screenshot` saves PNGs of each screen and state with Playwright when the optional `screenshots` extra and its browser are installed, and says plainly when they are not. | Should | 0.1.0 |
 | DEMO-01 | `scripts/demo.py` runs the whole loop on the example project in a temporary copy, offline, and writes a transcript. | Must | 0.1.0 |
-| SKL-01 | A Claude skill folder (`skill/figma-lite/SKILL.md`) that teaches the loop, and a script that zips it for upload to a company Claude account. | Should | 0.1.0 |
+| SKL-01 | A Claude skill folder (`skill/uiwright/SKILL.md`) that teaches the loop, and a script that zips it for upload to a company Claude account. | Should | 0.1.0 |
 | BRD-04 | Board export to PDF for reviewers without the local server. | Should | 0.2.0 |
 | SCR-03 | Variants: two or three layouts of one screen side by side; the picked one kept, the rest archived. | Should | 0.2.0 |
 | QT-01 | Real Qt render of PySide6 screens and a drift check against the built app. | Could | 0.3.0 |
@@ -71,10 +71,10 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 
 | ID | Constraint |
 |---|---|
-| CON-01 | Offline: no command opens a network connection. `fl serve` binds to 127.0.0.1 only. |
+| CON-01 | Offline: no command opens a network connection. `uiw serve` binds to 127.0.0.1 only. |
 | CON-02 | Synthetic data only, in screens, states, tests, fixtures and docs. |
 | CON-03 | Python 3.14 and uv; owner's standards, profile A. Runtime dependencies stay well known: Typer, Jinja2, PyYAML, Pydantic. Playwright is an optional extra. |
-| CON-04 | No Node or Tailwind binary needed: fl writes its own token-driven utility CSS with Tailwind-style class names (ADR-0002). |
+| CON-04 | No Node or Tailwind binary needed: uiw writes its own token-driven utility CSS with Tailwind-style class names (ADR-0002). |
 | CON-05 | Generated files live under `ui/build/` and `ui/handoff/`; people edit only the sources under `ui/`. |
 
 ## 5. Acceptance criteria
@@ -82,9 +82,9 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 | ID | Criterion | Test |
 |---|---|---|
 | AC-01 | The demo script runs end to end with the network blocked and ends with a current approval and handoff files for every screen in the example. | `tests/integration/test_demo.py` |
-| AC-02 | Draft v1 of the example's first screen fails `fl check` with a raw color and a raw button; the recorded fix passes. | `tests/integration/test_demo.py` |
+| AC-02 | Draft v1 of the example's first screen fails `uiw check` with a raw color and a raw button; the recorded fix passes. | `tests/integration/test_demo.py` |
 | AC-03 | The board file loads nothing over the network and contains every screen, state and flow in the project. | `tests/unit/test_board.py` |
-| AC-04 | Changing a token after approval makes the approval stale and `fl handoff` refuses (exit 3). | `tests/unit/test_gate.py` |
+| AC-04 | Changing a token after approval makes the approval stale and `uiw handoff` refuses (exit 3). | `tests/unit/test_gate.py` |
 | AC-05 | Every rendered text and background pair in the example meets 4.5:1 in light and dark. | `tests/integration/test_demo.py` |
 
 ## 6. Roadmap
@@ -100,13 +100,13 @@ The spec draft ended with ten open questions. The demo needed an answer for each
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 | DEC-01 | Target apps: web, PySide6 or both? Demo default: HTML mockups for both, Qt stylesheets from the same tokens, real Qt render after the pilot. | Venkat | 0.3.0 |
-| DEC-02 | Where the board lives. Demo default: local only, one self-contained HTML file, served by `fl serve` for comments. | Venkat | 0.2.0 |
+| DEC-02 | Where the board lives. Demo default: local only, one self-contained HTML file, served by `uiw serve` for comments. | Venkat | 0.2.0 |
 | DEC-03 | Reviewers. Demo default: owner only, through the local server; PDF export next. | Venkat | 0.2.0 |
-| DEC-04 | Own tool or ain-kit module. Demo default: own small CLI `fl`, scaffolded and run with ain-kit. | Venkat | 0.2.0 |
+| DEC-04 | Own tool or ain-kit module. Demo default: own small CLI `uiw`, scaffolded and run with ain-kit. | Venkat | 0.2.0 |
 | DEC-05 | CLI language. Demo default: Python 3.14. | Venkat | 0.2.0 |
 | DEC-06 | Kit format. Demo default: Jinja macros that render plain HTML (HTML partials with parameters). | Venkat | 0.2.0 |
 | DEC-07 | Pilot project. Demo default: DataLoader++ import screens (the example is a synthetic version). | Venkat | 0.2.0 |
-| DEC-08 | Open source and name. Demo default: private for now; "Figma Lite" is a working name only. | Venkat | before any public repo |
+| DEC-08 | Open source and name. Name decided December 21, 2026: UIwright, CLI `uiw` (ADR-0005). Open source still open; demo default: private for now. | Venkat | before any public repo |
 | DEC-09 | Penpot role. Demo default: ignored for now. | Venkat | later |
 | DEC-10 | Company Claude. Demo default: the skill ships as an uploadable zip. | Venkat | 0.2.0 |
 
@@ -115,5 +115,5 @@ The spec draft ended with ten open questions. The demo needed an answer for each
 | ID | Decision | Record |
 |---|---|---|
 | DEC-11 | In the offline demo, Claude's draft of each screen is pre-recorded in the example (written by Claude from the ask in `examples/import-flow/ask.md`), because a live model call needs the network. | ADR-0003 |
-| DEC-12 | fl generates utility CSS from tokens instead of running Tailwind. | ADR-0002 |
+| DEC-12 | uiw generates utility CSS from tokens instead of running Tailwind. | ADR-0002 |
 | DEC-13 | The board is one self-contained file with every screen inlined, so it works from `file://`, offline and on a work machine. | ADR-0004 |

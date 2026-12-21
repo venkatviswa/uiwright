@@ -1,11 +1,11 @@
-"""fl init and fl build through the real command line."""
+"""uiw init and uiw build through the real command line."""
 
 import json
 from pathlib import Path
 
 from typer.testing import CliRunner
 
-from figma_lite.cli import app
+from uiwright.cli import app
 
 runner = CliRunner()
 
@@ -30,7 +30,7 @@ def test_init_twice_is_refused_with_exit_3(workdir: Path) -> None:
 def test_build_without_ui_is_refused(workdir: Path) -> None:
     result = runner.invoke(app, ["build", "--root", str(workdir)])
     assert result.exit_code == 3
-    assert "fl init" in result.output
+    assert "uiw init" in result.output
 
 
 def test_check_exits_1_with_problems_and_0_when_clean(started: Path) -> None:

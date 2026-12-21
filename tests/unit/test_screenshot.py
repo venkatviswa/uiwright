@@ -1,14 +1,14 @@
-"""fl screenshot says plainly when Playwright is missing (SHOT-01)."""
+"""uiw screenshot says plainly when Playwright is missing (SHOT-01)."""
 
 import importlib
 from pathlib import Path
 
 import pytest
 
-from figma_lite.errors import RefusedError
-from figma_lite.project import UiProject
-from figma_lite.screenshot import take_screenshots
 from tests.conftest import write_screen
+from uiwright.errors import RefusedError
+from uiwright.project import UiProject
+from uiwright.screenshot import take_screenshots
 
 
 def test_missing_playwright_is_explained(started: Path, monkeypatch: pytest.MonkeyPatch) -> None:

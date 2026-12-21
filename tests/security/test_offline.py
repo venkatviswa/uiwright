@@ -4,7 +4,7 @@ import re
 
 from tests.conftest import REPO
 
-SRC = REPO / "src" / "figma_lite"
+SRC = REPO / "src" / "uiwright"
 NETWORK = re.compile(
     r"^\s*(?:import|from)\s+(?:requests|httpx|urllib\.request|http\.client|aiohttp|socket)\b",
     re.MULTILINE,

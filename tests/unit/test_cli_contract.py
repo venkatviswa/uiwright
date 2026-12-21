@@ -6,10 +6,10 @@ import pytest
 import typer
 from typer.testing import CliRunner
 
-from figma_lite import __version__
-from figma_lite.cli import app, finish, run_command
-from figma_lite.errors import FlError, RefusedError, UsageError
-from figma_lite.result import CommandResult, Problem
+from uiwright import __version__
+from uiwright.cli import app, finish, run_command
+from uiwright.errors import RefusedError, UiwError, UsageError
+from uiwright.result import CommandResult, Problem
 
 runner = CliRunner()
 
@@ -17,7 +17,7 @@ runner = CliRunner()
 def test_version_prints_package_version() -> None:
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
-    assert result.stdout.strip() == f"fl {__version__}"
+    assert result.stdout.strip() == f"uiw {__version__}"
 
 
 def test_unknown_command_is_a_usage_error() -> None:
@@ -29,7 +29,7 @@ def test_unknown_command_is_a_usage_error() -> None:
     ("error", "code"),
     [(UsageError("bad flag"), 2), (RefusedError("would overwrite"), 3)],
 )
-def test_typed_errors_map_to_their_exit_codes(error: FlError, code: int) -> None:
+def test_typed_errors_map_to_their_exit_codes(error: UiwError, code: int) -> None:
     def boom() -> CommandResult:
         raise error
 
@@ -91,7 +91,7 @@ def test_finish_prints_errors_to_stderr_and_exits(capsys: pytest.CaptureFixture[
     with pytest.raises(typer.Exit) as exited:
         finish(boom, as_json=False)
     assert exited.value.exit_code == 3
-    assert "fl: nope" in capsys.readouterr().err
+    assert "uiw: nope" in capsys.readouterr().err
 
 
 def test_unexpected_error_in_json_mode_is_4() -> None:

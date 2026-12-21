@@ -1,7 +1,0 @@
-{% macro checkbox(label, name, checked=false, help=none, state="default", id=none) -%}
-{%- set fid = "c-" ~ (id or name) -%}
-<div class="fl-check" data-fl-component="checkbox"{% if id %} data-fl-id="{{ id }}"{% endif %}>
-  <input type="checkbox" id="{{ fid }}" name="{{ name }}"{% if checked %} checked{% endif %}{% if state == 'disabled' %} disabled{% endif %}>
-  <label for="{{ fid }}">{{ label }}{% if help %}<span class="fl-msg">{{ help }}</span>{% endif %}</label>
-</div>
-{%- endmacro %}

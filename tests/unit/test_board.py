@@ -4,10 +4,10 @@ import json
 import re
 from pathlib import Path
 
-from figma_lite.board import build_board
-from figma_lite.comments import add_comment
-from figma_lite.project import UiProject
 from tests.conftest import write_screen
+from uiwright.board import build_board
+from uiwright.comments import add_comment
+from uiwright.project import UiProject
 
 STATES = "title: {title}\nstates:\n  empty: {{}}\n  full: {{}}\n"
 
@@ -35,7 +35,7 @@ def make(root: Path) -> UiProject:
 def board_data(root: Path) -> dict[str, object]:
     html = (root / "ui/build/board/index.html").read_text(encoding="utf-8")
     match = re.search(
-        r'<script type="application/json" id="fl-data">(.*?)</script>', html, re.DOTALL
+        r'<script type="application/json" id="uiw-data">(.*?)</script>', html, re.DOTALL
     )
     assert match
     data: dict[str, object] = json.loads(match.group(1))
