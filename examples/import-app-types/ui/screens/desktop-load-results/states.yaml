@@ -1,0 +1,28 @@
+title: Load results
+app_type: desktop
+states:
+  loading:
+    heading: Loading accounts.csv into Account
+    failed: 0
+    counts: [{label: Loaded, value: "600"}, {label: Failed, value: "0"}, {label: Left, value: "640"}, {label: Time, value: 35 s}]
+    rows: []
+    status: [Batch 4 of 7, Signed in to Dev Sandbox]
+    progress: 48
+  error:
+    heading: Loading accounts.csv into Account
+    failed: 0
+    counts: [{label: Loaded, value: "600"}, {label: Failed, value: "0"}, {label: Left, value: "640"}, {label: Time, value: 35 s}]
+    rows: []
+    status: [Stopped at batch 4 of 7, Signed out]
+    progress: 48
+  full:
+    heading: accounts.csv is loaded, with 4 rows to fix
+    failed: 4
+    counts: [{label: Loaded, value: "1,236"}, {label: Failed, value: "4"}, {label: Batches, value: "7"}, {label: Time, value: 1 min 12 s}]
+    rows:
+      - {CSV row: "203", Account Name: "—", Field: Account Name, Problem: {badge: Required, tone: danger}, Value sent: Blank}
+      - {CSV row: "18", Account Name: Cedar & Pine Co, Field: External ID, Problem: {badge: Duplicate, tone: warning}, Value sent: A-10042}
+      - {CSV row: "577", Account Name: Oakline Foods, Field: Industry, Problem: {badge: Not in the list, tone: danger}, Value sent: Food & Drink}
+      - {CSV row: "1102", Account Name: Sable Analytics, Field: External ID, Problem: {badge: Duplicate, tone: warning}, Value sent: A-10977}
+    status: ["Finished at 10:22 AM", Signed in to Dev Sandbox]
+    progress: null

@@ -1,0 +1,13 @@
+title: Load results
+states:
+  loading:
+    heading: Loading accounts.csv
+    counts: [{label: Loaded, value: "600"}, {label: Failed, value: "0"}, {label: Left, value: "640"}, {label: Time, value: 35 s}]
+  full:
+    heading: 1,236 accounts loaded
+    counts: [{label: Loaded, value: "1,236"}, {label: Failed, value: "4"}, {label: Left, value: "0"}, {label: Time, value: 1 min 12 s}]
+    rows:
+      - {Row: "18", Account: Cedar & Pine Co, Problem: {badge: Duplicate, tone: warning}}
+      - {Row: "203", Account: "—", Problem: {badge: Name missing, tone: danger}}
+      - {Row: "577", Account: Oakline Foods, Problem: {badge: Wrong industry, tone: danger}}
+      - {Row: "1102", Account: Sable Analytics, Problem: {badge: Duplicate, tone: warning}}

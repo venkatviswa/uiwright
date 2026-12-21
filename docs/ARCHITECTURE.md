@@ -58,16 +58,17 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 | `app_rules.py` | The rules each app type adds to `uiw check` | CHK-06 | INT-010 |
 | `native.py` | What each kit component becomes in PySide6, HTML or SwiftUI, and the acceptance checks per type | HND-02 | INT-010 |
 | `flows.py` | Loads and validates `flows.yaml` | FLW-01, BRD-02 | INT-004 |
-| `board.py` | `uiw board`: one self-contained HTML with every screen, state, flow and comment inlined | BRD-01, BRD-02 | INT-005 |
+| `board.py` | `uiw board`: one self-contained HTML with every screen, state, flow and comment inlined; screens carry their app type, frame and sizes | BRD-01, BRD-02, BRD-05 | INT-005, INT-011 |
 | `comments.py` | Reads and writes `ui/comments/<id>.yaml`: add, reply, resolve, list | BRD-03 | INT-005 |
 | `server.py` | `uiw serve`: stdlib HTTP server on 127.0.0.1 for the board and the comments API | BRD-03, CON-01 | INT-005 |
 | `gate.py` | `uiw approve`: source hash, checks, `ui/approvals.yaml`, staleness | GATE-01 | INT-006 |
 | `handoff.py` | `uiw handoff`: layout tree, components, tokens used, states, interactions, checks; md and json | HND-01 | INT-006 |
 | `screenshot.py` | `uiw screenshot`: Playwright PNGs when installed, a plain refusal when not | SHOT-01 | INT-006 |
 | `starter/` | Package data: starter tokens (W3C JSON), theme files, 24 kit macros (12 shared, 4 per app type) and `kit.yaml` | CLI-02, KIT-01, KIT-02 | INT-002 |
-| `assets/board.html` | Board page template (vanilla JS and CSS, no external files) | BRD-01 | INT-005 |
+| `assets/board.html` | Board page template (vanilla JS and CSS, no external files); groups screens by app type | BRD-01, BRD-05 | INT-005, INT-011 |
 | `scripts/demo.py` | Runs the example from ask to handoff in `demo-run/` (or `--out`), applying the recorded drafts (ADR-0003), and writes `transcript.md` | DEMO-01 | INT-007 |
 | `examples/import-flow/` | The synthetic DataLoader++ import flow: the ask and Claude's three recorded drafts | DEMO-01 | INT-007 |
+| `examples/import-app-types/` | One import flow as a desktop, a web and a mobile app; kit and tokens come from `uiw init` | DEMO-02 | INT-011 |
 | `skill/uiwright/` | The Claude skill folder; `scripts/build_skill_zip.py` zips it | SKL-01 | INT-007 |
 
 ## 4. Data model

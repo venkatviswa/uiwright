@@ -10,8 +10,8 @@ Screens are files: W3C design tokens in `ui/tokens/`, a component kit of Jinja m
 ## Before you start
 
 1. Check `uiw --version` works. If not, the user installs UIwright from its repo with `uv sync` and runs commands as `uv run uiw ...`. Do not install anything without their yes.
-2. If the project has no `ui/` folder, run `uiw init`.
-3. Read `ui/kit/kit.yaml` and `ui/tokens/themes/light.json`. Use only those components and the semantic color names listed there.
+2. If the project has no `ui/` folder, find out the app type: desktop, web or mobile. If the request or the repo doesn't settle it, ask. Then run `uiw init --app <type> --name "<app name>"`. If `ui/` exists, read the type from `ui/app.yaml`; a project without that file has no type and stays that way unless the person wants one.
+3. Read `ui/kit/kit.yaml` and `ui/tokens/themes/light.json`. Use only those components and the semantic color names listed there. A component with an `apps` list suits only those types.
 
 ## Drafting screens
 
@@ -19,6 +19,8 @@ Screens are files: W3C design tokens in `ui/tokens/`, a component kit of Jinja m
 - `states.yaml` has a `title` and every state the person needs (usually `empty`, `loading`, `error`, `full`), each with the data that state shows. Use **synthetic data only**: invented names, files and numbers, never anything copied from a real customer or record.
 - `screen.html` uses `kit.<component>(...)` for every control, layout tags (`div`, `main`, `header`, `section`, `nav`, `h1`-`h3`, `p`, `ul`, `li`, `span`) and uiw utility classes with token names (`p-6`, `gap-4`, `text-fg-muted`, `bg-surface-raised`). Branch on `state` (`{% if state == "error" %}`); every variable you use must exist in every state, or use `state` checks.
 - Never write raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` or `<dialog>`, hex or rgb colors, `style=` attributes, or spacing off the scale. Give every control a flow uses an `id=`.
+- Draw for the screen's app type (a screen that differs from the project sets `app_type` in `states.yaml`). Never draw the window, browser or phone frame; `uiw` adds it. Desktop: a menu bar, dense tables, a status bar. Web: one `h1`, and `md:` and `lg:` classes so columns fold on a phone. Mobile: a nav bar, 2 to 5 tabs, lists instead of tables, everything tappable at least 44 high.
+- To show one flow as several app types, make one screen per type (`web-map-fields`, `mobile-map-fields`) in one project, with one flow per type.
 - Flows go in `ui/flows/flows.yaml`: steps of `{screen, state, control, to, to_state, say}`.
 
 ## The loop

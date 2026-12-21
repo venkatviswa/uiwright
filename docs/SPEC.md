@@ -59,14 +59,16 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 | CHK-05 | `uiw check` fails on inline `style` attributes and on color utilities that name no token. Each problem gives the file, line, rule and a one-line fix. | Must | 0.1.0 |
 | CHK-06 | `uiw check` adds the rules of the screen's app type, on every state. All types: no component made for another type (`app-component`). Desktop: a menu bar (`menu-bar`). Web: columns and the nav rail fold on a phone (`breakpoint`), one main heading (`page-heading`). Mobile: everything tappable at least 44 high in the kit's styles (`tap-target`), 2 to 5 places in the tab bar (`tab-bar`), nothing fixed over the safe areas (`safe-area`). `md:` and `lg:` classes are refused outside web screens. | Must | 0.1.0 |
 | FLW-01 | `ui/flows/flows.yaml` lists named flows as steps `{screen, control, to}`; `uiw check` fails when a screen or control (`data-uiw-id`) in a flow does not exist. | Must | 0.1.0 |
-| BRD-01 | `uiw board` writes one self-contained `ui/build/board/index.html` (no network, no external files) that shows screens side by side, switches state, theme and width (desktop 1280, phone 390), and opens one screen in a focus view. | Must | 0.1.0 |
+| BRD-01 | `uiw board` writes one self-contained `ui/build/board/index.html` (no network, no external files) that shows screens side by side, switches state and theme (and width, desktop 1280 or phone 390, for screens with no app type), and opens one screen in a focus view. | Must | 0.1.0 |
 | BRD-02 | The board plays each flow: hotspot controls are outlined, and clicking one moves to the next screen. | Must | 0.1.0 |
+| BRD-05 | The board groups screens by app type and draws each in its frame, a web screen at laptop, tablet and phone size together. It filters by app type, and on a phone it shows one column with a switch between fitting the window and full size. | Must | 0.1.0 |
 | BRD-03 | Comments are saved per screen in `ui/comments/<id>.yaml` with author, state, text, status (open or resolved), replies and times. `uiw comment add`, `list`, `reply` and `resolve` edit them from the command line; `uiw serve` serves the board on 127.0.0.1 only and lets the board add, reply to and resolve comments. Opened as a plain file, the board shows comments read-only. | Must | 0.1.0 |
 | GATE-01 | `uiw approve <id>` records the UI-approved gate in `ui/approvals.yaml` with a hash of the screen's sources, the kit and the tokens. It refuses while `uiw check` finds problems for the screen or the screen has open comments. An approval goes stale when any hashed source changes. | Must | 0.1.0 |
 | HND-01 | `uiw handoff <id>` writes `ui/handoff/<id>.md` and `<id>.json`: purpose and intent link, layout tree, components with their settings, tokens used, states, interactions from flows, accessibility notes, acceptance checks and the screenshot path. It refuses unless the approval is current. | Must | 0.1.0 |
 | HND-02 | A screen with an app type also hands off that type, its sizes, what to build each component with (PySide6, HTML and Tailwind, or SwiftUI), the acceptance checks for that type and, for mobile, each color's light and dark value. | Must | 0.1.0 |
 | SHOT-01 | `uiw screenshot` saves PNGs of each screen and state, at its app type's sizes (web: one per breakpoint), with Playwright when the optional `screenshots` extra and its browser are installed, and says plainly when they are not. | Should | 0.1.0 |
 | DEMO-01 | `scripts/demo.py` runs the whole loop on the example project in a temporary copy, offline, and writes a transcript. | Must | 0.1.0 |
+| DEMO-02 | `examples/import-app-types/` draws one import flow as a desktop, a web and a mobile app in one project, with synthetic data, and passes `uiw check`. | Must | 0.1.0 |
 | SKL-01 | A Claude skill folder (`skill/uiwright/SKILL.md`) that teaches the loop, and a script that zips it for upload to a company Claude account. | Should | 0.1.0 |
 | BRD-04 | Board export to PDF for reviewers without the local server. | Should | 0.2.0 |
 | SCR-03 | Variants: two or three layouts of one screen side by side; the picked one kept, the rest archived. | Should | 0.2.0 |
@@ -92,6 +94,7 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 | AC-03 | The board file loads nothing over the network and contains every screen, state and flow in the project. | `tests/unit/test_board.py` |
 | AC-04 | Changing a token after approval makes the approval stale and `uiw handoff` refuses (exit 3). | `tests/unit/test_gate.py` |
 | AC-05 | Every rendered text and background pair in the example meets 4.5:1 in light and dark. | `tests/integration/test_demo.py` |
+| AC-06 | One board shows a desktop, a web and a mobile mockup of the same flow, and all of them pass `uiw check`. | `tests/integration/test_app_types_example.py` |
 
 ## 6. Roadmap
 

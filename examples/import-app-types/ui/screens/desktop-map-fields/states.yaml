@@ -1,0 +1,47 @@
+title: Map fields
+app_type: desktop
+states:
+  error:
+    missing: 1
+    mapped: 11 of 12 columns mapped
+    selected: 1
+    detail: {column: Name, field: Choose a field, options: [Choose a field, Account Name, Account Number, Billing City, Description], error: Salesforce needs an account name., blank: "", skip: true}
+    columns:
+      - {CSV column: Name, First value: "Cedar & Pine Co", Salesforce field: {pick: Choose a field}, Type: Text, Status: {badge: Required, tone: danger}}
+      - {CSV column: Industry, First value: "Retail", Salesforce field: {pick: Industry}, Type: Picklist, Status: {badge: Mapped, tone: success}}
+      - {CSV column: City, First value: "Leeds Falls", Salesforce field: {pick: Billing City}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: State, First value: "OR", Salesforce field: {pick: Billing State}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Zip, First value: "97014", Salesforce field: {pick: Billing Zip}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Main phone, First value: "555-0143", Salesforce field: {pick: Phone}, Type: Phone, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Web, First value: "cedarpine.example", Salesforce field: {pick: Website}, Type: URL, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Staff, First value: "48", Salesforce field: {pick: Employees}, Type: Number, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Yearly sales, First value: "2,400,000", Salesforce field: {pick: Annual Revenue}, Type: Currency, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Opened, First value: "2019-04-02", Salesforce field: {pick: Customer Since}, Type: Date, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Rep email, First value: "sam@orchard.example", Salesforce field: {pick: Owner}, Type: Lookup, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Legacy ID, First value: "A-10042", Salesforce field: {pick: External ID}, Type: Text, Status: {badge: Mapped, tone: success}}
+    preview:
+      - {Account Name: "—", Industry: Retail, Billing City: Leeds Falls, Billing State: OR, Phone: 555-0143}
+      - {Account Name: "—", Industry: Shipping, Billing City: Port Avery, Billing State: ME, Phone: 555-0119}
+      - {Account Name: "—", Industry: Food, Billing City: Oakline, Billing State: WI, Phone: 555-0177}
+  full:
+    missing: 0
+    mapped: 12 of 12 columns mapped
+    selected: 3
+    detail: {column: City, field: Billing City, options: [Choose a field, Account Name, Account Number, Billing City, Description], error: null, blank: Unknown, skip: false}
+    columns:
+      - {CSV column: Name, First value: "Cedar & Pine Co", Salesforce field: {pick: Account Name}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Industry, First value: "Retail", Salesforce field: {pick: Industry}, Type: Picklist, Status: {badge: Mapped, tone: success}}
+      - {CSV column: City, First value: "Leeds Falls", Salesforce field: {pick: Billing City}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: State, First value: "OR", Salesforce field: {pick: Billing State}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Zip, First value: "97014", Salesforce field: {pick: Billing Zip}, Type: Text, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Main phone, First value: "555-0143", Salesforce field: {pick: Phone}, Type: Phone, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Web, First value: "cedarpine.example", Salesforce field: {pick: Website}, Type: URL, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Staff, First value: "48", Salesforce field: {pick: Employees}, Type: Number, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Yearly sales, First value: "2,400,000", Salesforce field: {pick: Annual Revenue}, Type: Currency, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Opened, First value: "2019-04-02", Salesforce field: {pick: Customer Since}, Type: Date, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Rep email, First value: "sam@orchard.example", Salesforce field: {pick: Owner}, Type: Lookup, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Legacy ID, First value: "A-10042", Salesforce field: {pick: External ID}, Type: Text, Status: {badge: Mapped, tone: success}}
+    preview:
+      - {Account Name: Cedar & Pine Co, Industry: Retail, Billing City: Leeds Falls, Billing State: OR, Phone: 555-0143}
+      - {Account Name: Harbor Point LLC, Industry: Shipping, Billing City: Port Avery, Billing State: ME, Phone: 555-0119}
+      - {Account Name: Oakline Foods, Industry: Food, Billing City: Oakline, Billing State: WI, Phone: 555-0177}

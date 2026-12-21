@@ -1,0 +1,40 @@
+<div class="flex flex-col h-full">
+  {{ kit.menu_bar(["File", "Edit", "View", "Mapping", "Load", "Help"], id="menus") }}
+  {{ kit.toolbar([
+    {"label": "Stop", "icon": "stop", "id": "stop", "state": "default" if state == "loading" else "disabled"},
+    {"label": "Retry failed rows", "icon": "refresh", "id": "retry", "state": "default" if state == "full" else "disabled"},
+    {"label": "Save failed rows", "icon": "download", "id": "save-failed", "state": "default" if state == "full" else "disabled"},
+    ">",
+    {"label": "New import", "icon": "upload", "id": "new-import"}
+  ], id="tools") }}
+  <main class="flex-1 overflow-hidden flex">
+    <div class="flex-1 min-w-0 flex flex-col gap-4 p-4">
+      <h1 class="text-lg font-semibold">{{ heading }}</h1>
+      <div class="flex gap-8 p-4 border border-line rounded-md bg-surface-raised">
+        {% for item in counts %}
+          <div><p class="text-sm text-fg-muted">{{ item.label }}</p><p class="text-xl font-semibold tabular-nums">{{ item.value }}</p></div>
+        {% endfor %}
+      </div>
+      {{ kit.tabs([{"label": "Failed", "count": failed}, "Loaded", "Log"], active="Failed", id="views") }}
+      {{ kit.data_grid(["CSV row", "Account Name", "Field", "Problem", "Value sent"], rows, selected=1 if rows else none, state="loading" if state == "loading" else "default", caption="Rows that failed", id="results") }}
+    </div>
+    {% if state == "full" %}
+    <aside class="w-1/3 max-w-md shrink-0 overflow-auto border-l border-line bg-surface-raised p-4 flex flex-col gap-4">
+      <h2 class="text-base font-semibold">Fix CSV row 203</h2>
+      {{ kit.field("Account Name", "name", error="Salesforce needs an account name.", id="fix-name") }}
+      {{ kit.field("Billing City", "city", value="Port Avery", id="fix-city") }}
+      {{ kit.field("Phone", "phone", value="555-0119", id="fix-phone") }}
+      <div class="flex justify-end gap-2">
+        {{ kit.button("Skip row", variant="secondary", id="skip-row") }}
+        {{ kit.button("Save and retry", id="retry-row") }}
+      </div>
+    </aside>
+    {% endif %}
+  </main>
+  {{ kit.status_bar(status, progress=progress, id="status") }}
+  {% if state == "error" %}
+    {% call kit.dialog("The load stopped", actions=[{"label": "Close", "variant": "secondary", "id": "close"}, {"label": "Sign in again", "variant": "primary", "id": "sign-in"}], tone="danger", id="stopped") %}
+      <p>Your Salesforce session ended after 600 rows. Sign in again to load the last 640.</p>
+    {% endcall %}
+  {% endif %}
+</div>

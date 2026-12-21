@@ -1,0 +1,25 @@
+title: Map fields
+app_type: mobile
+states:
+  error:
+    missing: 1
+    rows:
+      - {title: Name, detail: Choose a field, badge: Required, tone: danger}
+      - {title: Industry, detail: Industry, badge: Mapped, tone: success}
+      - {title: City, detail: Billing City, badge: Mapped, tone: success}
+      - {title: State, detail: Billing State, badge: Mapped, tone: success}
+      - {title: Zip, detail: Billing Zip, badge: Mapped, tone: success}
+      - {title: Main phone, detail: Phone, badge: Mapped, tone: success}
+      - {title: Web, detail: Website, badge: Mapped, tone: success}
+      - {title: Staff, detail: Employees, badge: Mapped, tone: success}
+  full:
+    missing: 0
+    rows:
+      - {title: Name, detail: Account Name, badge: Mapped, tone: success}
+      - {title: Industry, detail: Industry, badge: Mapped, tone: success}
+      - {title: City, detail: Billing City, badge: Mapped, tone: success}
+      - {title: State, detail: Billing State, badge: Mapped, tone: success}
+      - {title: Zip, detail: Billing Zip, badge: Mapped, tone: success}
+      - {title: Main phone, detail: Phone, badge: Mapped, tone: success}
+      - {title: Web, detail: Website, badge: Mapped, tone: success}
+      - {title: Staff, detail: Employees, badge: Mapped, tone: success}

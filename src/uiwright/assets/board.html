@@ -9,6 +9,7 @@
   --accent: #2563eb; --accent-soft: #e6eefc; --ok: #15803d; --ok-soft: #e3f5e8; --bad: #b91c1c; --bad-soft: #fdeaea;
   --warn: #a15c07; --warn-soft: #fdf1dc; --hot: #f59e0b; }
 * { box-sizing: border-box; }
+html { overflow-y: scroll; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
 button, select, input, textarea { font: inherit; color: inherit; }
 header.top { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
@@ -28,8 +29,11 @@ header.top { display: flex; align-items: center; gap: 16px; padding: 12px 20px; 
 label.inline { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 select, input[type=text], textarea { border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--card); }
 main { padding: 20px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(500px, 1fr)); gap: 18px; }
-.grid.phone { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cards { display: grid; gap: 18px; align-items: start; }
+.group + .group { margin-top: 36px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.group-head h2 { font-size: 20px; line-height: 1.25; margin: 0; }
+.group-head p { margin: 0; color: var(--muted); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
 .card-head { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px 8px; }
 .card-title { font-weight: 600; }
@@ -38,9 +42,16 @@ main { padding: 20px; }
 .state-btn { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 1px 8px; font-size: 12px; cursor: pointer; color: var(--muted); }
 .state-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .frame-box { border-top: 1px solid var(--line); background: #e9edf2; overflow: hidden; position: relative; cursor: zoom-in; }
+.stage { border-top: 1px solid var(--line); background: #e4e9ef; padding: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.device { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.device .frame-box { border: 0; box-shadow: 0 0 0 1px rgba(22, 32, 46, 0.18), 0 6px 18px rgba(22, 32, 46, 0.14); }
+.device-name { font-size: 12px; color: #4c5b6f; }
+.scroller { overflow: auto; -webkit-overflow-scrolling: touch; padding: 2px; }
+.scroller .frame-box { margin: 0 auto; }
+.scroller.full .frame-box iframe { pointer-events: none; }
 .frame-box iframe { border: 0; transform-origin: 0 0; background: white; display: block; pointer-events: none; }
 .focus .frame-box iframe, .player .frame-box iframe { pointer-events: auto; }
-.focus .frame-box, .player .frame-box { cursor: default; border: 1px solid var(--line); border-radius: 10px; }
+.focus .frame-box, .player .frame-box { cursor: default; border: 0; box-shadow: 0 0 0 1px rgba(22, 32, 46, 0.2); }
 .overlay { position: fixed; inset: 0; background: rgba(15, 23, 35, 0.55); z-index: 20; display: none; }
 .overlay.open { display: flex; }
 .focus { background: var(--paper); margin: 16px; border-radius: 14px; flex: 1; display: grid; grid-template-columns: 1fr 360px; overflow: hidden; }
@@ -72,6 +83,21 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
 .kit-card code { display: block; font-size: 11.5px; background: var(--paper); border-radius: 6px; padding: 6px 8px; margin-top: 6px; white-space: pre-wrap; word-break: break-word; }
 .kit-card iframe { width: 100%; height: 230px; border: 0; border-top: 1px solid var(--line); background: white; }
 .hidden { display: none !important; }
+@media (max-width: 760px) {
+  header.top { position: static; padding: 12px 16px; gap: 8px; }
+  .bar { padding: 10px 16px; gap: 10px; }
+  .seg button, .state-btn, .small-btn, .close, .primary-btn { min-height: 40px; }
+  .state-btn, .small-btn, .close { padding: 4px 12px; font-size: 14px; }
+  select, input[type=text], textarea { min-height: 40px; font-size: 16px; }
+  main { padding: 16px; }
+  .stage { padding: 16px 12px; gap: 14px; }
+  .kitgrid { grid-template-columns: minmax(0, 1fr); }
+  .focus, .player { margin: 0; border-radius: 0; overscroll-behavior: contain; }
+  .focus { display: block; overflow: auto; }
+  .focus-main, .player { padding: 12px; }
+  .focus-main { overflow: visible; }
+  .focus-side { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+}
 </style>
 </head>
 <body>
@@ -87,6 +113,7 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     <button type="button" data-view="flows" aria-pressed="false">Flows</button>
     <button type="button" data-view="kit" aria-pressed="false">Kit</button>
   </div>
+  <div class="seg hidden" role="group" aria-label="App type" id="app-seg"></div>
   <label class="inline">State <select id="state-pick"></select></label>
   <div class="seg" role="group" aria-label="Theme" id="theme-seg"></div>
   <div class="seg" role="group" aria-label="Width" id="width-seg">
@@ -95,7 +122,7 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
   </div>
 </div>
 <main>
-  <section id="screens-view"><div class="grid" id="grid"></div></section>
+  <section id="screens-view"><div id="grid"></div></section>
   <section id="flows-view" class="hidden"><div class="flows" id="flows"></div></section>
   <section id="kit-view" class="hidden"><div class="kitgrid" id="kit"></div></section>
 </main>
@@ -106,10 +133,12 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
 (function () {
   "use strict";
   var DATA = JSON.parse(document.getElementById("uiw-data").textContent);
-  var WIDTHS = { desktop: [1280, 800], phone: [390, 844] };
+  var TYPES = ["desktop", "web", "mobile"];
+  var GAP = 18;
   var LIVE = location.protocol === "http:" && (location.hostname === "127.0.0.1" || location.hostname === "localhost");
-  var ui = { view: "screens", state: "", theme: DATA.themes.indexOf("light") >= 0 ? "light" : DATA.themes[0], width: "desktop", cardState: {} };
+  var ui = { view: "screens", state: "", theme: DATA.themes.indexOf("light") >= 0 ? "light" : DATA.themes[0], width: "desktop", app: "", zoom: "fit", cardState: {} };
   var focusId = null;
+  var focusSize = "";
   var player = null;
   var SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -123,6 +152,11 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     (children || []).forEach(function (c) { if (c) node.appendChild(c); });
     return node;
   }
+  function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function capital(word) { return word.charAt(0).toUpperCase() + word.slice(1); }
+  function narrow() { return window.innerWidth <= 760; }
+  function room(id) { return document.getElementById(id).clientWidth || window.innerWidth - (narrow() ? 32 : 40); }
+  function typesUsed() { return TYPES.filter(function (t) { return DATA.screens.some(function (s) { return s.app_type === t; }); }); }
   function screenById(id) { return DATA.screens.filter(function (s) { return s.id === id; })[0]; }
   function stateFor(screen) {
     if (ui.cardState[screen.id] && screen.states.indexOf(ui.cardState[screen.id]) >= 0) return ui.cardState[screen.id];
@@ -132,22 +166,52 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
   function openComments(id) { return (DATA.comments[id] || []).filter(function (c) { return c.status === "open"; }).length; }
   function pageDoc(screen, state, extra) {
     var p = screen.pages[state];
-    return "<!doctype html><html lang=\"en\" data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>" +
-      DATA.css.base + p.css + DATA.css.kit + (extra ? extra.css : "") + "</style></head><body>" + p.html + (extra ? extra.script : "") + "</body></html>";
+    return "<!doctype html><html lang=\"en\" data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>html{-webkit-text-size-adjust:100%}" +
+      DATA.css.base + p.css + DATA.css.kit + (screen.app_type ? DATA.css.frames[screen.app_type] : "") + (extra ? extra.css : "") + "</style></head><body>" + p.html + (extra ? extra.script : "") + "</body></html>";
   }
-  function frame(doc, maxWidth, scripts) {
-    var size = WIDTHS[ui.width];
-    var scale = Math.min(1, maxWidth / size[0]);
+  // The sizes to draw a screen at: its app type's, or the picked width when it has no type.
+  function sizesOf(screen) {
+    if (screen.app_type) return screen.sizes;
+    return screen.sizes.filter(function (z) { return z.name === ui.width; });
+  }
+  // The size that reads best in this much room: the widest that is not shrunk below half.
+  function bestSize(screen, width) {
+    var sizes = sizesOf(screen);
+    return sizes.filter(function (z) { return width / z.width >= 0.5; })[0] || sizes[sizes.length - 1];
+  }
+  function corners(screen, size) {
+    if (!screen.app_type) return 10;
+    if (screen.app_type === "mobile" || size.name === "phone") return 44;
+    return size.name === "tablet" ? 24 : 12;
+  }
+  function frame(screen, doc, size, scale, scripts) {
     var box = el("div", { "class": "frame-box" });
-    box.style.width = Math.round(size[0] * scale) + "px";
-    box.style.height = Math.round(size[1] * scale) + "px";
-    var iframe = el("iframe", { title: "Screen preview", sandbox: scripts ? "allow-scripts" : "" });
-    iframe.style.width = size[0] + "px";
-    iframe.style.height = size[1] + "px";
+    box.style.width = Math.floor(size.width * scale) + "px";
+    box.style.height = Math.floor(size.height * scale) + "px";
+    box.style.borderRadius = Math.max(4, Math.round(corners(screen, size) * scale)) + "px";
+    var iframe = el("iframe", { title: screen.title + ", " + size.name + " size", sandbox: scripts ? "allow-scripts" : "" });
+    iframe.style.width = size.width + "px";
+    iframe.style.height = size.height + "px";
     iframe.style.transform = "scale(" + scale + ")";
     iframe.srcdoc = doc;
     box.appendChild(iframe);
     return { box: box, iframe: iframe };
+  }
+  // One screen in a focus view or a flow: shrunk to fit, or full size in a box that scrolls.
+  function scroller(screen, doc, size, width, scripts) {
+    var full = ui.zoom === "full" && size.width > width;
+    var f = frame(screen, doc, size, full ? 1 : Math.min(1, width / size.width), scripts);
+    f.holder = el("div", { "class": full && !scripts ? "scroller full" : "scroller" }, [f.box]);
+    return f;
+  }
+  function seg(label, options, current, onPick) {
+    return el("div", { "class": "seg", role: "group", "aria-label": label }, options.map(function (o) {
+      return el("button", { type: "button", "aria-pressed": String(o[0] === current), text: o[1], onclick: function () { onPick(o[0]); } });
+    }));
+  }
+  function zoomSwitch(size, width) {
+    if (size.width <= width) return null;
+    return seg("Zoom", [["fit", "Fit"], ["full", "Full size"]], ui.zoom, function (z) { ui.zoom = z; render(); });
   }
   function badges(screen) {
     var out = [];
@@ -169,7 +233,6 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     var states = DATA.screens.reduce(function (n, s) { return n + s.states.length; }, 0);
     var problems = DATA.screens.reduce(function (n, s) { return n + s.problems.length; }, 0);
     var open = DATA.screens.reduce(function (n, s) { return n + openComments(s.id); }, 0);
-    function count(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
     var stats = document.getElementById("stats");
     stats.textContent = "";
     stats.appendChild(el("span", { "class": "chip", text: count(DATA.screens.length, "screen") + ", " + count(states, "state") }));
@@ -189,11 +252,20 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     all.forEach(function (st) { pick.appendChild(el("option", { value: st, text: st })); });
     pick.value = ui.state;
     pick.onchange = function () { ui.state = pick.value; ui.cardState = {}; render(); };
-    var seg = document.getElementById("theme-seg");
-    seg.textContent = "";
+    var themes = document.getElementById("theme-seg");
+    themes.textContent = "";
     DATA.themes.forEach(function (t) {
-      seg.appendChild(el("button", { type: "button", "aria-pressed": String(t === ui.theme), text: t.charAt(0).toUpperCase() + t.slice(1), onclick: function () { ui.theme = t; render(); } }));
+      themes.appendChild(el("button", { type: "button", "aria-pressed": String(t === ui.theme), text: capital(t), onclick: function () { ui.theme = t; render(); } }));
     });
+    var used = typesUsed();
+    var apps = document.getElementById("app-seg");
+    apps.className = used.length > 1 && ui.view !== "flows" ? "seg" : "seg hidden";
+    apps.textContent = "";
+    if (used.length > 1) [""].concat(used).forEach(function (t) {
+      apps.appendChild(el("button", { type: "button", "aria-pressed": String(t === ui.app), text: t ? capital(t) : "All", onclick: function () { ui.app = t; render(); } }));
+    });
+    var untyped = DATA.screens.some(function (s) { return !s.app_type; });
+    document.getElementById("width-seg").className = untyped || !DATA.screens.length ? "seg" : "seg hidden";
     Array.prototype.forEach.call(document.querySelectorAll("#width-seg button"), function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-width") === ui.width));
       b.onclick = function () { ui.width = b.getAttribute("data-width"); render(); };
@@ -203,24 +275,66 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
       b.onclick = function () { ui.view = b.getAttribute("data-view"); render(); };
     });
   }
+  function device(screen, state, size, scale) {
+    var f = frame(screen, pageDoc(screen, state), size, scale, false);
+    f.box.addEventListener("click", function () { openFocus(screen.id, size.name); });
+    var name = screen.app_type && screen.sizes.length > 1 ? el("div", { "class": "device-name", text: capital(size.name) + " " + size.width }) : null;
+    return el("div", { "class": "device" }, [f.box, name]);
+  }
+  // Every size of one screen at one scale, so they compare: in a row, or on a phone the
+  // widest first with the others side by side under it.
+  function stage(screen, state, width) {
+    var sizes = sizesOf(screen);
+    var pad = narrow() ? 24 : 40, gap = narrow() ? 14 : 20, inner = width - 2 - pad;
+    var total = sizes.reduce(function (n, z) { return n + z.width; }, 0);
+    var scale = (inner - gap * (sizes.length - 1)) / total;
+    if (sizes.length > 1 && scale < 0.3) scale = Math.min(inner / sizes[0].width, (inner - gap * (sizes.length - 2)) / (total - sizes[0].width));
+    if (screen.app_type === "mobile") scale = Math.min(scale, 0.78);
+    scale = Math.min(1, scale);
+    return el("div", { "class": "stage" }, sizes.map(function (z) { return device(screen, state, z, scale); }));
+  }
+  function card(screen, width) {
+    var state = stateFor(screen);
+    var head = el("div", { "class": "card-head" }, [
+      el("div", {}, [el("div", { "class": "card-title", text: screen.title }), el("div", { "class": "card-id", text: screen.id })]),
+      el("div", { "class": "spacer" }),
+      el("div", { "class": "chips" }, badges(screen))
+    ]);
+    var states = el("div", { "class": "card-states" }, stateButtons(screen, state, function (st) { ui.cardState[screen.id] = st; render(); }));
+    states.appendChild(el("span", { "class": "spacer" }));
+    states.appendChild(el("button", { type: "button", "class": "small-btn", text: "Open", onclick: function () { openFocus(screen.id); } }));
+    return el("article", { "class": "card", "data-screen": screen.id }, [head, states, stage(screen, state, width)]);
+  }
+  function group(type, screens, width) {
+    var phones = type === "mobile" || (!type && ui.width === "phone");
+    var least = type === "web" ? 900 : phones ? 300 : 500;
+    var columns = Math.max(1, Math.floor((width + GAP) / (least + GAP)));
+    if (!phones) columns = Math.min(columns, screens.length);
+    var each = Math.floor((width - GAP * (columns - 1)) / columns);
+    var cards = el("div", { "class": "cards" }, screens.map(function (s) { return card(s, each); }));
+    cards.style.gridTemplateColumns = "repeat(" + columns + ", minmax(0, 1fr))";
+    var sizes = type ? screens[0].sizes.map(function (z) { return z.width + " by " + z.height; }).join(", ") : "";
+    var head = type ? el("div", { "class": "group-head" }, [el("h2", { text: DATA.app_labels[type] }), el("p", { text: sizes })]) : null;
+    return el("section", { "class": "group", "data-app": type || "none" }, [head, cards]);
+  }
+  // Where a screen first shows up in a flow, so a group reads in the order a person meets it.
+  function flowPlace(id) {
+    var place = 0, found = -1;
+    DATA.flows.forEach(function (f) { f.steps.forEach(function (st) {
+      [st.screen, st.to].forEach(function (s) { place += 1; if (s === id && found < 0) found = place; });
+    }); });
+    return found < 0 ? place + 1 : found;
+  }
   function renderGrid() {
     var grid = document.getElementById("grid");
-    grid.className = ui.width === "phone" ? "grid phone" : "grid";
     grid.textContent = "";
-    var maxW = ui.width === "phone" ? 234 : 480;
-    DATA.screens.forEach(function (screen) {
-      var state = stateFor(screen);
-      var f = frame(pageDoc(screen, state), maxW, false);
-      f.box.addEventListener("click", function () { openFocus(screen.id); });
-      var head = el("div", { "class": "card-head" }, [
-        el("div", {}, [el("div", { "class": "card-title", text: screen.title }), el("div", { "class": "card-id", text: screen.id })]),
-        el("div", { "class": "spacer" }),
-        el("div", { "class": "chips" }, badges(screen))
-      ]);
-      var states = el("div", { "class": "card-states" }, stateButtons(screen, state, function (st) { ui.cardState[screen.id] = st; render(); }));
-      states.appendChild(el("span", { "class": "spacer" }));
-      states.appendChild(el("button", { type: "button", "class": "small-btn", text: "Open", onclick: function () { openFocus(screen.id); } }));
-      grid.appendChild(el("article", { "class": "card", "data-screen": screen.id }, [head, states, f.box]));
+    var width = room("screens-view");
+    if (!DATA.screens.length) grid.appendChild(el("p", { "class": "note", text: "No screens yet. Add one under ui/screens." }));
+    TYPES.concat([null]).forEach(function (type) {
+      if (ui.app && type !== ui.app) return;
+      var screens = DATA.screens.filter(function (s) { return (s.app_type || null) === type; });
+      if (type) screens.sort(function (a, b) { return flowPlace(a.id) - flowPlace(b.id); });
+      if (screens.length) grid.appendChild(group(type, screens, width));
     });
   }
 
@@ -262,7 +376,7 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
   function refreshComments() {
     return fetch("/api/comments").then(function (r) { return r.json(); }).then(function (doc) { DATA.comments = doc.comments; render(); });
   }
-  function openFocus(id) { focusId = id; renderFocus(); }
+  function openFocus(id, size) { focusId = id; focusSize = size || ""; renderFocus(); }
   function closeFocus() { focusId = null; var o = document.getElementById("focus-overlay"); o.className = "overlay"; o.textContent = ""; }
   function renderFocus() {
     var overlay = document.getElementById("focus-overlay");
@@ -271,11 +385,15 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     overlay.className = "overlay open";
     var screen = screenById(focusId);
     var state = stateFor(screen);
-    var avail = Math.max(320, window.innerWidth - 32 - 360 - 40);
-    var f = frame(pageDoc(screen, state), avail, false);
+    var avail = narrow() ? window.innerWidth - 28 : Math.max(320, window.innerWidth - 32 - 360 - 60);
+    var sizes = sizesOf(screen);
+    var size = sizes.filter(function (z) { return z.name === focusSize; })[0] || bestSize(screen, avail);
+    var f = scroller(screen, pageDoc(screen, state), size, avail, false);
     var top = el("div", { "class": "focus-top" }, [
       el("div", {}, [el("div", { "class": "card-title", text: screen.title }), el("div", { "class": "card-id", text: screen.id })]),
       el("div", { "class": "card-states" }, stateButtons(screen, state, function (st) { ui.cardState[screen.id] = st; render(); })),
+      sizes.length > 1 ? seg("Size", sizes.map(function (z) { return [z.name, capital(z.name)]; }), size.name, function (name) { focusSize = name; renderFocus(); }) : null,
+      zoomSwitch(size, avail),
       el("div", { "class": "spacer" }),
       el("div", { "class": "chips" }, badges(screen)),
       el("button", { type: "button", "class": "close", text: "Close", onclick: closeFocus })
@@ -305,7 +423,7 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     } else {
       side.appendChild(el("p", { "class": "note", text: "This board was opened as a file, so comments are read-only. Run uiw serve and open the address it prints to add, reply to and resolve comments, or use uiw comment add." }));
     }
-    overlay.appendChild(el("div", { "class": "focus" }, [el("div", { "class": "focus-main" }, [top, f.box]), side]));
+    overlay.appendChild(el("div", { "class": "focus" }, [el("div", { "class": "focus-main" }, [top, f.holder]), side]));
   }
 
   function renderFlows() {
@@ -341,18 +459,20 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     var step = done ? flow.steps[flow.steps.length - 1] : flow.steps[player.step];
     var screen = screenById(done ? step.to : step.screen);
     var state = done ? (step.to_state || screen.states[screen.states.length - 1]) : (step.state || stateFor(screen));
-    var avail = Math.max(320, window.innerWidth - 80);
-    var f = frame(pageDoc(screen, state, done ? null : hotspot(step.control)), avail, !done);
+    var avail = window.innerWidth - (narrow() ? 28 : 92);
+    var size = bestSize(screen, avail);
+    var f = scroller(screen, pageDoc(screen, state, done ? null : hotspot(step.control)), size, avail, !done);
     var caption = done ? "End of flow: " + screen.title : "Step " + (player.step + 1) + " of " + flow.steps.length + ": " + (step.say || ("click the outlined " + step.control + " on " + screen.title));
     overlay.appendChild(el("div", { "class": "player" }, [
       el("div", { "class": "focus-top" }, [
         el("div", {}, [el("div", { "class": "card-id", text: flow.name }), el("p", { "class": "step-caption", text: caption })]),
         el("div", { "class": "spacer" }),
+        zoomSwitch(size, avail),
         el("button", { type: "button", "class": "small-btn", text: "Back", onclick: function () { if (player.step > 0) { player.step -= 1; renderPlayer(); } } }),
         el("button", { type: "button", "class": "small-btn", text: "Next", onclick: function () { if (!done) { player.step += 1; renderPlayer(); } } }),
         el("button", { type: "button", "class": "close", text: "Close", onclick: function () { player = null; renderPlayer(); } })
       ]),
-      f.box
+      f.holder
     ]));
     player.frame = f.iframe;
   }
@@ -368,10 +488,12 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     var box = document.getElementById("kit");
     box.textContent = "";
     DATA.kit.forEach(function (k) {
+      if (ui.app && k.apps.length && k.apps.indexOf(ui.app) < 0) return;
+      var made = k.apps.length && typesUsed().length ? el("div", { "class": "chips" }, k.apps.map(function (a) { return el("span", { "class": "chip", text: DATA.app_labels[a] }); })) : null;
       var iframe = el("iframe", { title: k.name + " example", sandbox: "" });
-      iframe.srcdoc = "<!doctype html><html data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>" + DATA.css.base + k.page.css + DATA.css.kit + "body{padding:16px}</style></head><body>" + k.page.html + "</body></html>";
+      iframe.srcdoc = "<!doctype html><html data-theme=\"" + ui.theme + "\"><head><meta charset=\"utf-8\"><style>html{-webkit-text-size-adjust:100%}" + DATA.css.base + k.page.css + DATA.css.kit + "body{padding:16px}</style></head><body>" + k.page.html + "</body></html>";
       box.appendChild(el("div", { "class": "kit-card", "data-kit": k.name }, [
-        el("div", { "class": "kit-text" }, [el("div", { "class": "card-title", text: k.name }), el("div", { "class": "note", text: k.usage }), el("code", { text: k.params }), el("code", { text: k.example })]),
+        el("div", { "class": "kit-text" }, [el("div", { "class": "card-title", text: k.name }), made, el("div", { "class": "note", text: k.usage }), el("code", { text: k.params }), el("code", { text: k.example })]),
         iframe
       ]));
     });
@@ -390,6 +512,12 @@ h2.side { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; co
     if (focusId) renderFocus();
     if (player) renderPlayer();
   }
+  var lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;  // a phone's address bar only changes the height
+    lastWidth = window.innerWidth;
+    render();
+  });
   window.flBoard = { data: DATA, ui: ui, render: render, openFocus: openFocus, play: function (i) { player = { flow: i, step: 0 }; renderPlayer(); }, live: LIVE };
   render();
   if (LIVE) refreshComments();

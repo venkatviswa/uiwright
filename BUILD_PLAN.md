@@ -33,5 +33,6 @@ Add one line per issue under the release that will fix it. Remove the line in th
 ### Before 0.2.0
 
 - Screenshots were not taken with a real browser in the build sandbox (no Chromium could run there); `uiw screenshot` is tested for its "Playwright not installed" path and against a stand-in for Playwright. First real run is on a Mac.
+- The mockup frames and the board's layout for desktop, web and mobile have not been looked at in a real browser from the build sandbox; the tests check behavior and contrast, not looks. The owner checks them by eye.
 - `uv audit` was not run in the build sandbox (the vulnerability database was unreachable); run `bash scripts/check.sh` once online.
 - Tailwind is not run; screens use uiw's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.

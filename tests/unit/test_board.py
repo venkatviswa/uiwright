@@ -87,3 +87,31 @@ def test_board_carries_check_results(started: Path) -> None:
     by_id = {s["id"]: s for s in screens}
     assert by_id["first"]["problems"] == []
     assert by_id["second"]["problems"][0]["rule"] == "inline-style"
+
+
+def test_board_draws_each_screen_in_the_frame_of_its_app_type(started: Path) -> None:
+    write_screen(
+        started,
+        "phone",
+        '<main class="p-4">{{ kit.badge("Done") }}</main>',
+        "title: Phone\napp_type: mobile\nstates:\n  full: {}\n",
+    )
+    build_board(make(started))
+    data = board_data(started)
+    screens = {s["id"]: s for s in data["screens"]}  # type: ignore[attr-defined]
+    assert screens["phone"]["app_type"] == "mobile"
+    assert screens["phone"]["sizes"] == [{"name": "phone", "width": 390, "height": 844}]
+    assert "uiw-app--mobile" in screens["phone"]["pages"]["full"]["html"]
+    assert "--uiw-safe-top: 47px" in data["css"]["frames"]["mobile"]  # type: ignore[index]
+    assert screens["first"]["app_type"] is None
+    assert "uiw-app" not in screens["first"]["pages"]["full"]["html"]
+    kit = {k["name"]: k for k in data["kit"]}  # type: ignore[attr-defined]
+    assert kit["nav_bar"]["apps"] == ["mobile"]
+    assert '<div class="uiw-app--mobile">' in kit["nav_bar"]["page"]["html"]
+    assert kit["button"]["apps"] == []
+
+
+def test_board_is_named_after_the_app(started: Path) -> None:
+    (started / "ui/app.yaml").write_text("app_type: web\nname: Orchard\n", encoding="utf-8")
+    build_board(make(started))
+    assert board_data(started)["project"] == "Orchard"

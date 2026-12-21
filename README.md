@@ -2,6 +2,8 @@
 
 Screens as code for apps built with Claude. You describe a screen in plain words; Claude drafts it from your own component kit and design tokens; the `uiw` command line checks it, renders every state in light and dark, and builds a local review board where people compare screens and leave comments. Once a person approves a screen, `uiw handoff` writes one file per screen that a coding agent builds from. Everything runs on your machine with no network.
 
+Mockups come in three types, **desktop app, web app and mobile app**, and the type is an input. Each type has its own frame, components, checks and build notes.
+
 It is not a drawing tool and has no shared canvas. It is for teams that already build with Claude and want the UI agreed before the code is written.
 
 **Status:** 0.1.0, offline demo. See [BUILD_PLAN.md](BUILD_PLAN.md) for what is next and its known issues.
@@ -31,10 +33,22 @@ uv run uiw serve --root demo-run/project
 
 Then open the address it prints (127.0.0.1 only, this machine).
 
+## Pick the app type
+
+| Type | Drawn as | Built with, per the handoff |
+|---|---|---|
+| `desktop` | A window, 1280 by 800 | PySide6 |
+| `web` | A browser page at laptop, tablet and phone size | HTML and Tailwind |
+| `mobile` | A phone, 390 by 844, with safe areas | SwiftUI |
+
+`uiw init --app` sets it for the project (in `ui/app.yaml`). A screen that differs sets `app_type: mobile` in its own `states.yaml`. With no type set, `uiw` works as it did before types existed.
+
+[`examples/import-app-types/`](examples/import-app-types/README.md) draws one import flow all three ways on one board.
+
 ## Use it on your own project
 
 ```bash
-uv run uiw init --root ~/code/my-app        # ui/ with tokens, the kit and empty screens
+uv run uiw init --app web --name "My App" --root ~/code/my-app   # or desktop, or mobile
 # ask Claude (with the skill) to draft screens into ui/screens/
 uv run uiw check --root ~/code/my-app       # fix what it lists
 uv run uiw board --root ~/code/my-app

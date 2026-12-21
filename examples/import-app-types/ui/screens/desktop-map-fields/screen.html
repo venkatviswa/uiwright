@@ -1,0 +1,31 @@
+<div class="flex flex-col h-full">
+  {{ kit.menu_bar(["File", "Edit", "View", "Mapping", "Load", "Help"], id="menus") }}
+  {{ kit.toolbar([
+    {"label": "Open file", "icon": "folder", "id": "open-file"},
+    {"label": "Save mapping", "icon": "save", "id": "save-mapping"},
+    "|",
+    {"label": "Match by name", "icon": "refresh", "id": "match"},
+    {"label": "Find column", "icon": "search", "id": "find"},
+    ">",
+    {"label": "Start load", "icon": "play", "variant": "primary", "id": "start-load", "state": "disabled" if missing else "default"}
+  ], id="tools") }}
+  <main class="flex-1 overflow-hidden flex">
+    <div class="flex-1 min-w-0 flex flex-col gap-3 p-4">
+      <h1 class="text-lg font-semibold">Map accounts.csv to Account</h1>
+      {{ kit.data_grid(["CSV column", "First value", "Salesforce field", "Type", "Status"], columns, selected=selected, caption="Column mapping", id="mapping") }}
+      <h2 class="text-sm font-medium text-fg-muted">First rows as Salesforce will get them</h2>
+      {{ kit.data_grid(["Account Name", "Industry", "Billing City", "Billing State", "Phone"], preview, caption="Preview", id="preview") }}
+    </div>
+    <aside class="w-1/3 max-w-md shrink-0 overflow-auto border-l border-line bg-surface-raised p-4 flex flex-col gap-4">
+      <h2 class="text-base font-semibold">Column: {{ detail.column }}</h2>
+      {{ kit.select("Salesforce field", "field", detail.options, value=detail.field, error=detail.error, id="field") }}
+      {{ kit.field("Use this value when blank", "blank", value=detail.blank, id="blank") }}
+      {{ kit.checkbox("Trim spaces", "trim", checked=true, id="trim") }}
+      {{ kit.checkbox("Skip the row when blank", "skip", checked=detail.skip, id="skip") }}
+      <h2 class="text-base font-semibold border-t border-line pt-4">Load settings</h2>
+      {{ kit.select("Match existing accounts by", "match-by", ["External ID", "Account Name", "Do not match"], value="External ID", id="match-by") }}
+      {{ kit.field("Rows per batch", "batch", value="200", type="number", id="batch") }}
+    </aside>
+  </main>
+  {{ kit.status_bar(["1,240 rows", mapped, "Signed in to Dev Sandbox"], id="status") }}
+</div>

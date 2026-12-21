@@ -1,0 +1,12 @@
+<div class="flex flex-col h-full">
+  {{ kit.nav_bar("Map fields", back={"label": "Import", "id": "back"}, action={"label": "Edit", "id": "edit"}, id="bar") }}
+  <main class="flex-1 overflow-auto bg-surface-sunken p-4 flex flex-col gap-4">
+    {{ kit.tabs(["All 8", {"label": "To fix", "count": missing}], active="All 8", id="map-tabs") }}
+    {{ kit.list(rows, header="Columns in accounts.csv", footer="1,240 rows go to Account.", id="columns") }}
+  </main>
+  <div class="shrink-0 flex flex-col gap-2 p-4 bg-surface-raised border-t border-line">
+    {% if missing %}<p class="text-sm text-danger-fg text-center">Choose a field for Name to start.</p>{% endif %}
+    {{ kit.button("Start load", state="disabled" if missing else "default", id="start-load") }}
+  </div>
+  {{ kit.tab_bar([{"label": "Import", "icon": "upload"}, {"label": "History", "icon": "history"}, {"label": "Settings", "icon": "settings"}], active="Import", id="tabs") }}
+</div>

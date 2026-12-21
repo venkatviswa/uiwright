@@ -21,6 +21,8 @@ states:
       - {Name: Northwind Trading, City: Leesburg}
 ```
 
+A screen whose app type differs from the project's adds `app_type: desktop`, `web` or `mobile` next to `title`.
+
 `screen.html` (the template sees each state's data plus `state` and `screen`):
 
 ```html

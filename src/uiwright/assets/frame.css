@@ -24,6 +24,7 @@ html:has(.uiw-app), .uiw-app { background-color: var(--uiw-surface-sunken); }
 .uiw-browser-dots i { width: 10px; height: 10px; border-radius: 50%; background-color: var(--uiw-line-strong); }
 .uiw-browser-address { flex: 1; max-width: 460px; margin: 0 auto; text-align: center; font-size: 12px; line-height: 24px; border-radius: 12px; padding: 0 12px;
   background-color: var(--uiw-surface); border: 1px solid var(--uiw-line); color: var(--uiw-fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 767px) { .uiw-browser-dots { display: none; } .uiw-browser-address { max-width: none; } }
 .uiw-app--web .uiw-app-view { display: flex; flex-direction: column; }
 .uiw-app--web .uiw-app-view > * { flex: 1 0 auto; min-width: 0; max-width: 100%; }
 

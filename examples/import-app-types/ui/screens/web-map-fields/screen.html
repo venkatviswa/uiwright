@@ -1,0 +1,31 @@
+<div class="flex flex-col bg-surface">
+  {{ kit.site_header("DataLoader++", ["Import", "History", "Settings"], active="Import", user="Priya Shah", id="site") }}
+  <main class="p-4 md:p-8 flex flex-col gap-6">
+    {{ kit.breadcrumbs(["Imports", "accounts.csv"], id="crumbs") }}
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <h1 class="text-2xl font-semibold">Map fields</h1>
+      {{ kit.steps(["Choose file", "Map fields", "Results"], active="Map fields", id="steps") }}
+    </div>
+    {% if missing %}
+      <p class="p-3 rounded-md bg-danger-soft text-danger-fg text-sm">Salesforce needs an account name. Choose a field for the Name column to start the load.</p>
+    {% endif %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 min-w-0">
+        {{ kit.table(["CSV column", "Salesforce field", "Status"], rows, caption="Column mapping", id="mapping") }}
+      </div>
+      <div class="flex flex-col gap-4">
+        {% call kit.card("Load settings", subtitle="1,240 rows in accounts.csv", id="settings") %}
+          <div class="flex flex-col gap-4">
+            {{ kit.select("Load into", "object", ["Account", "Contact", "Lead"], value="Account", id="object") }}
+            {{ kit.select("Match existing accounts by", "match-by", ["External ID", "Account Name", "Do not match"], value="External ID", id="match-by") }}
+            {{ kit.checkbox("Skip blank rows", "skip", checked=true, id="skip") }}
+          </div>
+        {% endcall %}
+        <div class="flex justify-end gap-3">
+          {{ kit.button("Back", variant="secondary", id="back") }}
+          {{ kit.button("Start load", state="disabled" if missing else "default", id="start-load") }}
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

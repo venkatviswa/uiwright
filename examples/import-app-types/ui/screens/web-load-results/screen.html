@@ -1,0 +1,29 @@
+<div class="flex flex-col bg-surface">
+  {{ kit.site_header("DataLoader++", ["Import", "History", "Settings"], active="Import", user="Priya Shah", id="site") }}
+  <main class="p-4 md:p-8 flex flex-col gap-6">
+    {{ kit.breadcrumbs(["Imports", "accounts.csv"], id="crumbs") }}
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <h1 class="text-2xl font-semibold">{{ heading }}</h1>
+      {{ kit.steps(["Choose file", "Map fields", "Results"], active="Results", id="steps") }}
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-6 p-4 border border-line rounded-lg bg-surface-raised">
+      {% for item in counts %}
+        <div class="flex items-center justify-between md:block">
+          <p class="text-sm text-fg-muted">{{ item.label }}</p>
+          <p class="text-lg md:text-2xl font-semibold tabular-nums">{{ item.value }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    {% if state == "loading" %}
+      {{ kit.table(["Row", "Account", "Problem"], [], state="loading", caption="Rows that failed", id="results") }}
+    {% else %}
+      <h2 class="text-lg font-semibold">Rows that failed</h2>
+      {{ kit.table(["Row", "Account", "Problem"], rows, caption="Rows that failed", id="results") }}
+      {{ kit.pagination("1 to 4 of 4", previous=false, next=false, id="pages") }}
+      <div class="flex flex-wrap justify-end gap-3">
+        {{ kit.button("Download failed rows", variant="secondary", id="download-failed") }}
+        {{ kit.button("Retry failed rows", id="retry") }}
+      </div>
+    {% endif %}
+  </main>
+</div>

@@ -1,0 +1,26 @@
+title: Load results
+app_type: mobile
+states:
+  loading:
+    heading: Loading
+    counts:
+      - {title: Loaded, value: "600", opens: false}
+      - {title: Failed, value: "0", opens: false}
+      - {title: Left, value: "640", opens: false}
+  error:
+    heading: Stopped
+    counts:
+      - {title: Loaded, value: "600", opens: false}
+      - {title: Failed, value: "0", opens: false}
+      - {title: Left, value: "640", opens: false}
+  full:
+    heading: Load finished
+    counts:
+      - {title: Loaded, value: "1,236", opens: false}
+      - {title: Failed, value: "4", opens: false}
+      - {title: Time, value: 1 min 12 s, opens: false}
+    rows:
+      - {title: Cedar & Pine Co, detail: Row 18, badge: Duplicate, tone: warning}
+      - {title: No name, detail: Row 203, badge: Name missing, tone: danger}
+      - {title: Oakline Foods, detail: Row 577, badge: Wrong industry, tone: danger}
+      - {title: Sable Analytics, detail: Row 1102, badge: Duplicate, tone: warning}

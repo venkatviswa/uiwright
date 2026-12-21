@@ -1,0 +1,25 @@
+flows:
+  - name: Load a file in the desktop app
+    steps:
+      - screen: desktop-map-fields
+        state: full
+        control: start-load
+        to: desktop-load-results
+        to_state: full
+        say: Every column has a field, so Start load in the toolbar runs the load.
+  - name: Load a file in the web app
+    steps:
+      - screen: web-map-fields
+        state: full
+        control: start-load
+        to: web-load-results
+        to_state: full
+        say: Every column has a field, so Start load runs the load.
+  - name: Load a file in the mobile app
+    steps:
+      - screen: mobile-map-fields
+        state: full
+        control: start-load
+        to: mobile-load-results
+        to_state: full
+        say: Every column has a field, so Start load at the bottom runs the load.

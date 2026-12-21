@@ -1,0 +1,24 @@
+title: Map fields
+states:
+  error:
+    missing: 1
+    rows:
+      - {CSV column: Name, Salesforce field: "—", Status: {badge: Required, tone: danger}}
+      - {CSV column: Industry, Salesforce field: Industry, Status: {badge: Mapped, tone: success}}
+      - {CSV column: City, Salesforce field: Billing City, Status: {badge: Mapped, tone: success}}
+      - {CSV column: State, Salesforce field: Billing State, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Zip, Salesforce field: Billing Zip, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Main phone, Salesforce field: Phone, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Web, Salesforce field: Website, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Staff, Salesforce field: Employees, Status: {badge: Mapped, tone: success}}
+  full:
+    missing: 0
+    rows:
+      - {CSV column: Name, Salesforce field: Account Name, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Industry, Salesforce field: Industry, Status: {badge: Mapped, tone: success}}
+      - {CSV column: City, Salesforce field: Billing City, Status: {badge: Mapped, tone: success}}
+      - {CSV column: State, Salesforce field: Billing State, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Zip, Salesforce field: Billing Zip, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Main phone, Salesforce field: Phone, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Web, Salesforce field: Website, Status: {badge: Mapped, tone: success}}
+      - {CSV column: Staff, Salesforce field: Employees, Status: {badge: Mapped, tone: success}}
