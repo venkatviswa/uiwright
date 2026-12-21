@@ -31,6 +31,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 - Offline end-to-end demo: `uv run python scripts/demo.py` takes the DataLoader++ import example from the ask, through Claude's recorded drafts, `uiw check`, the board, a review comment and approval, to the handoff, and writes a transcript (INT-007, ADR-0003).
 - The UIwright Claude skill in `skill/uiwright/`; `scripts/build_skill_zip.py` packages it as an uploadable zip (INT-007).
 - App type as an input (INT-009, ADR-0006): `uiw init --app` writes `ui/app.yaml`; `app_type` in a screen's `states.yaml` overrides it. Each type has its own frame (window, browser, phone with safe areas), four components of its own, and web screens get `md:` and `lg:` utility classes.
+- Checks per app type (INT-010): components made for another type, breakpoints, one main heading (web), menu bar (desktop), 44-point tap targets, tab bar size and safe areas (mobile). The handoff names what to build each part with: PySide6, HTML and Tailwind, or SwiftUI. `uiw screenshot` takes web screens at laptop, tablet and phone widths. Qt stylesheets style menus, toolbars, status bars and progress bars.
 
 ### Changed
 
@@ -38,6 +39,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 
 ### Fixed
 
+- `uiw check` skipped a kit CSS rule that came straight after a comment, so its text contrast was not measured (INT-010).
 - On Windows, git turned line endings into CRLF, so the skill zip's SKILL.md front matter did not match and CI failed; `.gitattributes` now keeps LF everywhere.
 
 ### Security

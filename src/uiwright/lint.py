@@ -3,11 +3,14 @@
 import re
 from dataclasses import dataclass, field
 
+from uiwright.app_rules import app_findings, component_of
+from uiwright.apps import AppType, screen_app
 from uiwright.contrast import MIN_TEXT_CONTRAST, contrast_ratio
+from uiwright.css_rules import Compound, HeightRule, height_rules, plain_rules, selector_matches
 from uiwright.errors import RefusedError
 from uiwright.flows import load_flows
 from uiwright.htmltree import Element, parse
-from uiwright.outputs import SPACING_FAMILIES, known_utilities
+from uiwright.outputs import SPACING_FAMILIES, breakpoint_utilities, known_utilities
 from uiwright.project import UiProject
 from uiwright.render import Renderer, load_states
 from uiwright.result import CommandResult, Problem
@@ -31,57 +34,30 @@ KIT_FOR_TAG = {
     "table": "kit.table",
     "dialog": "kit.dialog",
 }
-CSS_RULE = re.compile(r"([^{}]+)\{([^}]*)\}")
 FG_DECL = re.compile(r"(?<![-\w])color:\s*var\(--uiw-([\w-]+)\)")
 BG_DECL = re.compile(r"background(?:-color)?:\s*var\(--uiw-([\w-]+)\)")
-COMPOUND = re.compile(r"^([a-z][a-z0-9]*)?((?:\.[\w-]+)*)$")
+BREAKPOINT = re.compile(r"^(?:md|lg):")
 
 
 @dataclass
 class ColorRule:
     """A CSS rule reduced to what contrast needs: selector compounds, text and background token."""
 
-    compounds: list[tuple[str | None, frozenset[str]]]
+    compounds: list[Compound]
     fg: str | None
     bg: str | None
 
     def matches(self, element: Element) -> bool:
-        *outer, last = self.compounds
-        if not _compound_matches(last, element):
-            return False
-        node = element.parent
-        for compound in reversed(outer):
-            while node is not None and not _compound_matches(compound, node):
-                node = node.parent
-            if node is None:
-                return False
-            node = node.parent
-        return True
-
-
-def _compound_matches(compound: tuple[str | None, frozenset[str]], element: Element) -> bool:
-    tag, classes = compound
-    return (tag is None or tag == element.tag) and classes <= set(element.classes)
+        return selector_matches(self.compounds, element)
 
 
 def color_rules(css: str) -> list[ColorRule]:
     """Rules with plain class and tag selectors that set a token color or background."""
     out: list[ColorRule] = []
-    for selectors, body in CSS_RULE.findall(css):
+    for compounds, body in plain_rules(css):
         fg = FG_DECL.search(body)
         bg = BG_DECL.search(body)
-        if not fg and not bg:
-            continue
-        for selector in selectors.split(","):
-            parts = selector.split()
-            parsed = [COMPOUND.match(p) for p in parts]
-            if not parts or any(m is None for m in parsed):
-                continue
-            compounds = [
-                (m.group(1), frozenset(c for c in m.group(2).split(".") if c))
-                for m in parsed
-                if m is not None
-            ]
+        if fg or bg:
             out.append(
                 ColorRule(compounds, fg.group(1) if fg else None, bg.group(1) if bg else None)
             )
@@ -103,11 +79,13 @@ class Checker:
     def check_source(self, screen_id: str) -> None:
         path = self.project.screens_dir / screen_id / "screen.html"
         rel = self.project.rel(path)
+        app_type = screen_app(self.project, screen_id)
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             self.check_line(rel, number, line)
+            self.check_components(rel, number, line, app_type)
+            self.check_classes(rel, number, line, app_type)
 
     def check_line(self, rel: str, number: int, line: str) -> None:
-        kit_names = set(self.renderer.kit.names)
         for match in RAW_COLOR.finditer(line):
             if not line[: match.start()].endswith('href="'):
                 self.add(
@@ -117,14 +95,6 @@ class Checker:
                     f"raw color {match.group(0)!r}",
                     "use a semantic color class such as text-fg, bg-surface or border-line",
                 )
-        for name in (n for n in KIT_CALL.findall(line) if n not in kit_names):
-            self.add(
-                rel,
-                number,
-                "unknown-component",
-                f"kit.{name} is not in the kit",
-                f"use one of: {', '.join(sorted(kit_names))}",
-            )
         for tag in RAW_TAG.findall(line):
             self.add(
                 rel,
@@ -141,10 +111,48 @@ class Checker:
                 "inline style attribute",
                 "use uiw utility classes or a kit component",
             )
-        known = known_utilities(self.renderer.tokens)
+
+    def check_components(self, rel: str, number: int, line: str, app_type: AppType | None) -> None:
+        kit = self.renderer.kit
+        for name in KIT_CALL.findall(line):
+            if name not in kit.names:
+                usable = [n for n in kit.names if kit.suits(n, app_type)]
+                self.add(
+                    rel,
+                    number,
+                    "unknown-component",
+                    f"kit.{name} is not in the kit",
+                    f"use one of: {', '.join(sorted(usable))}",
+                )
+            elif not kit.suits(name, app_type):
+                own = [f"kit.{c.name}" for c in kit.components if c.apps == [app_type]]
+                self.add(
+                    rel,
+                    number,
+                    "app-component",
+                    f"kit.{name} is for {' and '.join(kit.component(name).apps)} apps, "
+                    f"and this is a {app_type} screen",
+                    f"use a shared component, or one made for {app_type}: {', '.join(own)}",
+                )
+
+    def check_classes(self, rel: str, number: int, line: str, app_type: AppType | None) -> None:
+        tokens = self.renderer.tokens
+        known = known_utilities(tokens)
+        if app_type is AppType.WEB:
+            known |= breakpoint_utilities(tokens)
         for cls in (c for value in CLASS_ATTR.findall(line) for c in value.split()):
-            if not any(ch in cls for ch in "{}%") and cls not in known:
-                self.check_class(rel, number, cls)
+            if any(ch in cls for ch in "{}%") or cls in known:
+                continue
+            if app_type and app_type is not AppType.WEB and BREAKPOINT.match(cls):
+                self.add(
+                    rel,
+                    number,
+                    "breakpoint",
+                    f"{cls} is for web screens; a {app_type} screen has one size",
+                    f"use {BREAKPOINT.sub('', cls)}",
+                )
+            else:
+                self.check_class(rel, number, BREAKPOINT.sub("", cls) if app_type else cls)
 
     def check_class(self, rel: str, number: int, cls: str) -> None:
         steps = ", ".join(self.renderer.tokens.spacing)
@@ -184,7 +192,7 @@ class Checker:
         key = (screen_id, state)
         if key not in self.bodies:
             try:
-                self.bodies[key] = self.renderer.body(screen_id, state)[1]
+                self.bodies[key] = self.renderer.framed(screen_id, state)[1]
             except RefusedError as error:
                 file, line, message = _split_where(
                     str(error),
@@ -226,6 +234,23 @@ class Checker:
                             f"theme, below {MIN_TEXT_CONTRAST}:1",
                             f"use a text color made for {bg}, such as fg or fg-muted on surfaces",
                         )
+
+    def check_app(self, screen_id: str, states: list[str], heights: list[HeightRule]) -> None:
+        """The rules of the screen's app type, on every state; each problem once per line."""
+        app_type = screen_app(self.project, screen_id)
+        if app_type is None:
+            return
+        path = self.project.screens_dir / screen_id / "screen.html"
+        source = path.read_text(encoding="utf-8").splitlines()
+        seen: set[tuple[int, str, str]] = set()
+        for state in states:
+            markup = self.body(screen_id, state)
+            for found in app_findings(app_type, parse(markup), heights) if markup else []:
+                line = _line_of_element(source, found.element) if found.element else 1
+                key = (line, found.rule, found.message)
+                if key not in seen:
+                    seen.add(key)
+                    self.add(self.project.rel(path), line, found.rule, found.message, found.fix)
 
     def check_flows(self) -> None:
         flows = load_flows(self.project)
@@ -327,6 +352,24 @@ def _line_of(source: list[str], element: Element, text: str) -> int:
     return 1
 
 
+def _line_of_element(source: list[str], element: Element) -> int:
+    """The source line that drew an element: by its id, its kit call, its classes or its text."""
+    needles: list[str] = []
+    for node in element.ancestors():
+        attrs = node.attrs
+        own = [f'"{attrs["data-uiw-id"]}"'] if attrs.get("data-uiw-id") else []
+        if component_of(node):
+            own.append(f"kit.{component_of(node)}(")
+        elif attrs.get("class"):
+            own.append(f'class="{attrs["class"]}"')
+        needles += own
+    for needle in needles:
+        for number, line in enumerate(source, start=1):
+            if needle in line:
+                return number
+    return 1
+
+
 def _find_line(lines: list[str], needle: str, after: int) -> int:
     for index in range(after, len(lines)):
         if needle in lines[index]:
@@ -339,6 +382,7 @@ def check_project(project: UiProject, screen: str | None = None) -> CommandResul
     renderer = Renderer.open(project)
     checker = Checker(project, renderer)
     rules = _utility_rules(renderer) + color_rules(renderer.kit.css)
+    heights = height_rules(renderer.kit.css)
     screen_ids = [project.require_screen(screen).name] if screen else project.screen_ids()
     state_count = 0
     for screen_id in screen_ids:
@@ -346,6 +390,7 @@ def check_project(project: UiProject, screen: str | None = None) -> CommandResul
         states = list(load_states(project, screen_id).states)
         state_count += len(states)
         checker.check_contrast(screen_id, states, rules)
+        checker.check_app(screen_id, states, heights)
     if screen is None:
         checker.check_flows()
     problems = sorted(checker.problems, key=lambda p: (p.file, p.line, p.rule))

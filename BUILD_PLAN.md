@@ -21,7 +21,7 @@ Branch `build/0.1.0-offline-demo`. From a plain-language ask to a handoff file, 
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | `uv run python scripts/demo.py` runs the example from ask to handoff with the network blocked; transcript saved; skill zip builds. |
 | INT-008 | Rename to UIwright | CLI-01, SKL-01 | Package, CLI (`uiw`), docs, board, handoff and skill zip carry the new name; full gate and the demo pass. |
 | INT-009 | App type as an input, with a frame and kit for each | APP-01, APP-02, APP-03, KIT-02, CLI-02 | `uiw init --app desktop\|web\|mobile` draws screens in that app's frame; a screen can override it; a project with no type is unchanged. |
-| INT-010 | Checks, handoff and screenshots per app type | CHK-06, HND-02, SHOT-01 | Each app type has rules with a failing and a passing case; handoff names what to build with for that type. |
+| INT-010 | Checks, handoff and screenshots per app type | CHK-06, HND-02, SHOT-01, TOK-02 | Each app type has rules with a failing and a passing case; handoff names what to build with for that type. |
 | INT-011 | A sample of each app type and a board that shows them | BRD-01, BRD-05, DEMO-02 | One board shows a desktop, a web and a mobile mockup and reads well on a phone. |
 
 The 0.2.0 pilot and later releases are in SPEC §2 and §6. Their intents are drafted here once the open decisions in SPEC §7.1 are confirmed.

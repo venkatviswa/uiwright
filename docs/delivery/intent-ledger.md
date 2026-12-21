@@ -13,3 +13,4 @@ One row per intent: what it was for (SPEC IDs), where it landed (commit or PR) a
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | c7be1a5 | v0.1.0 (planned) | done |  |
 | INT-008 | Rename to UIwright | CLI-01, SKL-01 | 187e53f | v0.1.0 (planned) | done |  |
 | INT-009 | App type as an input, with a frame and kit for each | APP-01, APP-02, APP-03, KIT-02, CLI-02 | b14a1cc | v0.1.0 (planned) | done |  |
+| INT-010 | Checks, handoff and screenshots per app type | CHK-06, HND-02, SHOT-01, TOK-02 | pending | v0.1.0 (planned) | in progress |  |

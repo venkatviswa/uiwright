@@ -230,6 +230,16 @@ QLineEdit, QComboBox {{ background-color: {c["surface"]}; color: {c["fg"]}; bord
 QLineEdit:focus, QComboBox:focus {{ border-color: {c["accent"]}; }}
 QTableView {{ background-color: {c["surface"]}; gridline-color: {c["line"]}; selection-background-color: {c["accent-soft"]}; selection-color: {c["fg"]}; }}
 QHeaderView::section {{ background-color: {c["surface-sunken"]}; color: {c["fg-muted"]}; border: none; border-bottom: 1px solid {c["line"]}; padding: {_num(sp["2"])}; }}
+QMenuBar {{ background-color: {c["surface"]}; color: {c["fg"]}; border-bottom: 1px solid {c["line"]}; }}
+QMenuBar::item:selected, QMenu::item:selected {{ background-color: {c["accent-soft"]}; color: {c["fg"]}; }}
+QMenu {{ background-color: {c["surface-raised"]}; color: {c["fg"]}; border: 1px solid {c["line"]}; }}
+QToolBar {{ background-color: {c["surface-sunken"]}; border: none; border-bottom: 1px solid {c["line"]}; spacing: {_num(sp["1"])}; }}
+QToolButton {{ background-color: transparent; color: {c["fg"]}; border-radius: {_num(r["sm"])}; padding: {_num(sp["1"])} {_num(sp["2"])}; }}
+QToolButton:hover {{ background-color: {c["surface"]}; }}
+QToolButton:disabled {{ color: {c["fg-muted"]}; }}
+QStatusBar {{ background-color: {c["surface-sunken"]}; color: {c["fg-muted"]}; border-top: 1px solid {c["line"]}; }}
+QProgressBar {{ background-color: {c["line"]}; border: none; border-radius: 3px; }}
+QProgressBar::chunk {{ background-color: {c["accent"]}; border-radius: 3px; }}
 QTabBar::tab:selected {{ color: {c["accent-fg"]}; border-bottom: 2px solid {c["accent"]}; }}
 """
 

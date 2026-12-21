@@ -6,7 +6,9 @@ from pathlib import Path
 import pytest
 
 from tests.conftest import write_screen
+from uiwright.apps import AppType
 from uiwright.errors import RefusedError
+from uiwright.init import init_project
 from uiwright.project import UiProject
 from uiwright.screenshot import take_screenshots
 
@@ -28,6 +30,7 @@ def test_missing_playwright_is_explained(started: Path, monkeypatch: pytest.Monk
 class _Page:
     def __init__(self) -> None:
         self.visits: list[str] = []
+        self.sizes: list[tuple[int, int]] = []
 
     def goto(self, url: str) -> None:
         self.visits.append(url)
@@ -44,7 +47,7 @@ class _Browser:
         self.page = page
 
     def new_page(self, viewport: dict[str, int]) -> _Page:
-        assert viewport == {"width": 390, "height": 844}
+        self.page.sizes.append((viewport["width"], viewport["height"]))
         return self.page
 
     def close(self) -> None:
@@ -66,11 +69,8 @@ class _Playwright:
         pass
 
 
-def test_one_png_per_state_and_theme(started: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Drives a stand-in for Playwright; a real browser run is a manual check on a Mac."""
-    write_screen(
-        started, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  a: {}\n  b: {}\n"
-    )
+def fake_browser(monkeypatch: pytest.MonkeyPatch) -> _Page:
+    """A stand-in for Playwright; a real browser run is a manual check on a Mac."""
     page = _Page()
 
     class FakeModule:
@@ -86,6 +86,14 @@ def test_one_png_per_state_and_theme(started: Path, monkeypatch: pytest.MonkeyPa
             FakeModule if name.startswith("playwright") else real(name, package)
         ),
     )
+    return page
+
+
+def test_one_png_per_state_and_theme(started: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    write_screen(
+        started, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  a: {}\n  b: {}\n"
+    )
+    page = fake_browser(monkeypatch)
     result = take_screenshots(UiProject(started), width="phone")
     assert result.written == [
         "ui/build/screenshots/home/a-dark.png",
@@ -93,4 +101,28 @@ def test_one_png_per_state_and_theme(started: Path, monkeypatch: pytest.MonkeyPa
         "ui/build/screenshots/home/b-dark.png",
         "ui/build/screenshots/home/b-light.png",
     ]
+    assert page.sizes == [(390, 844)]
     assert page.visits[0].endswith("ui/build/screens/home/a.html")
+
+
+def test_a_web_screen_is_taken_at_every_breakpoint(
+    workdir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    init_project(workdir, AppType.WEB)
+    write_screen(workdir, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  a: {}\n")
+    page = fake_browser(monkeypatch)
+    result = take_screenshots(UiProject(workdir))
+    assert page.sizes == [(1280, 800), (820, 1100), (390, 844)]
+    assert "ui/build/screenshots/home/a-tablet-light.png" in result.written
+    assert len(result.written) == 6
+
+
+def test_a_mobile_screen_is_taken_at_its_own_size(
+    workdir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    init_project(workdir, AppType.MOBILE)
+    write_screen(workdir, "home", '<main class="p-4">x</main>', "title: H\nstates:\n  a: {}\n")
+    page = fake_browser(monkeypatch)
+    result = take_screenshots(UiProject(workdir))
+    assert page.sizes == [(390, 844)]
+    assert result.written[0] == "ui/build/screenshots/home/a-dark.png"

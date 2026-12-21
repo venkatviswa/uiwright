@@ -61,6 +61,8 @@ def test_qss_uses_resolved_colors_per_theme(started: Path) -> None:
     assert "background-color: #ffffff;" in light
     assert "background-color: #141a24;" in dark
     assert "QPushButton" in light
+    for widget in ("QMenuBar", "QMenu ", "QToolBar", "QStatusBar", "QProgressBar"):
+        assert widget in light
 
 
 def test_python_constants_import(started: Path) -> None:

@@ -187,14 +187,16 @@ def handoff_cmd(
 @app.command("screenshot")
 def screenshot_cmd(
     screen: Annotated[str | None, typer.Argument(help="One screen, or all.")] = None,
-    width: Annotated[str, typer.Option("--width", help="desktop or phone")] = "desktop",
+    width: Annotated[
+        str, typer.Option("--width", help="desktop or phone, for screens with no app type")
+    ] = "desktop",
     root: RootOpt = ".",
     as_json: JsonOpt = False,
 ) -> None:
     """Save PNGs of each state and theme (needs the optional screenshots extra)."""
-    from uiwright.screenshot import SIZES, take_screenshots
+    from uiwright.screenshot import WIDTHS, take_screenshots
 
-    if width not in SIZES:
+    if width not in WIDTHS:
         raise typer.BadParameter("use desktop or phone", param_hint="--width")
     finish(lambda: take_screenshots(_project(root), screen, width), as_json)
 

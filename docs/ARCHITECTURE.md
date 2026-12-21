@@ -30,7 +30,7 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 |---|---|---|---|
 | CLI | `cli.py` | every core module, Typer | nothing imports it |
 | Commands | `init.py`, `build.py`, `lint.py`, `board.py`, `comments.py`, `server.py`, `gate.py`, `handoff.py`, `screenshot.py` | model and support modules | `cli.py`, Typer |
-| Model | `apps.py`, `frames.py`, `tokens.py`, `outputs.py`, `kit.py`, `render.py`, `flows.py`, `contrast.py`, `htmltree.py`, `project.py` | support modules, Jinja2, PyYAML, Pydantic | commands, `cli.py` |
+| Model | `apps.py`, `frames.py`, `tokens.py`, `outputs.py`, `kit.py`, `render.py`, `flows.py`, `contrast.py`, `htmltree.py`, `css_rules.py`, `app_rules.py`, `native.py`, `project.py` | support modules, Jinja2, PyYAML, Pydantic | commands, `cli.py` |
 | Support | `errors.py`, `result.py` | standard library, Pydantic | everything above |
 
 `screenshot.py` imports Playwright lazily, inside the function, so the package works without the optional extra.
@@ -53,7 +53,10 @@ Everything is a file in the project's `ui/` folder. `uiw` reads the sources (tok
 | `build.py` | `uiw build`: token outputs (INT-002), then rendered screens (INT-003) in one pass | TOK-02, SCR-02 | INT-002, INT-003 |
 | `htmltree.py` | Parses rendered HTML into a small element tree (tag, classes, `data-uiw-*`, text) | CHK-04, HND-01 | INT-004 |
 | `contrast.py` | WCAG relative luminance and contrast ratio | CHK-04 | INT-004 |
-| `lint.py` | `uiw check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-05, FLW-01 | INT-004 |
+| `lint.py` | `uiw check`: source rules (colors, spacing, kit, style, tokens) and rendered rules (contrast, flows) | CHK-01 to CHK-06, FLW-01 | INT-004 |
+| `css_rules.py` | Reads the kit's plain CSS rules: which selector matches an element, and the `min-height` it gets | CHK-04, CHK-06 | INT-010 |
+| `app_rules.py` | The rules each app type adds to `uiw check` | CHK-06 | INT-010 |
+| `native.py` | What each kit component becomes in PySide6, HTML or SwiftUI, and the acceptance checks per type | HND-02 | INT-010 |
 | `flows.py` | Loads and validates `flows.yaml` | FLW-01, BRD-02 | INT-004 |
 | `board.py` | `uiw board`: one self-contained HTML with every screen, state, flow and comment inlined | BRD-01, BRD-02 | INT-005 |
 | `comments.py` | Reads and writes `ui/comments/<id>.yaml`: add, reply, resolve, list | BRD-03 | INT-005 |
