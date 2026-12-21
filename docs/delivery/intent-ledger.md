@@ -11,4 +11,4 @@ One row per intent: what it was for (SPEC IDs), where it landed (commit or PR) a
 | INT-005 | Board, flows and comments | BRD-01, BRD-02, BRD-03 | 227e607 | v0.1.0 (planned) | done |  |
 | INT-006 | UI-approved gate and handoff | GATE-01, HND-01, SHOT-01 | 7b89f85 | v0.1.0 (planned) | done |  |
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | c7be1a5 | v0.1.0 (planned) | done |  |
-| INT-008 | Rename to UIwright | CLI-01, SKL-01 |  | v0.1.0 (planned) | in progress |  |
+| INT-008 | Rename to UIwright | CLI-01, SKL-01 | 187e53f | v0.1.0 (planned) | done |  |

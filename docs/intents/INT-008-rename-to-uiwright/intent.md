@@ -4,7 +4,7 @@
 - **SPEC IDs:** CLI-01, SKL-01, DEC-08
 - **ADRs touched:** ADR-0005
 - **Size:** half a day; a mechanical rename across the repo
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
