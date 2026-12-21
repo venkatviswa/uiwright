@@ -12,4 +12,4 @@ One row per intent: what it was for (SPEC IDs), where it landed (commit or PR) a
 | INT-006 | UI-approved gate and handoff | GATE-01, HND-01, SHOT-01 | 7b89f85 | v0.1.0 (planned) | done |  |
 | INT-007 | Offline end-to-end demo and skill | DEMO-01, SKL-01, AC-01, AC-02, AC-05 | c7be1a5 | v0.1.0 (planned) | done |  |
 | INT-008 | Rename to UIwright | CLI-01, SKL-01 | 187e53f | v0.1.0 (planned) | done |  |
-| INT-009 | App type as an input, with a frame and kit for each | APP-01, APP-02, APP-03, KIT-02, CLI-02 | pending | v0.1.0 (planned) | in progress |  |
+| INT-009 | App type as an input, with a frame and kit for each | APP-01, APP-02, APP-03, KIT-02, CLI-02 | b14a1cc | v0.1.0 (planned) | done |  |

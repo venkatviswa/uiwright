@@ -4,7 +4,7 @@
 - **SPEC IDs:** APP-01, APP-02, APP-03, KIT-02, CLI-02
 - **ADRs touched:** ADR-0006 (new), ADR-0002 (extended)
 - **Size:** two days
-- **Status:** in progress
+- **Status:** done
 - **Mockup:** none
 
 ## Why
@@ -54,8 +54,8 @@ Venkat asked for three types of mockup, desktop app, web app and mobile app, wit
 
 ## Done when
 
-- [ ] `uiw init --app mobile` then `uiw build` gives screens in a phone frame; the same for desktop and web
-- [ ] A screen's own `app_type` wins; a project with no type is unchanged
-- [ ] Full gate green (`bash scripts/check.sh`)
-- [ ] Red run saved in `evidence/red-run.md` and quoted in the report
-- [ ] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
+- [x] `uiw init --app mobile` then `uiw build` gives screens in a phone frame; the same for desktop and web
+- [x] A screen's own `app_type` wins; a project with no type is unchanged
+- [x] Full gate green (`bash scripts/check.sh`)
+- [x] Red run saved in `evidence/red-run.md` and quoted in the report
+- [x] ARCHITECTURE, TEST_PLAN, intent ledger and CHANGELOG Unreleased updated in the same commit
