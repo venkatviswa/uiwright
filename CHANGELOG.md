@@ -36,6 +36,7 @@ Release notes for UIwright. Each version lists Highlights first (what a user not
 
 ### Changed
 
+- The spec's ten open decisions are settled (SPEC §7.1, ADR-0007): the board stays a local file, the owner is the only reviewer, `uiw` stays a separate Python tool with a Jinja kit, Penpot is not used, and the 0.2.0 pilot is the DataLoader++ Load Advisor Impact card. A trademark search is still due before any release.
 - Renamed Figma Lite to UIwright: package `uiwright`, command `uiw`, CSS and data-attribute prefix `uiw-`, skill zip `uiwright-skill.zip`, environment variable `UIWRIGHT_DATA_DIR` (INT-008, ADR-0005).
 
 ### Fixed

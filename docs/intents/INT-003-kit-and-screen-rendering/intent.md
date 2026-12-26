@@ -31,7 +31,7 @@ Screens are only reusable if they are built from one kit. Claude drafts screens 
 
 ## Decisions made before starting
 
-- Kit components are Jinja macros (DEC-07 default); the board switches theme by changing `data-theme`, so screens render once per state.
+- Kit components are Jinja macros (DEC-06 default, decided December 26, 2026); the board switches theme by changing `data-theme`, so screens render once per state.
 
 ## Open questions
 

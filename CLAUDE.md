@@ -79,4 +79,4 @@ INT-NNN and commit hash · tests added / total passing · each gate and its resu
 
 ## 8. Status
 
-Current release: 0.1.0 Offline demo. All seven intents are done (December 20, 2026); the release is not tagged yet. Next: the owner runs the demo on a Mac and checks the board by eye, then the open decisions for 0.2.0 in SPEC §7.1. Known gaps are in BUILD_PLAN.md "Known issues".
+Current release: 0.1.0 Offline demo. All eleven intents are done (INT-001 to INT-011, December 20 and 21, 2026); the release is not tagged yet. The owner checked the desktop, web and mobile mockups by eye on December 26, 2026, and settled the open decisions in SPEC §7.1 the same day (ADR-0007). Next: draft the 0.2.0 intents for the pilot on the DataLoader++ Load Advisor Impact card. A trademark search is due before any release (DEC-08). Known gaps are in BUILD_PLAN.md "Known issues".

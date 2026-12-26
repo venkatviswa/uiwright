@@ -24,15 +24,18 @@ Branch `build/0.1.0-offline-demo`. From a plain-language ask to a handoff file, 
 | INT-010 | Checks, handoff and screenshots per app type | CHK-06, HND-02, SHOT-01, TOK-02 | Each app type has rules with a failing and a passing case; handoff names what to build with for that type. |
 | INT-011 | A sample of each app type and a board that shows them | BRD-01, BRD-05, DEMO-02 | One board shows a desktop, a web and a mobile mockup and reads well on a phone. |
 
-The 0.2.0 pilot and later releases are in SPEC §2 and §6. Their intents are drafted here once the open decisions in SPEC §7.1 are confirmed.
+The 0.2.0 pilot and later releases are in SPEC §2 and §6. The open decisions in SPEC §7.1 were settled on December 26, 2026 (ADR-0007); the 0.2.0 intents are drafted here next, starting from the pilot on the DataLoader++ Load Advisor Impact card.
 
 ## Known issues
 
 Add one line per issue under the release that will fix it. Remove the line in the commit that fixes it.
 
+### Before any release
+
+- A trademark search on the name UIwright is due before any release (DEC-08, ADR-0005).
+
 ### Before 0.2.0
 
 - Screenshots were not taken with a real browser in the build sandbox (no Chromium could run there); `uiw screenshot` is tested for its "Playwright not installed" path and against a stand-in for Playwright. First real run is on a Mac.
-- The mockup frames and the board's layout for desktop, web and mobile have not been looked at in a real browser from the build sandbox; the tests check behavior and contrast, not looks. The owner checks them by eye.
 - `uv audit` was not run in the build sandbox (the vulnerability database was unreachable); run `bash scripts/check.sh` once online.
 - Tailwind is not run; screens use uiw's own utility classes (ADR-0002). Projects that already use Tailwind take `tailwind.theme.js`.

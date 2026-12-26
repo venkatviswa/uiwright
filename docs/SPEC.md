@@ -1,6 +1,6 @@
 # UIwright: specification
 
-Source: the UIwright spec draft (Claude Doc "UIwright spec (draft)", December 20, 2026), turned into requirement IDs for the 0.1.0 offline demo. The product is named UIwright (DEC-08, ADR-0005; it was "Figma Lite" in the first draft). Requirements marked 0.1.0 are built in this repo; later ones are the roadmap.
+Source: the UIwright spec draft (Claude Doc "UIwright spec", first drafted December 20, 2026 as "Figma Lite spec (draft)"), turned into requirement IDs for the 0.1.0 offline demo. The product is named UIwright (DEC-08, ADR-0005; it was "Figma Lite" in the first draft). Requirements marked 0.1.0 are built in this repo; later ones are the roadmap.
 
 ## 1. Vision
 
@@ -26,14 +26,14 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 | Role | Who | Job |
 |---|---|---|
 | Owner | Venkat, or the architect on an engagement | Writes the intent, asks for screens, approves boards and handoffs |
-| Reviewer | Client stakeholder, BA or colleague | Opens the board, plays flows, leaves comments; needs no git |
+| Reviewer | Client stakeholder, BA or colleague (later: in 0.2.0 the owner is the only reviewer, DEC-03) | Opens the board, plays flows, leaves comments; needs no git |
 | Claude as designer | Claude Code with the UIwright skill | Drafts screens and states, fixes lint findings and comments, writes handoffs |
 | Coding agent | Claude Code in the app repo | Builds the screen from its handoff and checks the result against the board |
 
 ## 2. Scope and release boundaries
 
 - **0.1.0 Offline demo (this release):** one project folder goes from a plain-language ask to screens built from the kit, `uiw check`, a board with flows and comments, the UI-approved gate and the handoff export, with no network. Claude's drafting step is pre-recorded in the example (DEC-11).
-- **0.2.0 Pilot:** the next real DataLoader++ screens through the loop; PDF export of the board; variants side by side; screenshots in the handoff by default.
+- **0.2.0 Pilot:** the Load Advisor Impact card planned for DataLoader++ 0.7 goes through the loop as a desktop screen, from ask to approved handoff to the built card checked against its board (DEC-07). Also PDF export of the board, variants side by side and screenshots in the handoff by default. The owner is the only reviewer and the board stays a local file (DEC-02, DEC-03).
 - **0.3.0 Desktop fidelity:** real Qt render of PySide6 screens and a drift check against the built app.
 - **Later:** MCP server over the CLI; publishing a board to a claude.ai Design canvas and pulling comments back; token export to the claude.ai Design System format; Penpot or Figma import.
 
@@ -98,26 +98,26 @@ Non-goals: freehand vector drawing, live multiplayer, marketing or print design,
 
 ## 6. Roadmap
 
-0.1.0 offline demo (INT-001 to INT-007), then the 0.2.0 pilot on the next DataLoader++ screens, then 0.3.0 desktop fidelity. Durations are left out until the open decisions below are confirmed.
+0.1.0 offline demo (INT-001 to INT-011), then the 0.2.0 pilot on the DataLoader++ Load Advisor Impact card, then 0.3.0 desktop fidelity. The open decisions were settled on December 26, 2026 (ADR-0007); durations are set when the 0.2.0 intents are drafted.
 
 ## 7. Decisions
 
-### 7.1 Open decisions
+### 7.1 Owner decisions
 
-The spec draft ended with ten open questions. The demo needed an answer for each, so it uses the proposed default below. Each stays open for the owner; changing one changes a later release, not the demo.
+The spec draft ended with ten open questions. The demo used a proposed default for each; Venkat settled all ten by December 26, 2026 (ADR-0007). One follow-up is still due: the trademark search under DEC-08, before any release.
 
-| ID | Question | Owner | Needed by |
-|---|---|---|---|
-| DEC-01 | Target apps: web, PySide6 or both? Demo default: HTML mockups for both, Qt stylesheets from the same tokens, real Qt render after the pilot. Widened December 21, 2026 (Venkat): desktop, web and mobile, with the type as an input (ADR-0006). | Venkat | 0.3.0 |
-| DEC-02 | Where the board lives. Demo default: local only, one self-contained HTML file, served by `uiw serve` for comments. | Venkat | 0.2.0 |
-| DEC-03 | Reviewers. Demo default: owner only, through the local server; PDF export next. | Venkat | 0.2.0 |
-| DEC-04 | Own tool or ain-kit module. Demo default: own small CLI `uiw`, scaffolded and run with ain-kit. | Venkat | 0.2.0 |
-| DEC-05 | CLI language. Demo default: Python 3.14. | Venkat | 0.2.0 |
-| DEC-06 | Kit format. Demo default: Jinja macros that render plain HTML (HTML partials with parameters). | Venkat | 0.2.0 |
-| DEC-07 | Pilot project. Demo default: DataLoader++ import screens (the example is a synthetic version). | Venkat | 0.2.0 |
-| DEC-08 | Open source and name. Name decided December 21, 2026: UIwright, CLI `uiw` (ADR-0005). The repo is public on GitHub from December 21, 2026, under the Apache License 2.0, chosen the same day (Venkat); a trademark search is still due before a release. | Venkat | before any public repo |
-| DEC-09 | Penpot role. Demo default: ignored for now. | Venkat | later |
-| DEC-10 | Company Claude. Demo default: the skill ships as an uploadable zip. | Venkat | 0.2.0 |
+| ID | Question | Decision | Decided | Record |
+|---|---|---|---|---|
+| DEC-01 | Target apps | Desktop, web and mobile mockups, with the app type as an input. HTML mockups for all three; Qt stylesheets from the same tokens; real Qt render in 0.3.0. | December 21, 2026 | ADR-0006 |
+| DEC-02 | Where the board lives | A local file: one self-contained HTML board, with `uiw serve` on 127.0.0.1 for comments. Publishing to a claude.ai Design canvas comes later, if others review. | December 26, 2026 | ADR-0004, ADR-0007 |
+| DEC-03 | Reviewers | Only the owner for now, through the local server. Clients or colleagues who comment without git would need a hosted board, which is not planned. | December 26, 2026 | ADR-0007 |
+| DEC-04 | Own tool or ain-kit module | A separate tool, the `uiw` CLI in this repo, scaffolded and run with ain-kit. | December 26, 2026 | ADR-0007 |
+| DEC-05 | CLI language | Python 3.14. | December 26, 2026 | ADR-0007 |
+| DEC-06 | Kit format | Jinja macros that render plain HTML. | December 26, 2026 | ADR-0007 |
+| DEC-07 | Pilot project | The Load Advisor Impact card planned for DataLoader++ 0.7. The DataLoader++ privacy screens, the earlier candidate, were built on December 26, 2026, before a pilot could start. | December 26, 2026 | ADR-0007 |
+| DEC-08 | Open source and name | UIwright, CLI `uiw`; public on GitHub under the Apache License 2.0 from December 21, 2026. **Still due:** a trademark search on the name before any release. | December 21, 2026 | ADR-0005 |
+| DEC-09 | Penpot role | Not used. Penpot or Figma import stays on the Later list. | December 26, 2026 | ADR-0007 |
+| DEC-10 | Company Claude | The skill ships as an uploadable zip (`scripts/build_skill_zip.py`). | December 26, 2026 (built December 20) | INT-007, ADR-0007 |
 
 ### 7.2 Decided for 0.1.0
 
